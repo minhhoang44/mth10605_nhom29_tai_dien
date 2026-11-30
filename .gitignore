@@ -1,0 +1,12 @@
+data/
+.venv/
+__pycache__/
+ket_qua/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.egg-info/

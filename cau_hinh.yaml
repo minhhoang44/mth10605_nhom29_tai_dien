@@ -1,0 +1,87 @@
+# Moi duong dan, nguong va tham so cua chuong trinh nam o day.
+# Duong dan tinh tu thu muc goc kho (khong dung duong dan tuyet doi).
+
+duong_dan:
+  raw: data/raw
+  external: data/external
+  interim: data/interim
+  processed: data/processed
+  ket_qua: ket_qua
+  hinh: ket_qua/hinh
+  bang: ket_qua/bang
+  tom_tat: ket_qua/tom_tat.json
+  nhat_ky: ket_qua/nhat_ky.log
+
+nhom:
+  so_nhom: "29"
+  thanh_vien: ["24280065", "24280062", "24280104"]
+
+thoi_gian:
+  bat_dau: "2020-01-01"
+  ket_thuc: "2026-11-30"
+  mui_gio_hien_thi: "Europe/Berlin"   # chi doi sang mui gio nay sau khi ghep theo UTC
+
+nguon:
+  phu_tai:
+    ten: energy_charts
+    url: https://api.energy-charts.info/public_power
+    tham_so: {country: de}
+    ten_chuoi: Load                   # TODO: kiem tra ten chuoi phu tai trong du lieu tra ve
+    tep_raw: phu_tai_{nam}.json       # moi nam mot tep, luu cache vao data/raw/
+    don_vi: MW                        # TODO: xac nhan don vi
+  thoi_tiet:
+    ten: open_meteo
+    url: https://archive-api.open-meteo.com/v1/archive
+    bien: temperature_2m
+    tep_raw: thoi_tiet_{thanh_pho}_{nam}.json
+  ngay_le:
+    ten: ngay_le_de
+    tep: ngay_le_de.csv               # nam trong data/external/
+    cot_ngay: ngay
+    cot_ten: ten_ngay_le
+
+goi_api:
+  thoi_gian_cho_giay: 30
+  so_lan_thu_lai: 3
+  nghi_giua_cac_lan_goi_giay: 1.0
+
+# Nhiet do trung binh ca nuoc = trung binh co trong so (don vi: trieu dan, xap xi).
+thanh_pho:
+  - {ten: Berlin,     vi_do: 52.520, kinh_do: 13.405, trong_so: 3.7}
+  - {ten: Hamburg,    vi_do: 53.551, kinh_do: 9.994,  trong_so: 1.9}
+  - {ten: Munchen,    vi_do: 48.137, kinh_do: 11.575, trong_so: 1.5}
+  - {ten: Koln,       vi_do: 50.938, kinh_do: 6.960,  trong_so: 1.1}
+  - {ten: Frankfurt,  vi_do: 50.110, kinh_do: 8.682,  trong_so: 0.8}
+  - {ten: Stuttgart,  vi_do: 48.775, kinh_do: 9.182,  trong_so: 0.6}
+  - {ten: Dusseldorf, vi_do: 51.228, kinh_do: 6.774,  trong_so: 0.6}
+  - {ten: Leipzig,    vi_do: 51.340, kinh_do: 12.375, trong_so: 0.6}
+
+lam_sach:
+  noi_suy_toi_da_gio: 3               # thieu lien tiep nhieu hon thi loai dong
+  phu_tai_toi_thieu: 1                # phu tai <= gia tri nay coi la loi do
+  cach_xu_ly_trung: first             # giu ban ghi dau tien
+  cach_ghep: inner                    # ghep phu tai voi nhiet do theo gio UTC
+
+phan_tich:
+  # Nhom nhiet do (do C): ret_dam <= 0 < mat <= 10 < on_hoa <= 20 < nong
+  nhom_nhiet_do:
+    - {ten: ret_dam, tu: null, den: 0}
+    - {ten: mat,     tu: 0,    den: 10}
+    - {ten: on_hoa,  tu: 10,   den: 20}
+    - {ten: nong,    tu: 20,   den: null}
+  mua:
+    dong: [12, 1, 2]
+    xuan: [3, 4, 5]
+    he:   [6, 7, 8]
+    thu:  [9, 10, 11]
+  # Ngay nghi: cuoi tuan (thu 7, chu nhat) va ngay le trong ngay_le_de.csv
+  ngay_nghi_trong_tuan: [5, 6]        # 0 = thu hai
+
+bieu_do:
+  dpi: 150
+  rong_inch: 10
+  cao_inch: 5.5
+  dinh_dang: png
+
+ngau_nhien:
+  seed: 20262
