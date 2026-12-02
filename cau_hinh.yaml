@@ -13,54 +13,113 @@ duong_dan:
   nhat_ky: ket_qua/nhat_ky.log
 
 nhom:
-  so_nhom: "29"
-  thanh_vien: ["24280065", "24280062", "24280104"]
+  so_nhom: "NN"                              # TODO: dien so nhom
+  thanh_vien: ["MSSV1", "MSSV2", "MSSV3"]    # TODO: dien MSSV that (nhom 3 nguoi)
 
 thoi_gian:
   bat_dau: "2020-01-01"
-  ket_thuc: "2026-11-30"
-  mui_gio_hien_thi: "Europe/Berlin"   # chi doi sang mui gio nay sau khi ghep theo UTC
+  ket_thuc: "2026-11-30"                     # da thu: Open-Meteo va Energy-Charts deu co du lieu den ngay nay
+  mui_gio_hien_thi: "Europe/Berlin"          # chi doi sang mui gio nay SAU khi ghep theo UTC
 
 nguon:
   phu_tai:
     ten: energy_charts
     url: https://api.energy-charts.info/public_power
     tham_so: {country: de}
-    ten_chuoi: Load                   # TODO: kiem tra ten chuoi phu tai trong du lieu tra ve
-    tep_raw: phu_tai_{nam}.json       # moi nam mot tep, luu cache vao data/raw/
-    don_vi: MW                        # TODO: xac nhan don vi
+    tep_raw: energy_charts_de_{nam}.csv      # moi nam mot tep trong data/raw/, moc 15 phut, UTC
+    cot_thoi_gian: timestamp_utc
+    don_vi: MW                               # do lon ~53.000 khop tai ~53 GW cua Duc
   thoi_tiet:
     ten: open_meteo
     url: https://archive-api.open-meteo.com/v1/archive
-    bien: temperature_2m
-    tep_raw: thoi_tiet_{thanh_pho}_{nam}.json
+    tep_raw: open_meteo_de_{nam}.csv         # bang dai: moi dong la mot (gio, vung); them cot `bang`
+    cot_thoi_gian: time
+    cot_vung: bang
+    mui_gio_yeu_cau: UTC
+    # TODO: kiem tra ten bien o lan tai dau tien (API tra loi 400 kem ly do neu sai ten)
+    bien:
+      - temperature_2m
+      - apparent_temperature
+      - relative_humidity_2m
+      - precipitation
+      - cloud_cover
+      - shortwave_radiation
+      - sunshine_duration
+      - is_day
+      - wind_speed_10m
+      - wind_speed_100m
   ngay_le:
     ten: ngay_le_de
-    tep: ngay_le_de.csv               # nam trong data/external/
+    thu_vien: holidays                       # python-holidays, giay phep MIT
+    quoc_gia: DE                             # chi le toan quoc (khong dung subdiv)
+    ngon_ngu: en_US                          # co dinh de ten ngay le khong phu thuoc may chay
+    tep: ngay_le_de.csv                      # nam trong data/external/
     cot_ngay: ngay
     cot_ten: ten_ngay_le
 
 goi_api:
-  thoi_gian_cho_giay: 30
-  so_lan_thu_lai: 3
-  nghi_giua_cac_lan_goi_giay: 1.0
+  thoi_gian_cho_giay: 60
+  so_lan_thu_lai: 5                          # API Open-Meteo loi ngau nhien (HTTP 500, noi dung rong), da thay can toi 3 lan
+  nghi_giua_cac_lan_goi_giay: 3.0
 
-# Nhiet do trung binh ca nuoc = trung binh co trong so (don vi: trieu dan, xap xi).
-thanh_pho:
-  - {ten: Berlin,     vi_do: 52.520, kinh_do: 13.405, trong_so: 3.7}
-  - {ten: Hamburg,    vi_do: 53.551, kinh_do: 9.994,  trong_so: 1.9}
-  - {ten: Munchen,    vi_do: 48.137, kinh_do: 11.575, trong_so: 1.5}
-  - {ten: Koln,       vi_do: 50.938, kinh_do: 6.960,  trong_so: 1.1}
-  - {ten: Frankfurt,  vi_do: 50.110, kinh_do: 8.682,  trong_so: 0.8}
-  - {ten: Stuttgart,  vi_do: 48.775, kinh_do: 9.182,  trong_so: 0.6}
-  - {ten: Dusseldorf, vi_do: 51.228, kinh_do: 6.774,  trong_so: 0.6}
-  - {ten: Leipzig,    vi_do: 51.340, kinh_do: 12.375, trong_so: 0.6}
+# 16 vung (bang) dung de tinh nhiet do trung binh co trong so cho ca nuoc.
+# Toa do va dan_so_trieu la so XAP XI, TODO: doi chieu dan so bang voi Destatis roi ghi nguon.
+vung:
+  - {ma: NW, thanh_pho: Koln,        vi_do: 50.94, kinh_do: 6.96,  dan_so_trieu: 18.1}
+  - {ma: BY, thanh_pho: Munchen,     vi_do: 48.14, kinh_do: 11.58, dan_so_trieu: 13.4}
+  - {ma: BW, thanh_pho: Stuttgart,   vi_do: 48.78, kinh_do: 9.18,  dan_so_trieu: 11.3}
+  - {ma: NI, thanh_pho: Hannover,    vi_do: 52.37, kinh_do: 9.73,  dan_so_trieu: 8.1}
+  - {ma: HE, thanh_pho: Frankfurt,   vi_do: 50.11, kinh_do: 8.68,  dan_so_trieu: 6.4}
+  - {ma: RP, thanh_pho: Mainz,       vi_do: 50.00, kinh_do: 8.27,  dan_so_trieu: 4.1}
+  - {ma: SN, thanh_pho: Dresden,     vi_do: 51.05, kinh_do: 13.74, dan_so_trieu: 4.0}
+  - {ma: BE, thanh_pho: Berlin,      vi_do: 52.52, kinh_do: 13.41, dan_so_trieu: 3.8}
+  - {ma: SH, thanh_pho: Kiel,        vi_do: 54.32, kinh_do: 10.14, dan_so_trieu: 2.9}
+  - {ma: BB, thanh_pho: Potsdam,     vi_do: 52.40, kinh_do: 13.07, dan_so_trieu: 2.6}
+  - {ma: ST, thanh_pho: Magdeburg,   vi_do: 52.13, kinh_do: 11.63, dan_so_trieu: 2.2}
+  - {ma: TH, thanh_pho: Erfurt,      vi_do: 50.98, kinh_do: 11.03, dan_so_trieu: 2.1}
+  - {ma: HH, thanh_pho: Hamburg,     vi_do: 53.55, kinh_do: 9.99,  dan_so_trieu: 1.9}
+  - {ma: MV, thanh_pho: Schwerin,    vi_do: 53.63, kinh_do: 11.41, dan_so_trieu: 1.6}
+  - {ma: SL, thanh_pho: Saarbrucken, vi_do: 49.23, kinh_do: 7.00,  dan_so_trieu: 1.0}
+  - {ma: HB, thanh_pho: Bremen,      vi_do: 53.08, kinh_do: 8.80,  dan_so_trieu: 0.7}
+
+# Doi ten cot tho -> ten chuan (snake_case, khong dau). Chi giu cac cot liet ke o day.
+anh_xa_cot:
+  phu_tai:
+    timestamp_utc: thoi_diem_utc
+    Load: phu_tai_mw
+    Residual load: phu_tai_du_mw
+    Solar: dien_mat_troi_mw
+    Wind onshore: gio_tren_bo_mw
+    Wind offshore: gio_ngoai_khoi_mw
+    Renewable share of load: ty_le_tai_tao_pct
+  thoi_tiet:
+    time: thoi_diem_utc
+    temperature_2m: nhiet_do_c
+    apparent_temperature: nhiet_do_cam_nhan_c
+    relative_humidity_2m: do_am_pct
+    precipitation: luong_mua_mm
+    cloud_cover: may_che_phu_pct
+    shortwave_radiation: buc_xa_wm2
+    sunshine_duration: thoi_gian_nang_giay
+    is_day: ty_le_ban_ngay
+    wind_speed_10m: toc_do_gio_10m_kmh
+    wind_speed_100m: toc_do_gio_100m_kmh
+  ngay_le:
+    ngay: ngay
+    ten_ngay_le: ten_ngay_le
 
 lam_sach:
-  noi_suy_toi_da_gio: 3               # thieu lien tiep nhieu hon thi loai dong
-  phu_tai_toi_thieu: 1                # phu tai <= gia tri nay coi la loi do
-  cach_xu_ly_trung: first             # giu ban ghi dau tien
-  cach_ghep: inner                    # ghep phu tai voi nhiet do theo gio UTC
+  noi_suy_toi_da_gio: 3                      # thieu lien tiep nhieu hon thi loai dong
+  phu_tai_toi_thieu: 1                       # Load <= gia tri nay coi la loi do (chi ap dung cho Load)
+  cach_xu_ly_trung: first                    # giu ban ghi dau tien theo (thoi_diem_utc, bang)
+  cach_ghep: inner                           # ghep phu tai (da gop gio) voi thoi tiet trong so theo thoi_diem_utc
+  # Bat thuong cuc bo (chay tren Load moc 15 phut, TRUOC khi gop gio):
+  # lech > nguong so voi trung vi truot. Thu tren du lieu that: cua so 9, nguong 8% bat dung 3 cum
+  # (2020-03-29 00:45, 2026-03-28 00:00, 2026-10-29 18:15-19:00 UTC), tong 12 diem.
+  bat_thuong:
+    cot: phu_tai_mw
+    cua_so_diem: 9
+    nguong_phan_tram: 8
 
 phan_tich:
   # Nhom nhiet do (do C): ret_dam <= 0 < mat <= 10 < on_hoa <= 20 < nong
@@ -74,8 +133,17 @@ phan_tich:
     xuan: [3, 4, 5]
     he:   [6, 7, 8]
     thu:  [9, 10, 11]
-  # Ngay nghi: cuoi tuan (thu 7, chu nhat) va ngay le trong ngay_le_de.csv
-  ngay_nghi_trong_tuan: [5, 6]        # 0 = thu hai
+  # Ngay nghi: cuoi tuan va ngay le. Ngay le roi cuoi tuan duoc tinh la "le" (uu tien le).
+  ngay_nghi_trong_tuan: [5, 6]               # 0 = thu hai
+  uu_tien_loai_ngay: le
+  # Gio dinh duoc tinh cho ca hai cot (dich chuyen dinh Load va dinh Residual load).
+  cot_dinh: [phu_tai_mw, phu_tai_du_mw]
+  # Giai doan dai dich (so sanh tuan truoc/trong phong toa, doi chung la cac nam sau dich).
+  dai_dich:
+    ngay_phong_toa: "2020-03-22"             # TODO: xac nhan voi nguon chinh thuc
+    tuan_truoc: [8, 11]                      # tuan ISO
+    tuan_trong: [14, 17]
+    nam_doi_chung: [2023, 2024, 2025]
 
 bieu_do:
   dpi: 150
