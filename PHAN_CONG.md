@@ -28,18 +28,23 @@ Văn bản giải thích viết có dấu; tên tệp, lớp, hàm, cột dùng 
    - `requirements.txt` chỉ ghi thư viện thật sự được import.
 6. **Không tự chèn lỗi vào dữ liệu thô.** Lỗi để chứng minh xử lý đặt trong `tests/du_lieu_mau/` (xem mục B).
 
-## 1. Quy ước chung giữa ba phần (chốt ở buổi họp đầu)
+## 1. Giao diện công khai và bàn giao giữa ba phần
 
-Ba phần ghép được với nhau chỉ khi thống nhất đầu vào, đầu ra. Các chữ ký hàm dưới đây là **đề xuất**; cả nhóm chốt lại rồi ghi vào `README.md`, sau đó không đổi nếu chưa báo nhau.
+Gói `phu_tai_dien` xuất đúng sáu hàm sau qua `src/phu_tai_dien/__init__.py` theo mục 5.2 của đề. Mỗi hàm tạo đối tượng của lớp tương ứng rồi gọi phương thức xử lý của lớp.
 
-| Hàm công khai (`phu_tai_dien/__init__.py`) | Người viết | Đầu vào | Đầu ra |
-|---|---|---|---|
-| `nap_du_lieu(cau_hinh)` | A | `CauHinh` | `dict` gồm `"phu_tai"`, `"thoi_tiet"`, `"ngay_le"`: ba DataFrame đọc từ `data/raw/`, **tên cột thô**, chưa làm sạch |
-| `lam_sach(du_lieu_tho, cau_hinh)` | B | dict ở trên, `CauHinh` | một DataFrame theo giờ (mục 6.1 của `tu_dien_du_lieu.md`) |
-| `thong_ke_lam_sach(du_lieu_tho, cau_hinh)` | B | như trên | `dict` đếm: số dòng thiếu, trùng, ép kiểu lỗi, bất thường, nội suy, loại bỏ, giờ không có cặp khi ghép |
-| `tong_hop(bang, cau_hinh)` | C | bảng theo giờ | `dict` tên → DataFrame (trung bình theo giờ × nhóm nhiệt độ × loại ngày, giờ đỉnh, chênh lệch, đại dịch) |
-| `tra_loi_cau_hoi(bang, cau_hinh)` | C | bảng theo giờ | `dict` kết luận ngắn, ghi vào `tom_tat.json` |
-| `ve_bieu_do(ket_qua_tong_hop, cau_hinh, thu_muc)` | C | kết quả `tong_hop` | danh sách đường dẫn tệp `.png` |
+| Chữ ký bắt buộc | Người phụ trách | Việc của hàm |
+|---|---|---|
+| `nap_du_lieu(duong_dan: str \| Path) -> pd.DataFrame` | Thành (A) | Đọc dữ liệu từ đường dẫn được truyền vào và trả về một bảng. |
+| `lam_sach(df: pd.DataFrame) -> pd.DataFrame` | Hải (B) | Trả về bảng đã làm sạch, giữ nguyên bảng đầu vào. |
+| `thong_ke_lam_sach(truoc: pd.DataFrame, sau: pd.DataFrame) -> dict[str, int]` | Hải (B) | Trả về số lượng đã xử lý theo đúng bốn khóa của đề. |
+| `tong_hop(df: pd.DataFrame, theo: list[str]) -> pd.DataFrame` | Hoàng (C) | Tổng hợp theo danh sách cột `theo` và trả về một bảng. |
+| `tra_loi_cau_hoi(df: pd.DataFrame) -> dict[str, object]` | Hoàng (C) | Trả về các kết quả dùng để trả lời câu hỏi phân tích. |
+| `ve_bieu_do(df: pd.DataFrame, thu_muc_ra: str \| Path) -> list[Path]` | Hoàng (C) | Lưu biểu đồ vào `thu_muc_ra` và trả về danh sách đường dẫn ảnh. |
+
+- `thong_ke_lam_sach` trả đúng bốn khóa `gia_tri_thieu`, `ban_ghi_trung`, `kieu_sai`, `danh_muc_chuan_hoa`. Mỗi giá trị là số nguyên. Số giờ không có cặp khi ghép và các số đếm chi tiết khác được ghi vào nhật ký.
+- Trong sáu hàm trên, chỉ `ve_bieu_do` được ghi tệp, trong `thu_muc_ra`. Gọi `lam_sach(df)` hai lần trên cùng một bảng phải cho kết quả bằng nhau.
+- Tên tệp, ngưỡng và mốc thời gian lấy từ `cau_hinh.yaml` hoặc từ dữ liệu. Sáu hàm phải chạy được với dữ liệu khác có cùng lược đồ cột.
+- **Bàn giao nội bộ.** Thành bàn giao ba bảng thô `phu_tai`, `thoi_tiet` và `ngay_le` cho Hải qua phương thức nội bộ. Hải làm sạch và ghép theo giờ UTC, rồi bàn giao một `DataFrame` theo lược đồ ở mục 6 của từ điển dữ liệu. Hoàng dùng bảng này để phân tích, vẽ biểu đồ và tích hợp vào `chay.py`. Các phương thức nội bộ có thể nhận `CauHinh` và nhiều bảng.
 
 **Quy ước về dữ liệu:**
 - Tên cột sau làm sạch lấy đúng theo `tu_dien_du_lieu.md` mục 6 và `anh_xa_cot` trong `cau_hinh.yaml`. Ai thấy cần thêm hay đổi cột phải sửa `tu_dien_du_lieu.md` trong cùng Pull Request.
