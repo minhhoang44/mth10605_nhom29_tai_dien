@@ -13,8 +13,8 @@ duong_dan:
   nhat_ky: ket_qua/nhat_ky.log
 
 nhom:
-  so_nhom: "NN"                              # TODO: dien so nhom
-  thanh_vien: ["MSSV1", "MSSV2", "MSSV3"]    # TODO: dien MSSV that (nhom 3 nguoi)
+  so_nhom: "29"
+  thanh_vien: ["24280065", "24280104", "24280062"]
 
 thoi_gian:
   bat_dau: "2020-01-01"

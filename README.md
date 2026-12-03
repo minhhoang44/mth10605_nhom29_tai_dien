@@ -37,8 +37,8 @@ Yeu cau: Python 3.11 tro len, Git.
 
 ```bash
 # 1. Lay ma nguon
-git clone https://github.com/<tai-khoan>/<ten-kho>.git
-cd <ten-kho>
+git clone https://github.com/minhhoang44//mth10605_nhom29_tai_dien.git
+cd /mth10605_nhom29_tai_dien
 
 # 2. Tao moi truong ao va cai thu vien
 python -m venv .venv
