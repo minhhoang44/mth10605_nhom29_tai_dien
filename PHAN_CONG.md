@@ -2,7 +2,7 @@
 
 | MSSV | Ho ten | Mo-dun / lop phu trach | So commit |
 |---|---|---|---|
-| 24280104 | Thành (A) | nap.py: NguonEnergyCharts, NguonOpenMeteo, NguonNgayLe; test_nap.py | 0 |
+| 24280104 | Thành (A) | lop_co_so.py (bảo trì); nap.py: NguonEnergyCharts, NguonOpenMeteo, NguonNgayLe; test_nap.py | 0 |
 | 24280062 | Hải (B) | lam_sach.py: BoLamSach, BoGhepBang; test_lam_sach.py; tests/du_lieu_mau/ | 0 |
 | 24280065 | Hoàng (C) | cau_hinh.py: CauHinh; phan_tich.py: BoPhanTich; bieu_do.py: BoVeBieuDo; chay.py; \_\_init\_\_.py; test_phan_tich.py, test_bieu_do.py | 0 |
 
@@ -23,7 +23,7 @@ Văn bản giải thích viết có dấu; tên tệp, lớp, hàm, cột dùng 
 4. **Không đưa `data/`, `ket_qua/`, `.venv/` lên GitHub** (đã có trong `.gitignore`).
 5. **Quy tắc cứng của đề:**
    - `nap_du_lieu` và `lam_sach` **không ghi tệp**. Việc tải từ mạng và ghi `data/raw/` nằm ở một phương thức riêng, chỉ `chay.py --giai-doan nap` mới gọi.
-   - `chay.py --giai-doan tat-ca` chạy được hoàn toàn **offline** khi `data/raw/` đã có dữ liệu.
+   - `chay.py --giai-doan tat-ca` chạy được hoàn toàn **offline** sau khi giai đoạn `nap` đã tạo các CSV trong `data/raw/` và bảng `data/external/ngay_le_de.csv`.
    - Bảng "Danh sách lớp" trong `README.md` phải khớp với code khi nộp bài.
    - `requirements.txt` chỉ ghi thư viện thật sự được import.
 6. **Không tự chèn lỗi vào dữ liệu thô.** Lỗi để chứng minh xử lý đặt trong `tests/du_lieu_mau/` (xem mục B).
@@ -47,14 +47,15 @@ Gói `phu_tai_dien` xuất đúng sáu hàm sau qua `src/phu_tai_dien/__init__.p
 - **Bàn giao nội bộ.** Thành bàn giao ba bảng thô `phu_tai`, `thoi_tiet` và `ngay_le` cho Hải qua phương thức nội bộ. Hải làm sạch và ghép theo giờ UTC, rồi bàn giao một `DataFrame` theo lược đồ ở mục 6 của từ điển dữ liệu. Hoàng dùng bảng này để phân tích, vẽ biểu đồ và tích hợp vào `chay.py`. Các phương thức nội bộ có thể nhận `CauHinh` và nhiều bảng.
 
 **Quy ước về dữ liệu:**
-- Tên cột sau làm sạch lấy đúng theo `tu_dien_du_lieu.md` mục 6 và `anh_xa_cot` trong `cau_hinh.yaml`. Ai thấy cần thêm hay đổi cột phải sửa `tu_dien_du_lieu.md` trong cùng Pull Request.
+- Tên cột sau làm sạch lấy đúng theo `tu_dien_du_lieu.md` mục 6 và `anh_xa_cot` trong `cau_hinh.yaml`. Hải phụ trách từ điển. Người đề xuất đổi cột phối hợp với Hải để cập nhật từ điển trong cùng Pull Request.
 - Khoá thời gian là `thoi_diem_utc` (UTC, có múi giờ); `thoi_diem_dia_phuong` là `Europe/Berlin`.
 - Mọi lỗi dữ liệu dùng `LoiDuLieu`; thiếu cột dùng `ThieuCotError` (tệp `lop_co_so.py` đã có).
 
 **Mốc cần có sớm để không ai bị chặn:**
 - Ngày 1: C đẩy `cau_hinh.py` (đọc được `cau_hinh.yaml`) lên `main`. B và A cần nó để lấy đường dẫn và tham số.
-- Ngày 2: A đẩy bản `nap.py` chạy được trên tệp CSV có sẵn (chưa cần phần gọi mạng). B và C dùng nó làm đầu vào.
-- Trong lúc chờ, B và C làm việc trên tệp mẫu nhỏ trong `tests/du_lieu_mau/`.
+- Cuối ngày 2, Thành giao ba bảng thô mẫu đọc được offline. Hải giao một bảng sạch mẫu theo giờ, đúng kiểu và tên cột ở mục 6 của từ điển. Bảng mẫu có thể tính tay trước khi hoàn thiện bộ ghép. Hải quản lý các CSV nhỏ trong `tests/du_lieu_mau/`.
+- Cùng ngày, Thành và Hải gửi Hoàng tên phương thức, tham số và kiểu kết quả dùng để nối các bước trong `chay.py`.
+- Cuối ngày 3, cả nhóm chạy thử từ ba bảng thô mẫu qua bước làm sạch, ghép giờ đến một bảng tổng hợp của Hoàng. Mỗi người sửa lỗi trong mô-đun mình phụ trách.
 
 ---
 
@@ -69,8 +70,10 @@ Gói `phu_tai_dien` xuất đúng sáu hàm sau qua `src/phu_tai_dien/__init__.p
 | `src/phu_tai_dien/nap.py` | Viết 3 lớp: `NguonEnergyCharts`, `NguonOpenMeteo`, `NguonNgayLe` |
 | `tests/test_nap.py` | Kiểm thử các lớp trên |
 | `data/raw/`, `data/external/` | Chạy tải dữ liệu thật (không commit) |
+| `src/phu_tai_dien/lop_co_so.py` | Bảo trì lớp cơ sở hiện có và hai ngoại lệ dùng chung. A trao đổi với B, C trước khi đổi giao diện. |
+| `README.md` | Mục nguồn dữ liệu, cách chạy và các dòng mô tả lớp do A phụ trách. |
 
-Tệp đã có sẵn, A **dùng, không sửa**: `lop_co_so.py` (`NguonDuLieu`, `LoiDuLieu`, `ThieuCotError`) và `cau_hinh.yaml`.
+A lấy tham số nguồn từ `cau_hinh.yaml` do Hoàng quản lý. Việc nhận bảo trì lớp cơ sở không thay đổi lịch sử đóng góp.
 
 ### Việc cần làm
 
@@ -96,7 +99,7 @@ Tệp đã có sẵn, A **dùng, không sửa**: `lop_co_so.py` (`NguonDuLieu`, 
    - chuyển JSON mẫu 16 vùng ra đúng số dòng và có cột `bang`;
    - thử lại khi gặp HTTP 500 (giả lập phản hồi) và dừng đúng sau 5 lần;
    - `doc()` không tạo hay sửa tệp nào.
-6. Viết phần **"Nguon du lieu"** và **"Cach chay"** trong `README.md`, và các dòng lớp tương ứng trong bảng "Danh sach lop".
+6. Viết hướng dẫn để giảng viên tự lấy dữ liệu từ bản mã nguồn mới với thư mục `data/` trống. Ghi nguồn, lệnh cài đặt, lệnh `nap` cần mạng, nơi lưu và cách kiểm tra dữ liệu tải xong. Bộ dữ liệu lớn được tạo trên máy người chạy; bài nộp chỉ kèm các CSV mẫu nhỏ phục vụ kiểm thử. Hoàn thiện phần **"Nguon du lieu"** và **"Cach chay"** trong `README.md`, và các dòng lớp tương ứng trong bảng "Danh sach lop".
 
 ### Tham khảo (chỉ để xem cấu trúc dữ liệu, không chép code)
 
@@ -121,6 +124,7 @@ Tệp đã có sẵn, A **dùng, không sửa**: `lop_co_so.py` (`NguonDuLieu`, 
 | `src/phu_tai_dien/lam_sach.py` | Viết 2 lớp: `BoLamSach`, `BoGhepBang` |
 | `tests/test_lam_sach.py` | Kiểm thử làm sạch và ghép |
 | `tests/du_lieu_mau/` | Các tệp CSV nhỏ chứa lỗi cố ý (xem dưới) |
+| `tu_dien_du_lieu.md` | Hải duy trì tên cột, kiểu, đơn vị và ví dụ bảng sau ghép. Thành đối chiếu cột thô, Hoàng đối chiếu cột phân tích. |
 | `notebooks/1.0-khao-sat-ban-dau.ipynb` | Khảo sát ban đầu: đếm thiếu, kiểu, trùng, bất thường |
 | `README.md` | Mục "Quyet dinh lam sach du lieu" (bảng đã có bản nháp, B hoàn thiện theo code thật) |
 
@@ -185,8 +189,10 @@ Tệp đã có sẵn, A **dùng, không sửa**: `lop_co_so.py` (`NguonDuLieu`, 
 | `src/phu_tai_dien/__init__.py` | Xuất 6 hàm công khai |
 | `chay.py` | Điểm vào duy nhất, tham số `--giai-doan` |
 | `tests/test_phan_tich.py`, `tests/test_bieu_do.py` | Kiểm thử |
+| `cau_hinh.yaml` | Hoàng quản lý tham số chung. Thành xác minh tham số nguồn, Hải xác minh trọng số và ngưỡng làm sạch. |
+| `PHAN_CONG.md` | Hoàng cập nhật phân công, mốc bàn giao và số commit theo lịch sử Git. |
 | `requirements.txt`, `.gitignore` | Giữ đồng bộ, chỉ ghi thư viện thật sự dùng |
-| `README.md` | Mục "Cau hoi phan tich", "Ket qua chinh", "Moi truong", "Cau truc thu muc" |
+| `README.md` | Hoàng tổng hợp bản cuối và phụ trách mục "Cau hoi phan tich", "Ket qua chinh", "Moi truong", "Cau truc thu muc" |
 | `tai_lieu/` | `BAO_CAO.pdf`, `SLIDE.pdf` (C tổng hợp, A và B đóng góp phần của mình) |
 
 ### Việc cần làm
@@ -214,7 +220,7 @@ Tệp đã có sẵn, A **dùng, không sửa**: `lop_co_so.py` (`NguonDuLieu`, 
    - `test_phan_tich.py`: bảng nhỏ tính tay (trung bình theo giờ, giờ đỉnh, chênh lệch ngày làm việc/nghỉ); DiD trên dữ liệu giả có đáp án biết trước.
    - `test_bieu_do.py`: hàm vẽ tạo ra tệp `.png` không rỗng (dùng thư mục tạm), không mở cửa sổ (backend `Agg`).
 7. **README và tài liệu:** mục "Cau hoi phan tich", "Ket qua chinh" (điền từ `tom_tat.json`), "Moi truong"; kiểm tra bảng "Danh sach lop" khớp code toàn nhóm; ghép `BAO_CAO.pdf`, `SLIDE.pdf`.
-8. **Kiểm tra cuối cho cả nhóm:** clone repo mới, tạo môi trường sạch, `pip install -r requirements.txt`, `pytest -q`, `python chay.py --giai-doan tat-ca` (với `data/raw/` đã có), điền số commit vào bảng trên cùng của tệp này.
+8. **Kiểm tra cuối cho cả nhóm:** clone repo mới, tạo môi trường sạch, `pip install -r requirements.txt`, `pytest -q`, `python chay.py --giai-doan tat-ca` sau khi chạy `python chay.py --giai-doan nap` từ thư mục `data/` trống theo README. Chạy `tat-ca` khi ngắt mạng để kiểm tra tái lập; đối chiếu JSON, hình, nhật ký và số liệu trong tài liệu. Cuối cùng điền số commit vào bảng trên cùng của tệp này.
 
 ### Tham khảo
 
@@ -234,16 +240,16 @@ Tệp đã có sẵn, A **dùng, không sửa**: `lop_co_so.py` (`NguonDuLieu`, 
 | Ngày | A (Thành) | B (Hải) | C (Hoàng) |
 |---|---|---|---|
 | 1 | Cùng họp chốt quy ước mục 1; bắt đầu `NguonEnergyCharts` | Họp; khảo sát ban đầu trên dữ liệu có sẵn, tạo `du_lieu_mau/` | Họp; **đẩy `CauHinh` lên `main`** |
-| 2 | `nap.py` đọc được CSV (chưa gọi mạng); `NguonNgayLe` | `BoLamSach` chạy trên tệp mẫu | `chay.py` khung; `__init__.py` |
-| 3 | `NguonOpenMeteo` + `tai_ve()` có thử lại | `BoGhepBang` (trọng số, múi giờ, ngày lễ) | `BoPhanTich` trên dữ liệu mẫu |
+| 2 | Giao ba bảng thô mẫu và cách gọi bộ đọc | Giao bảng sạch mẫu và cách gọi bộ ghép | Dựng khung `chay.py`, `__init__.py` theo giao diện đã chốt |
+| 3 | `NguonOpenMeteo` + `tai_ve()` có thử lại | `BoGhepBang` (trọng số, múi giờ, ngày lễ) | `BoPhanTich` trên dữ liệu mẫu, điều phối lượt chạy chung cuối ngày |
 | 4 | Tải dữ liệu thật đến 2026-11-30, kiểm tra số dòng, gửi đầu/cuối tệp | Chạy `BoLamSach` trên dữ liệu thật; chỉnh ngưỡng nếu cần | `BoVeBieuDo` |
-| 5 | `test_nap.py` | `test_lam_sach.py`; hoàn thiện bảng quyết định làm sạch | `test_phan_tich.py`, `test_bieu_do.py` |
+| 5 | Hoàn tất test nạp, giao phần báo cáo và slide về nguồn kèm bảng số dòng | Hoàn tất test làm sạch, giao phần báo cáo và slide kèm bảng trước/sau | Hoàn tất test phân tích và biểu đồ, chuẩn bị phần kết quả |
 | 6 | README phần mình | README phần mình | Chạy `tat-ca` trên dữ liệu thật, điền "Ket qua chinh"; chuẩn bị báo cáo/slide |
 | 7 | Rà soát chéo, sửa lỗi | Rà soát chéo, sửa lỗi | Kiểm tra cuối (mục 4.8), điền số commit |
 
-## 6. Việc cả nhóm phải làm trước khi bắt đầu
+## 6. Việc cần xác nhận trong nhóm
 
-- Điền MSSV thật vào bảng trên cùng của tệp này và vào `cau_hinh.yaml` (`nhom`); điền `so_nhom`.
+- Hoàng đã điền nhóm 29 và ba MSSV theo thứ tự A, B, C.
 - Kiểm tra lại dân số và toạ độ 16 bang trong `cau_hinh.yaml` với số liệu Destatis (hiện là số xấp xỉ).
 - Xác nhận với giảng viên cách tính số khuyết tật trong dữ liệu nếu chưa chắc (điều kiện từ 3 trong 4 loại).
 - Xác nhận ngày bắt đầu phong toả `2020-03-22` dùng trong phân tích đại dịch.
