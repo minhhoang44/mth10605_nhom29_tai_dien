@@ -2,9 +2,9 @@
 
 | MSSV | Ho ten | Mo-dun / lop phu trach | So commit |
 |---|---|---|---|
-| TODO | Thành (A) | nap.py: NguonEnergyCharts, NguonOpenMeteo, NguonNgayLe; test_nap.py | 0 |
-| TODO | Hải (B) | lam_sach.py: BoLamSach, BoGhepBang; test_lam_sach.py; tests/du_lieu_mau/ | 0 |
-| TODO | Hoàng (C) | cau_hinh.py: CauHinh; phan_tich.py: BoPhanTich; bieu_do.py: BoVeBieuDo; chay.py; \_\_init\_\_.py; test_phan_tich.py, test_bieu_do.py | 0 |
+| 24280104 | Thành (A) | nap.py: NguonEnergyCharts, NguonOpenMeteo, NguonNgayLe; test_nap.py | 0 |
+| 24280062 | Hải (B) | lam_sach.py: BoLamSach, BoGhepBang; test_lam_sach.py; tests/du_lieu_mau/ | 0 |
+| 24280065 | Hoàng (C) | cau_hinh.py: CauHinh; phan_tich.py: BoPhanTich; bieu_do.py: BoVeBieuDo; chay.py; \_\_init\_\_.py; test_phan_tich.py, test_bieu_do.py | 0 |
 
 So commit phai khop lich su Git: `git shortlog -sn`.
 
