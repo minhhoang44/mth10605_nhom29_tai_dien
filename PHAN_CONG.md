@@ -28,6 +28,19 @@ Văn bản giải thích viết có dấu; tên tệp, lớp, hàm, cột dùng 
    - `requirements.txt` chỉ ghi thư viện thật sự được import.
 6. **Không tự chèn lỗi vào dữ liệu thô.** Lỗi để chứng minh xử lý đặt trong `tests/du_lieu_mau/` (xem mục B).
 
+### Tệp và tài liệu chung của A, B và C
+
+| Tệp hoặc thư mục | Trách nhiệm chung |
+|---|---|
+| `cau_hinh.yaml` | Cả nhóm thống nhất tham số nguồn, làm sạch, phân tích và đường dẫn. Mỗi người đối chiếu các giá trị mà mô-đun của mình sử dụng. |
+| `PHAN_CONG.md` | Cả nhóm thống nhất thay đổi phân công và mốc bàn giao. Mỗi người đối chiếu số commit của mình với lịch sử Git. |
+| `requirements.txt` | Mỗi người cập nhật thư viện mà phần mình dùng. Khi nghiệm thu, cả nhóm kiểm tra cài đặt trong môi trường sạch. |
+| `.gitignore` | Cả nhóm duy trì quy tắc loại trừ dữ liệu tải về, kết quả sinh ra và môi trường ảo. |
+| `README.md` | A đóng góp nguồn và cách lấy dữ liệu, B đóng góp quyết định làm sạch, C cung cấp kết quả phân tích. Cả nhóm hoàn thiện đủ tám mục, kiểm tra hướng dẫn chạy và bảng lớp theo mã thực tế. |
+| `tai_lieu/` | A, B, C cùng biên soạn, ghép và rà soát `BAO_CAO.pdf`, `SLIDE.pdf`. Số liệu trong bản nộp lấy từ kết quả chương trình. |
+
+Ngày 6, cả nhóm ghép các phần tài liệu. Ngày 7, cả nhóm đối chiếu bản nộp, chạy `pytest -q` và xác nhận số commit.
+
 ## 1. Giao diện công khai và bàn giao giữa ba phần
 
 Gói `phu_tai_dien` xuất đúng sáu hàm sau qua `src/phu_tai_dien/__init__.py` theo mục 5.2 của đề. Mỗi hàm tạo đối tượng của lớp tương ứng rồi gọi phương thức xử lý của lớp.
@@ -71,9 +84,8 @@ Gói `phu_tai_dien` xuất đúng sáu hàm sau qua `src/phu_tai_dien/__init__.p
 | `tests/test_nap.py` | Kiểm thử các lớp trên |
 | `data/raw/`, `data/external/` | Chạy tải dữ liệu thật (không commit) |
 | `src/phu_tai_dien/lop_co_so.py` | Bảo trì lớp cơ sở hiện có và hai ngoại lệ dùng chung. A trao đổi với B, C trước khi đổi giao diện. |
-| `README.md` | Mục nguồn dữ liệu, cách chạy và các dòng mô tả lớp do A phụ trách. |
 
-A lấy tham số nguồn từ `cau_hinh.yaml` do Hoàng quản lý. Việc nhận bảo trì lớp cơ sở không thay đổi lịch sử đóng góp.
+A lấy tham số nguồn từ `cau_hinh.yaml` do cả nhóm quản lý. Việc nhận bảo trì lớp cơ sở không thay đổi lịch sử đóng góp.
 
 ### Việc cần làm
 
@@ -126,7 +138,6 @@ A lấy tham số nguồn từ `cau_hinh.yaml` do Hoàng quản lý. Việc nh�
 | `tests/du_lieu_mau/` | Các tệp CSV nhỏ chứa lỗi cố ý (xem dưới) |
 | `tu_dien_du_lieu.md` | Hải duy trì tên cột, kiểu, đơn vị và ví dụ bảng sau ghép. Thành đối chiếu cột thô, Hoàng đối chiếu cột phân tích. |
 | `notebooks/1.0-khao-sat-ban-dau.ipynb` | Khảo sát ban đầu: đếm thiếu, kiểu, trùng, bất thường |
-| `README.md` | Mục "Quyet dinh lam sach du lieu" (bảng đã có bản nháp, B hoàn thiện theo code thật) |
 
 ### Việc cần làm
 
@@ -189,11 +200,6 @@ A lấy tham số nguồn từ `cau_hinh.yaml` do Hoàng quản lý. Việc nh�
 | `src/phu_tai_dien/__init__.py` | Xuất 6 hàm công khai |
 | `chay.py` | Điểm vào duy nhất, tham số `--giai-doan` |
 | `tests/test_phan_tich.py`, `tests/test_bieu_do.py` | Kiểm thử |
-| `cau_hinh.yaml` | Hoàng quản lý tham số chung. Thành xác minh tham số nguồn, Hải xác minh trọng số và ngưỡng làm sạch. |
-| `PHAN_CONG.md` | Hoàng cập nhật phân công, mốc bàn giao và số commit theo lịch sử Git. |
-| `requirements.txt`, `.gitignore` | Giữ đồng bộ, chỉ ghi thư viện thật sự dùng |
-| `README.md` | Hoàng tổng hợp bản cuối và phụ trách mục "Cau hoi phan tich", "Ket qua chinh", "Moi truong", "Cau truc thu muc" |
-| `tai_lieu/` | `BAO_CAO.pdf`, `SLIDE.pdf` (C tổng hợp, A và B đóng góp phần của mình) |
 
 ### Việc cần làm
 
@@ -207,7 +213,7 @@ A lấy tham số nguồn từ `cau_hinh.yaml` do Hoàng quản lý. Việc nh�
    - **Dịch chuyển giờ đỉnh:** giờ có phụ tải cao nhất theo mùa và theo năm; thêm góc nhìn `phu_tai_du_mw`.
    - **Chênh lệch ngày làm việc và ngày nghỉ/lễ** theo nhóm nhiệt độ (nóng, rét đậm).
    - **Đại dịch:** các tuần 14–17 của 2020 so với tuần 8–11 và so với năm đối chứng 2023–2025, kiểu khác biệt trong khác biệt (DiD) có kiểm soát độ lạnh (HDD). Tham số (`dai_dich` trong yaml) đã có; **các tệp `covid/*.py` là bản tham khảo** về cách tính, cần viết lại thành phương thức của lớp, không chép nguyên.
-   - `tra_loi_cau_hoi` trả kết luận ngắn (số cụ thể, có đơn vị) để ghi vào `tom_tat.json`. Số trong README "Ket qua chinh" lấy từ tệp này, không gõ tay.
+   - `tra_loi_cau_hoi` trả kết luận ngắn (số cụ thể, có đơn vị) để ghi vào `tom_tat.json`. Cả nhóm dùng tệp này làm nguồn số liệu khi viết tài liệu.
    - Đặt `seed` từ yaml nếu có bước ngẫu nhiên; chạy hai lần phải ra cùng kết quả.
 4. **`BoVeBieuDo`:** vẽ và lưu `.png` vào `ket_qua/hinh/`:
    - nhịp ngày theo nhóm nhiệt độ (ngày làm việc và ngày nghỉ),
@@ -219,8 +225,7 @@ A lấy tham số nguồn từ `cau_hinh.yaml` do Hoàng quản lý. Việc nh�
 6. **Kiểm thử:**
    - `test_phan_tich.py`: bảng nhỏ tính tay (trung bình theo giờ, giờ đỉnh, chênh lệch ngày làm việc/nghỉ); DiD trên dữ liệu giả có đáp án biết trước.
    - `test_bieu_do.py`: hàm vẽ tạo ra tệp `.png` không rỗng (dùng thư mục tạm), không mở cửa sổ (backend `Agg`).
-7. **README và tài liệu:** mục "Cau hoi phan tich", "Ket qua chinh" (điền từ `tom_tat.json`), "Moi truong"; kiểm tra bảng "Danh sach lop" khớp code toàn nhóm; ghép `BAO_CAO.pdf`, `SLIDE.pdf`.
-8. **Kiểm tra cuối cho cả nhóm:** clone repo mới, tạo môi trường sạch, `pip install -r requirements.txt`, `pytest -q`, `python chay.py --giai-doan tat-ca` sau khi chạy `python chay.py --giai-doan nap` từ thư mục `data/` trống theo README. Chạy `tat-ca` khi ngắt mạng để kiểm tra tái lập; đối chiếu JSON, hình, nhật ký và số liệu trong tài liệu. Cuối cùng điền số commit vào bảng trên cùng của tệp này.
+7. Chạy thử chương trình từ bản mã nguồn mới theo hướng dẫn chung. Bắt đầu với thư mục `data/` trống, chạy `nap` có mạng, rồi chạy `tat-ca` offline. Đối chiếu các tệp kết quả.
 
 ### Tham khảo
 
@@ -231,7 +236,6 @@ A lấy tham số nguồn từ `cau_hinh.yaml` do Hoàng quản lý. Việc nh�
 - [ ] `python chay.py --giai-doan tat-ca` chạy offline, sinh `ket_qua/tom_tat.json`, hình và `nhat_ky.log`.
 - [ ] Chạy hai lần cho kết quả giống nhau.
 - [ ] `pytest -q` xanh toàn bộ.
-- [ ] README đủ 8 mục cố định và khớp code.
 
 ---
 
@@ -244,8 +248,8 @@ A lấy tham số nguồn từ `cau_hinh.yaml` do Hoàng quản lý. Việc nh�
 | 3 | `NguonOpenMeteo` + `tai_ve()` có thử lại | `BoGhepBang` (trọng số, múi giờ, ngày lễ) | `BoPhanTich` trên dữ liệu mẫu, điều phối lượt chạy chung cuối ngày |
 | 4 | Tải dữ liệu thật đến 2026-11-30, kiểm tra số dòng, gửi đầu/cuối tệp | Chạy `BoLamSach` trên dữ liệu thật; chỉnh ngưỡng nếu cần | `BoVeBieuDo` |
 | 5 | Hoàn tất test nạp, giao phần báo cáo và slide về nguồn kèm bảng số dòng | Hoàn tất test làm sạch, giao phần báo cáo và slide kèm bảng trước/sau | Hoàn tất test phân tích và biểu đồ, chuẩn bị phần kết quả |
-| 6 | README phần mình | README phần mình | Chạy `tat-ca` trên dữ liệu thật, điền "Ket qua chinh"; chuẩn bị báo cáo/slide |
-| 7 | Rà soát chéo, sửa lỗi | Rà soát chéo, sửa lỗi | Kiểm tra cuối (mục 4.8), điền số commit |
+| 6 | README phần mình | README phần mình | Chạy `tat-ca` trên dữ liệu thật, bàn giao số liệu và hình |
+| 7 | Rà soát chéo, sửa lỗi | Rà soát chéo, sửa lỗi | Kiểm tra chương trình trên bản mã nguồn mới (mục 4.7) |
 
 ## 6. Việc cần xác nhận trong nhóm
 
