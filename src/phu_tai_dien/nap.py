@@ -315,3 +315,99 @@ def _goi_api_co_thu_lai(
                 time.sleep(nghi)
 
     raise LoiDuLieu(f"Gọi API {url} thất bại sau {so_lan} lần: {loi_cuoi}") from loi_cuoi
+
+class NguonOpenMeteo(NguonDuLieu):
+    """Nạp dữ liệu thời tiết theo giờ của 16 bang Đức từ Open-Meteo Archive."""
+
+    COT_BAT_BUOC: tuple[str, ...] = (
+        "time",
+        "bang",
+        "temperature_2m",
+        "apparent_temperature",
+        "relative_humidity_2m",
+        "precipitation",
+        "cloud_cover",
+        "shortwave_radiation",
+        "sunshine_duration",
+        "is_day",
+        "wind_speed_10m",
+        "wind_speed_100m",
+    )
+
+    def __init__(
+        self,
+        duong_dan: str | Path | CauHinh | None = None,
+        cau_hinh: CauHinh | None = None,
+    ) -> None:
+        """Khởi tạo nguồn thời tiết 16 bang từ đường dẫn hoặc đối tượng CauHinh.
+
+        Tham số:
+            duong_dan: đường dẫn tệp CSV, thư mục raw hoặc đối tượng CauHinh.
+            cau_hinh: đối tượng cấu hình chứa danh sách 16 vùng và biến thời tiết.
+        """
+        dd, ch = _chuan_hoa_dau_vao(duong_dan, cau_hinh, "raw")
+        super().__init__(dd)
+        self._cau_hinh = ch
+        if ch is not None:
+            cfg = ch.lay("nguon.thoi_tiet")
+            self.COT_BAT_BUOC = (
+                str(cfg["cot_thoi_gian"]),
+                str(cfg["cot_vung"]),
+                *(str(b) for b in cfg["bien"]),
+            )
+
+    @property
+    def ma_vung(self) -> tuple[str, ...]:
+        """Trả về bộ mã 16 bang theo đúng thứ tự tọa độ trong cấu hình."""
+        ch = self._cau_hinh or CauHinh()
+        return tuple(str(v["ma"]) for v in ch.vung)
+
+    def doc(self) -> pd.DataFrame:
+        """Đọc dữ liệu thời tiết dạng bảng dài từ các tệp CSV có sẵn.
+
+        Trả về:
+            Bảng DataFrame gồm thời gian, mã bang và 10 biến thời tiết.
+
+        Ngoại lệ:
+            LoiDuLieu: khi tệp không tồn tại, lỗi định dạng hoặc bảng rỗng.
+            ThieuCotError: khi tệp thiếu một trong các cột bắt buộc.
+        """
+        ds_tep = _tim_danh_sach_tep(self.duong_dan, self._cau_hinh, "nguon.thoi_tiet.tep_raw", "open_meteo_*.csv")
+        df = _doc_bang_csv(ds_tep, self.COT_BAT_BUOC)
+        logger.info("Đã đọc %d dòng thời tiết từ %d tệp.", len(df), len(ds_tep))
+        return df
+
+    @staticmethod
+    def chuyen_json_sang_bang(phan_hoi_json: list[dict] | dict, danh_sach_ma_vung: Sequence[str], cot_vung: str = "bang") -> pd.DataFrame:
+        """Chuyển phản hồi JSON 16 tọa độ từ Open-Meteo thành bảng dài có cột bang.
+
+        Tham số:
+            phan_hoi_json: danh sách từ điển JSON trả về từ Open-Meteo.
+            danh_sach_ma_vung: danh sách mã bang đúng theo thứ tự gửi tọa độ.
+            cot_vung: tên cột lưu mã bang trong bảng kết quả.
+
+        Trả về:
+            Bảng DataFrame ghép dọc tất cả các bang, giữ nguyên chuỗi time gốc.
+
+        Ngoại lệ:
+            LoiDuLieu: khi số phần tử JSON lệch số vùng hoặc dữ liệu hourly không hợp lệ.
+        """
+        if not danh_sach_ma_vung:
+            raise LoiDuLieu("Danh sách mã vùng không được rỗng")
+        ds_kq = [phan_hoi_json] if isinstance(phan_hoi_json, dict) else phan_hoi_json
+        if not isinstance(ds_kq, list) or len(ds_kq) != len(danh_sach_ma_vung):
+            raise LoiDuLieu(f"Số vùng trả về không khớp danh sách vùng ({len(danh_sach_ma_vung)})")
+
+        cac_bang: list[pd.DataFrame] = []
+        for ma, muc in zip(danh_sach_ma_vung, ds_kq):
+            hourly = muc.get("hourly") if isinstance(muc, dict) else None
+            if not isinstance(hourly, dict) or not hourly.get("time"):
+                raise LoiDuLieu(f"Phản hồi Open-Meteo thiếu dữ liệu hourly cho bang {ma}")
+            try:
+                df_vung = pd.DataFrame(hourly)
+            except ValueError as loi:
+                raise LoiDuLieu(f"Dữ liệu hourly lệch độ dài cột ở bang {ma}: {loi}") from loi
+            df_vung.insert(1, cot_vung, ma)
+            cac_bang.append(df_vung)
+
+        return pd.concat(cac_bang, ignore_index=True)
