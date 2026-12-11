@@ -2,9 +2,9 @@
 
 | MSSV | Ho ten | Mo-dun / lop phu trach | So commit |
 |---|---|---|---|
-| 24280104 | Thành | lop_co_so.py (bảo trì); nap.py: NguonEnergyCharts, NguonOpenMeteo, NguonNgayLe; test_nap.py | 0 |
-| 24280062 | Hải | lam_sach.py: BoLamSach, BoGhepBang; test_lam_sach.py; tests/du_lieu_mau/ | 0 |
-| 24280065 | Hoàng | cau_hinh.py: CauHinh; phan_tich.py: BoPhanTich; bieu_do.py: BoVeBieuDo; chay.py; \_\_init\_\_.py; test_phan_tich.py, test_bieu_do.py | 0 |
+| 24280104 | Thành (A) | lop_co_so.py (bảo trì); nap.py: NguonEnergyCharts, NguonOpenMeteo, NguonNgayLe; test_nap.py | 0 |
+| 24280062 | Hải (B) | lam_sach.py: BoLamSach, BoGhepBang; test_lam_sach.py; tests/du_lieu_mau/ | 0 |
+| 24280065 | Hoàng (C) | cau_hinh.py: CauHinh; phan_tich.py: BoPhanTich; bieu_do.py: BoVeBieuDo; chay.py; \_\_init\_\_.py; test_phan_tich.py, test_bieu_do.py | 0 |
 
 So commit phai khop lich su Git: `git shortlog -sn`.
 
@@ -18,14 +18,17 @@ Văn bản giải thích viết có dấu; tên tệp, lớp, hàm, cột dùng 
 ## 0. Nguyên tắc chung
 
 1. **Một người một mảng, không sửa tệp của người khác.** Cần đổi gì ở tệp người khác thì nhắn người đó hoặc mở Pull Request nhỏ để họ duyệt.
-2. **Không đưa `data/`, `ket_qua/`, `.venv/` lên GitHub** (đã có trong `.gitignore`).
-3. **Quy tắc cứng của đề:**
+2. **Mỗi người làm trên nhánh riêng** (`a-nap`, `b-lam-sach`, `c-phan-tich`), commit thường xuyên, gộp vào `main` qua Pull Request, người khác xem qua rồi mới gộp.
+3. **Số commit mỗi người phải phản ánh công việc thật** và khớp `git shortlog -sn`. Không dồn commit vào cuối, không commit hộ nhau.
+4. **Không đưa `data/`, `ket_qua/`, `.venv/` lên GitHub** (đã có trong `.gitignore`).
+5. **Quy tắc cứng của đề:**
    - `nap_du_lieu` và `lam_sach` **không ghi tệp**. Việc tải từ mạng và ghi `data/raw/` nằm ở một phương thức riêng, chỉ `chay.py --giai-doan nap` mới gọi.
    - `chay.py --giai-doan tat-ca` chạy được hoàn toàn **offline** sau khi giai đoạn `nap` đã tạo các CSV trong `data/raw/` và bảng `data/external/ngay_le_de.csv`.
    - Bảng "Danh sách lớp" trong `README.md` phải khớp với code khi nộp bài.
    - `requirements.txt` chỉ ghi thư viện thật sự được import.
+6. **Không tự chèn lỗi vào dữ liệu thô.** Lỗi để chứng minh xử lý đặt trong `tests/du_lieu_mau/` (xem mục B).
 
-### Tệp và tài liệu chung của Thành, Hải và Hoàng
+### Tệp và tài liệu chung của A, B và C
 
 | Tệp hoặc thư mục | Trách nhiệm chung |
 |---|---|
@@ -33,8 +36,8 @@ Văn bản giải thích viết có dấu; tên tệp, lớp, hàm, cột dùng 
 | `PHAN_CONG.md` | Cả nhóm thống nhất thay đổi phân công và mốc bàn giao. Mỗi người đối chiếu số commit của mình với lịch sử Git. |
 | `requirements.txt` | Mỗi người cập nhật thư viện mà phần mình dùng. Khi nghiệm thu, cả nhóm kiểm tra cài đặt trong môi trường sạch. |
 | `.gitignore` | Cả nhóm duy trì quy tắc loại trừ dữ liệu tải về, kết quả sinh ra và môi trường ảo. |
-| `README.md` | Thành đóng góp nguồn và cách lấy dữ liệu, Hải đóng góp quyết định làm sạch, Hoàng cung cấp kết quả phân tích. Cả nhóm hoàn thiện đủ tám mục, kiểm tra hướng dẫn chạy và bảng lớp theo mã thực tế. |
-| `tai_lieu/` | Thành, Hải và Hoàng cùng biên soạn, ghép và rà soát `BAO_CAO.pdf`, `SLIDE.pdf`. Số liệu trong bản nộp lấy từ kết quả chương trình. |
+| `README.md` | A đóng góp nguồn và cách lấy dữ liệu, B đóng góp quyết định làm sạch, C cung cấp kết quả phân tích. Cả nhóm hoàn thiện đủ tám mục, kiểm tra hướng dẫn chạy và bảng lớp theo mã thực tế. |
+| `tai_lieu/` | A, B, C cùng biên soạn, ghép và rà soát `BAO_CAO.pdf`, `SLIDE.pdf`. Số liệu trong bản nộp lấy từ kết quả chương trình. |
 
 Ngày 6, cả nhóm ghép các phần tài liệu. Ngày 7, cả nhóm đối chiếu bản nộp, chạy `pytest -q` và xác nhận số commit.
 
@@ -44,12 +47,12 @@ Gói `phu_tai_dien` xuất đúng sáu hàm sau qua `src/phu_tai_dien/__init__.p
 
 | Chữ ký bắt buộc | Người phụ trách | Việc của hàm |
 |---|---|---|
-| `nap_du_lieu(duong_dan: str \| Path) -> pd.DataFrame` | Thành | Đọc dữ liệu từ đường dẫn được truyền vào và trả về một bảng. |
-| `lam_sach(df: pd.DataFrame) -> pd.DataFrame` | Hải | Trả về bảng đã làm sạch, giữ nguyên bảng đầu vào. |
-| `thong_ke_lam_sach(truoc: pd.DataFrame, sau: pd.DataFrame) -> dict[str, int]` | Hải | Trả về số lượng đã xử lý theo đúng bốn khóa của đề. |
-| `tong_hop(df: pd.DataFrame, theo: list[str]) -> pd.DataFrame` | Hoàng | Tổng hợp theo danh sách cột `theo` và trả về một bảng. |
-| `tra_loi_cau_hoi(df: pd.DataFrame) -> dict[str, object]` | Hoàng | Trả về các kết quả dùng để trả lời câu hỏi phân tích. |
-| `ve_bieu_do(df: pd.DataFrame, thu_muc_ra: str \| Path) -> list[Path]` | Hoàng | Lưu biểu đồ vào `thu_muc_ra` và trả về danh sách đường dẫn ảnh. |
+| `nap_du_lieu(duong_dan: str \| Path) -> pd.DataFrame` | Thành (A) | Đọc dữ liệu từ đường dẫn được truyền vào và trả về một bảng. |
+| `lam_sach(df: pd.DataFrame) -> pd.DataFrame` | Hải (B) | Trả về bảng đã làm sạch, giữ nguyên bảng đầu vào. |
+| `thong_ke_lam_sach(truoc: pd.DataFrame, sau: pd.DataFrame) -> dict[str, int]` | Hải (B) | Trả về số lượng đã xử lý theo đúng bốn khóa của đề. |
+| `tong_hop(df: pd.DataFrame, theo: list[str]) -> pd.DataFrame` | Hoàng (C) | Tổng hợp theo danh sách cột `theo` và trả về một bảng. |
+| `tra_loi_cau_hoi(df: pd.DataFrame) -> dict[str, object]` | Hoàng (C) | Trả về các kết quả dùng để trả lời câu hỏi phân tích. |
+| `ve_bieu_do(df: pd.DataFrame, thu_muc_ra: str \| Path) -> list[Path]` | Hoàng (C) | Lưu biểu đồ vào `thu_muc_ra` và trả về danh sách đường dẫn ảnh. |
 
 - `thong_ke_lam_sach` trả đúng bốn khóa `gia_tri_thieu`, `ban_ghi_trung`, `kieu_sai`, `danh_muc_chuan_hoa`. Mỗi giá trị là số nguyên. Số giờ không có cặp khi ghép và các số đếm chi tiết khác được ghi vào nhật ký.
 - Trong sáu hàm trên, chỉ `ve_bieu_do` được ghi tệp, trong `thu_muc_ra`. Gọi `lam_sach(df)` hai lần trên cùng một bảng phải cho kết quả bằng nhau.
@@ -62,14 +65,14 @@ Gói `phu_tai_dien` xuất đúng sáu hàm sau qua `src/phu_tai_dien/__init__.p
 - Mọi lỗi dữ liệu dùng `LoiDuLieu`; thiếu cột dùng `ThieuCotError` (tệp `lop_co_so.py` đã có).
 
 **Mốc cần có sớm để không ai bị chặn:**
-- Ngày 1: Hoàng đẩy `cau_hinh.py` (đọc được `cau_hinh.yaml`) lên `main`. Hải và Thành cần nó để lấy đường dẫn và tham số.
+- Ngày 1: C đẩy `cau_hinh.py` (đọc được `cau_hinh.yaml`) lên `main`. B và A cần nó để lấy đường dẫn và tham số.
 - Cuối ngày 2, Thành giao ba bảng thô mẫu đọc được offline. Hải giao một bảng sạch mẫu theo giờ, đúng kiểu và tên cột ở mục 6 của từ điển. Bảng mẫu có thể tính tay trước khi hoàn thiện bộ ghép. Hải quản lý các CSV nhỏ trong `tests/du_lieu_mau/`.
 - Cùng ngày, Thành và Hải gửi Hoàng tên phương thức, tham số và kiểu kết quả dùng để nối các bước trong `chay.py`.
 - Cuối ngày 3, cả nhóm chạy thử từ ba bảng thô mẫu qua bước làm sạch, ghép giờ đến một bảng tổng hợp của Hoàng. Mỗi người sửa lỗi trong mô-đun mình phụ trách.
 
 ---
 
-## 2. Thành — Nạp dữ liệu
+## 2. Người A: Thành — Nạp dữ liệu
 
 **Vai trò:** đưa dữ liệu từ ba nguồn vào chương trình dưới dạng DataFrame đúng cột, và là người duy nhất được gọi mạng.
 
@@ -80,9 +83,9 @@ Gói `phu_tai_dien` xuất đúng sáu hàm sau qua `src/phu_tai_dien/__init__.p
 | `src/phu_tai_dien/nap.py` | Viết 3 lớp: `NguonEnergyCharts`, `NguonOpenMeteo`, `NguonNgayLe` |
 | `tests/test_nap.py` | Kiểm thử các lớp trên |
 | `data/raw/`, `data/external/` | Chạy tải dữ liệu thật (không commit) |
-| `src/phu_tai_dien/lop_co_so.py` | Bảo trì lớp cơ sở hiện có và hai ngoại lệ dùng chung. Thành trao đổi với Hải và Hoàng trước khi đổi giao diện. |
+| `src/phu_tai_dien/lop_co_so.py` | Bảo trì lớp cơ sở hiện có và hai ngoại lệ dùng chung. A trao đổi với B, C trước khi đổi giao diện. |
 
-Thành lấy tham số nguồn từ `cau_hinh.yaml` do cả nhóm quản lý. Việc nhận bảo trì lớp cơ sở không thay đổi lịch sử đóng góp.
+A lấy tham số nguồn từ `cau_hinh.yaml` do cả nhóm quản lý. Việc nhận bảo trì lớp cơ sở không thay đổi lịch sử đóng góp.
 
 ### Việc cần làm
 
@@ -92,10 +95,10 @@ Thành lấy tham số nguồn từ `cau_hinh.yaml` do cả nhóm quản lý. Vi
    - Phương thức `doc()` chỉ **đọc** CSV có sẵn, trả DataFrame, không gọi mạng và không ghi tệp.
    - `COT_BAT_BUOC` gồm `timestamp_utc`, `Load`, `Residual load`, `Solar`, `Wind onshore`, `Wind offshore`, `Renewable share of load`.
    - Lưu ý: năm 2026 phải tải đến hết 2026-11-30; không để tệp cũ `energy_charts_de_2026.csv` (đến 23/11) còn lại trước khi tải lại.
-2. **`NguonOpenMeteo(NguonDuLieu)`** (Thành tự viết; bản mẫu cũ không dùng)
+2. **`NguonOpenMeteo(NguonDuLieu)`** (A tự viết; bản mẫu cũ không dùng)
    - `tai_ve()` gọi Open-Meteo Archive với **16 toạ độ trong một yêu cầu** (danh sách `vung` trong yaml), `timezone=UTC`, 10 biến theo yaml. Kết quả JSON là danh sách 16 phần tử đúng thứ tự gửi; ghép thành **bảng dài** có thêm cột `bang`.
    - API hay lỗi: thử lại 5 lần, nghỉ 3 giây (`goi_api` trong yaml); tải theo từng đoạn thời gian; **chỉ ghi CSV sau khi cả đoạn tải thành công** để không để lại tệp hỏng.
-   - Chuỗi `time` không có múi giờ, gán UTC ở bước làm sạch (Hải làm), Thành giữ nguyên chuỗi gốc khi ghi CSV.
+   - Chuỗi `time` không có múi giờ, gán UTC ở bước làm sạch (B làm), A giữ nguyên chuỗi gốc khi ghi CSV.
    - Phải có `@property` (ví dụ `ma_vung`) và `@staticmethod` (ví dụ chuyển JSON sang bảng) theo bảng lớp trong README.
    - Xoá các tệp cũ `open_meteo_de_*.csv` của bản một điểm (Berlin) trước khi tải lại.
 3. **`NguonNgayLe(NguonDuLieu)`**
@@ -122,7 +125,7 @@ Thành lấy tham số nguồn từ `cau_hinh.yaml` do cả nhóm quản lý. Vi
 
 ---
 
-## 3. Hải — Làm sạch và ghép bảng
+## 3. Người B: Hải — Làm sạch và ghép bảng
 
 **Vai trò:** biến ba bảng thô thành một bảng theo giờ sạch, đúng kiểu, và chứng minh được các quyết định làm sạch.
 
@@ -183,7 +186,7 @@ Thành lấy tham số nguồn từ `cau_hinh.yaml` do cả nhóm quản lý. Vi
 
 ---
 
-## 4. Hoàng — Cấu hình, phân tích, biểu đồ, điểm vào chương trình
+## 4. Người C: Hoàng — Cấu hình, phân tích, biểu đồ, điểm vào chương trình
 
 **Vai trò:** dựng khung chạy cho cả nhóm, và trả lời câu hỏi nghiên cứu bằng số liệu và hình.
 
@@ -200,12 +203,12 @@ Thành lấy tham số nguồn từ `cau_hinh.yaml` do cả nhóm quản lý. Vi
 
 ### Việc cần làm
 
-1. **Ngày 1 — `CauHinh`:** đọc `cau_hinh.yaml`, kiểm tra giá trị (ngày bắt đầu và kết thúc hợp lệ, trọng số dương, `so_nhom` và `MSSV` điền đủ), cung cấp đường dẫn, ngưỡng, seed, danh sách vùng. Thiếu khoá thì ném `LoiDuLieu` nói rõ khoá nào. Đẩy lên `main` ngay để Thành và Hải dùng.
+1. **Ngày 1 — `CauHinh`:** đọc `cau_hinh.yaml`, kiểm tra giá trị (ngày bắt đầu và kết thúc hợp lệ, trọng số dương, `so_nhom` và `MSSV` điền đủ), cung cấp đường dẫn, ngưỡng, seed, danh sách vùng. Thiếu khoá thì ném `LoiDuLieu` nói rõ khoá nào. Đẩy lên `main` ngay để A và B dùng.
 2. **`chay.py`:** dùng `argparse`, các giai đoạn `nap`, `lam-sach`, `phan-tich`, `bieu-do`, `tat-ca`.
    - Chỉ giai đoạn `nap` được gọi `tai_ve()`; `tat-ca` chạy offline.
    - Thành công thoát mã 0; lỗi thì in thông báo rõ tệp, cột rồi thoát mã khác 0.
    - Ghi nhật ký `ket_qua/nhat_ky.log` và thống kê từ `thong_ke_lam_sach`.
-3. **`BoPhanTich`** (đầu vào là bảng theo giờ của Hải), cần trả lời hai câu hỏi trong đề:
+3. **`BoPhanTich`** (đầu vào là bảng theo giờ của B), cần trả lời hai câu hỏi trong đề:
    - **Nhịp tiêu thụ theo giờ:** trung bình `phu_tai_mw` theo giờ (0–23) × `nhom_nhiet_do` × `loai_ngay`.
    - **Dịch chuyển giờ đỉnh:** giờ có phụ tải cao nhất theo mùa và theo năm; thêm góc nhìn `phu_tai_du_mw`.
    - **Chênh lệch ngày làm việc và ngày nghỉ/lễ** theo nhóm nhiệt độ (nóng, rét đậm).
@@ -238,7 +241,7 @@ Thành lấy tham số nguồn từ `cau_hinh.yaml` do cả nhóm quản lý. Vi
 
 ## 5. Thứ tự và mốc thời gian (tính theo ngày làm việc, chỉnh theo hạn nộp thật)
 
-| Ngày | Thành | Hải | Hoàng |
+| Ngày | A (Thành) | B (Hải) | C (Hoàng) |
 |---|---|---|---|
 | 1 | Cùng họp chốt quy ước mục 1; bắt đầu `NguonEnergyCharts` | Họp; khảo sát ban đầu trên dữ liệu có sẵn, tạo `du_lieu_mau/` | Họp; **đẩy `CauHinh` lên `main`** |
 | 2 | Giao ba bảng thô mẫu và cách gọi bộ đọc | Giao bảng sạch mẫu và cách gọi bộ ghép | Dựng khung `chay.py`, `__init__.py` theo giao diện đã chốt |
@@ -247,3 +250,10 @@ Thành lấy tham số nguồn từ `cau_hinh.yaml` do cả nhóm quản lý. Vi
 | 5 | Hoàn tất test nạp, giao phần báo cáo và slide về nguồn kèm bảng số dòng | Hoàn tất test làm sạch, giao phần báo cáo và slide kèm bảng trước/sau | Hoàn tất test phân tích và biểu đồ, chuẩn bị phần kết quả |
 | 6 | README phần mình | README phần mình | Chạy `tat-ca` trên dữ liệu thật, bàn giao số liệu và hình |
 | 7 | Rà soát chéo, sửa lỗi | Rà soát chéo, sửa lỗi | Kiểm tra chương trình trên bản mã nguồn mới (mục 4.7) |
+
+## 6. Việc cần xác nhận trong nhóm
+
+- Hoàng đã điền nhóm 29 và ba MSSV theo thứ tự A, B, C.
+- Kiểm tra lại dân số và toạ độ 16 bang trong `cau_hinh.yaml` với số liệu Destatis (hiện là số xấp xỉ).
+- Xác nhận với giảng viên cách tính số khuyết tật trong dữ liệu nếu chưa chắc (điều kiện từ 3 trong 4 loại).
+- Xác nhận ngày bắt đầu phong toả `2020-03-22` dùng trong phân tích đại dịch.

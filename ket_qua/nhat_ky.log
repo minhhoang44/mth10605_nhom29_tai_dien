@@ -1,0 +1,107 @@
+2026-12-08 13:29:11,434 INFO Đã đủ dữ liệu trong /home/hoanghai/Documents/mth10605_nhom29_tai_dien-main/data/raw/energy_charts_de_2020.csv
+2026-12-08 13:29:11,642 INFO Đã đủ dữ liệu trong /home/hoanghai/Documents/mth10605_nhom29_tai_dien-main/data/raw/open_meteo_de_2020.csv
+2026-12-08 13:29:11,759 INFO Đã đủ dữ liệu trong /home/hoanghai/Documents/mth10605_nhom29_tai_dien-main/data/raw/energy_charts_de_2021.csv
+2026-12-08 13:29:11,971 INFO Đã đủ dữ liệu trong /home/hoanghai/Documents/mth10605_nhom29_tai_dien-main/data/raw/open_meteo_de_2021.csv
+2026-12-08 13:29:12,098 INFO Đã đủ dữ liệu trong /home/hoanghai/Documents/mth10605_nhom29_tai_dien-main/data/raw/energy_charts_de_2022.csv
+2026-12-08 13:29:12,319 INFO Đã đủ dữ liệu trong /home/hoanghai/Documents/mth10605_nhom29_tai_dien-main/data/raw/open_meteo_de_2022.csv
+2026-12-08 13:29:12,436 INFO Đã đủ dữ liệu trong /home/hoanghai/Documents/mth10605_nhom29_tai_dien-main/data/raw/energy_charts_de_2023.csv
+2026-12-08 13:29:12,658 INFO Đã đủ dữ liệu trong /home/hoanghai/Documents/mth10605_nhom29_tai_dien-main/data/raw/open_meteo_de_2023.csv
+2026-12-08 13:29:12,779 INFO Đã đủ dữ liệu trong /home/hoanghai/Documents/mth10605_nhom29_tai_dien-main/data/raw/energy_charts_de_2024.csv
+2026-12-08 13:29:12,989 INFO Đã đủ dữ liệu trong /home/hoanghai/Documents/mth10605_nhom29_tai_dien-main/data/raw/open_meteo_de_2024.csv
+2026-12-08 13:29:13,106 INFO Đã đủ dữ liệu trong /home/hoanghai/Documents/mth10605_nhom29_tai_dien-main/data/raw/energy_charts_de_2025.csv
+2026-12-08 13:29:13,317 INFO Đã đủ dữ liệu trong /home/hoanghai/Documents/mth10605_nhom29_tai_dien-main/data/raw/open_meteo_de_2025.csv
+2026-12-08 13:29:13,423 INFO Đã đủ dữ liệu trong /home/hoanghai/Documents/mth10605_nhom29_tai_dien-main/data/raw/energy_charts_de_2026.csv
+2026-12-08 13:29:13,619 INFO Đã đủ dữ liệu trong /home/hoanghai/Documents/mth10605_nhom29_tai_dien-main/data/raw/open_meteo_de_2026.csv
+2026-12-08 13:29:13,639 INFO Đã đủ dữ liệu trong /home/hoanghai/Documents/mth10605_nhom29_tai_dien-main/data/external/ngay_le_de.csv
+2026-12-08 13:29:15,934 INFO Phụ tải lệch trung vị trượt: 12 mốc
+2026-12-08 13:29:15,952 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:29:17,076 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:29:17,098 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:29:17,116 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:29:17,131 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:29:17,148 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:29:17,166 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:29:17,181 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:29:17,198 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:29:17,214 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:29:17,231 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:29:17,244 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:29:17,257 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:29:17,269 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:29:17,281 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:29:17,293 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:29:17,307 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:29:17,790 INFO Phụ tải 60624 giờ, thời tiết 60624 giờ, không có cặp 2 giờ, sau ghép 60623 giờ
+2026-12-08 13:29:17,835 INFO Thống kê làm sạch: {'so_dong_tho': {'phu_tai': 242496, 'thoi_tiet': 969984, 'ngay_le': 63}, 'thong_ke_lam_sach': {'gia_tri_thieu': 12, 'ban_ghi_trung': 0, 'kieu_sai': 1212543, 'danh_muc_chuan_hoa': 18}}
+2026-12-08 13:29:20,764 INFO Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-12-08 13:29:20,765 INFO Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-12-08 13:29:20,765 INFO Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-12-08 13:29:20,766 INFO Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-12-08 13:29:21,072 INFO Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-12-08 13:29:21,073 INFO Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-12-08 13:29:21,073 INFO Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-12-08 13:29:21,073 INFO Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-12-08 13:32:12,207 INFO Phụ tải lệch trung vị trượt: 12 mốc
+2026-12-08 13:32:12,225 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:32:13,373 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:32:13,388 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:32:13,403 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:32:13,418 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:32:13,430 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:32:13,443 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:32:13,455 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:32:13,468 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:32:13,480 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:32:13,493 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:32:13,505 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:32:13,518 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:32:13,530 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:32:13,542 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:32:13,555 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:32:13,568 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:32:14,045 INFO Phụ tải 60624 giờ, thời tiết 60624 giờ, không có cặp 2 giờ, sau ghép 60623 giờ
+2026-12-08 13:32:14,089 INFO Thống kê làm sạch: {'so_dong_tho': {'phu_tai': 242496, 'thoi_tiet': 969984, 'ngay_le': 63}, 'thong_ke_lam_sach': {'gia_tri_thieu': 12, 'ban_ghi_trung': 0, 'kieu_sai': 1212543, 'danh_muc_chuan_hoa': 18}}
+2026-12-08 13:32:16,955 INFO Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-12-08 13:32:16,956 INFO Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-12-08 13:32:16,956 INFO Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-12-08 13:32:16,956 INFO Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-12-08 13:32:17,261 INFO Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-12-08 13:32:17,262 INFO Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-12-08 13:32:17,262 INFO Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-12-08 13:32:17,262 INFO Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-12-08 13:32:19,930 INFO Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-12-08 13:32:19,931 INFO Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-12-08 13:32:19,931 INFO Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-12-08 13:32:19,931 INFO Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-12-08 13:32:20,245 INFO Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-12-08 13:32:20,245 INFO Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-12-08 13:32:20,245 INFO Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-12-08 13:32:20,246 INFO Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-12-08 13:34:02,472 INFO Phụ tải lệch trung vị trượt: 12 mốc
+2026-12-08 13:34:02,490 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:34:03,508 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:34:03,520 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:34:03,531 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:34:03,543 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:34:03,565 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:34:03,585 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:34:03,604 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:34:03,625 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:34:03,642 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:34:03,661 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:34:03,676 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:34:03,690 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:34:03,704 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:34:03,719 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:34:03,734 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:34:03,746 INFO Loại 0 dòng còn thiếu sau nội suy
+2026-12-08 13:34:04,170 INFO Phụ tải 60624 giờ, thời tiết 60624 giờ, không có cặp 2 giờ, sau ghép 60623 giờ
+2026-12-08 13:34:04,211 INFO Thống kê làm sạch: {'so_dong_tho': {'phu_tai': 242496, 'thoi_tiet': 969984, 'ngay_le': 63}, 'thong_ke_lam_sach': {'gia_tri_thieu': 12, 'ban_ghi_trung': 0, 'kieu_sai': 1212543, 'danh_muc_chuan_hoa': 18}}
+2026-12-08 13:34:07,174 INFO Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-12-08 13:34:07,175 INFO Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-12-08 13:34:07,175 INFO Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-12-08 13:34:07,175 INFO Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-12-08 13:34:07,481 INFO Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-12-08 13:34:07,482 INFO Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-12-08 13:34:07,482 INFO Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-12-08 13:34:07,483 INFO Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.

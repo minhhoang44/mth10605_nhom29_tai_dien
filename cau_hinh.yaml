@@ -140,6 +140,7 @@ phan_tich:
   cot_dinh: [phu_tai_mw, phu_tai_du_mw]
   # Giai doan dai dich (so sanh tuan truoc/trong phong toa, doi chung la cac nam sau dich).
   dai_dich:
+    nhiet_do_co_so_hdd: 18                     # HDD ngày = max(18 - nhiệt độ trung bình ngày, 0)
     ngay_phong_toa: "2020-03-22"             # TODO: xac nhan voi nguon chinh thuc
     tuan_truoc: [8, 11]                      # tuan ISO
     tuan_trong: [14, 17]
