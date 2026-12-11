@@ -1,0 +1,3 @@
+timestamp_utc,Load,Residual load,Solar,Wind onshore,Wind offshore,Renewable share of load
+2024-01-01T00:00:00+0000,50000,-20,0,1000,500,110
+2024-01-01T00:15:00+0000,51000,100,0,1100,600,95
