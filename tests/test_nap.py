@@ -180,7 +180,7 @@ def test_doc_khong_ghi_tep_va_nap_cap_nhat_so_dong(tmp_path, monkeypatch, ten, l
     assert len(nguon) == 0
     pd.testing.assert_frame_equal(nguon.nap(), nap.nap_du_lieu(tep))
     assert len(nguon) == 2
-    assert lop.__name__ in repr(nguon) and str(tep) in repr(nguon)
+    assert repr(nguon) == f"{lop.__name__}({str(tep)!r})"
     assert {p.name: p.read_bytes() for p in tmp_path.iterdir()} == truoc
 
 

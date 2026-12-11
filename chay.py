@@ -34,11 +34,10 @@ def ghi_json(du_lieu, dich):
 
 
 def tao_bang_sach(ch):
-    """Nối các bước của A và B. Giao diện ghép dự kiến là BoGhepBang(ch).ghep."""
+    """Đọc ba nguồn của Thành và chuyển các bảng thô cho bộ ghép của Hải."""
     lop_ghep = goi._ban_giao(goi._mo_dun_b, "BoGhepBang")
     ghep = lop_ghep(ch).ghep
-    nguon_sach = {}
-    thong_ke = {}
+    nguon_tho = {}
     so_dong = {}
     for ten in ["phu_tai", "thoi_tiet", "ngay_le"]:
         if ten == "ngay_le":
@@ -48,18 +47,20 @@ def tao_bang_sach(ch):
             tep = [ch.duong_dan("raw") / mau.format(nam=nam)
                    for nam in range(ch.ngay_bat_dau.year, ch.ngay_ket_thuc.year + 1)]
         truoc = pd.concat([goi.nap_du_lieu(p) for p in tep], ignore_index=True)
-        sau = goi.lam_sach(truoc)
-        thong_ke[ten] = goi.thong_ke_lam_sach(truoc, sau)
         so_dong[ten] = len(truoc)
-        nguon_sach[ten] = sau
-    return ghep(**nguon_sach), {"so_dong_tho": so_dong, "thong_ke_lam_sach": thong_ke}
+        nguon_tho[ten] = truoc
+    bang = ghep(**nguon_tho)
+    if bang.empty:
+        raise LoiDuLieu("Phụ tải và thời tiết không có giờ chung")
+    return bang, {"so_dong_tho": so_dong, "thong_ke_lam_sach": bang.attrs["thong_ke_lam_sach"]}
 
 
 def chay(ch, giai_doan, nhat_ky):
     if giai_doan == "nap":
-        from src.phu_tai_dien.nap import tai_du_lieu
+        from src.phu_tai_dien.nap import NguonEnergyCharts, NguonOpenMeteo, NguonNgayLe
 
-        tai_du_lieu(ch)
+        for nguon in (NguonEnergyCharts, NguonOpenMeteo, NguonNgayLe):
+            nguon(ch).tai_ve()
         return
 
     tep_sach = ch.duong_dan("processed") / "phu_tai_theo_gio.csv"

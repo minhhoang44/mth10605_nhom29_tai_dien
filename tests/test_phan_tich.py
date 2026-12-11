@@ -70,9 +70,6 @@ def test_cac_giai_doan_offline(tmp_path, monkeypatch):
     monkeypatch.setattr(ch, "duong_dan", lambda ten: tmp_path / ch.lay(f"duong_dan.{ten}"))
     # Giả lập đúng ranh giới bàn giao để không cần mạng hoặc sửa mã A/B.
     monkeypatch.setattr(goi, "nap_du_lieu", lambda tep: pd.DataFrame({"x": [1]}))
-    monkeypatch.setattr(goi, "lam_sach", lambda df: df.copy())
-    monkeypatch.setattr(goi, "thong_ke_lam_sach", lambda truoc, sau: {
-        k: 0 for k in ("gia_tri_thieu", "ban_ghi_trung", "kieu_sai", "danh_muc_chuan_hoa")})
 
     class GhepMau:
         def __init__(self, ch):
@@ -81,7 +78,10 @@ def test_cac_giai_doan_offline(tmp_path, monkeypatch):
         def ghep(self, phu_tai, thoi_tiet, ngay_le):
             assert len(phu_tai) == len(thoi_tiet) == 7
             assert len(ngay_le) == 1
-            return bang_gio()
+            bang = bang_gio()
+            bang.attrs["thong_ke_lam_sach"] = {
+                k: 0 for k in ("gia_tri_thieu", "ban_ghi_trung", "kieu_sai", "danh_muc_chuan_hoa")}
+            return bang
 
     monkeypatch.setattr(goi._mo_dun_b, "BoGhepBang", GhepMau, raising=False)
     log = logging.getLogger("test")
