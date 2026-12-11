@@ -96,7 +96,7 @@ roi chay buoc 4. Thu muc `data/` khong duoc dua len GitHub (da loai trong `.giti
 ```
 
 Luong du lieu mot chieu: `raw/external` -> `processed` -> `ket_qua`.
-Sau khi tich hop buoc lam sach, co the chay lai `tat-ca` tu du lieu tho de tao lai `data/processed/` va `ket_qua/`.
+Chay lai `tat-ca` tu du lieu tho de tao lai `data/processed/` va `ket_qua/`.
 
 ## Danh sach lop
 | Lop | Tep | Trach nhiem |
@@ -141,12 +141,12 @@ Bang nay phai khop voi ma that khi nop bai.
 So dong that truoc/sau tung buoc ghi o `ket_qua/tom_tat.json` va `ket_qua/nhat_ky.log`.
 Trong phần làm sạch của Hải, mỗi giờ chỉ được tính trung bình khi có đủ bốn mốc phụ tải 15 phút sau nội suy. Bảng phụ tải theo giờ sau đó được ghép với bảng thời tiết theo giờ UTC.
 
-Kết quả tham chiếu từ nhánh `hoanghai` (commit `672e890`): từ 242.496 dòng phụ tải, 969.984 dòng thời tiết và 63 dòng ngày lễ, Hải thu được 60.623 giờ sau ghép. Nhóm dùng con số này để đối chiếu khi tích hợp phần làm sạch vào `main`.
+Lần chạy `tat-ca` trên `main` từ dữ liệu thô cho 60.623 giờ sau ghép, khớp với kết quả tham chiếu của Hải (commit `672e890`).
 
 ## Ket qua chinh
-Ket qua phan tich duoc doi chieu bang ma tren `main` voi bang theo gio cua Hai
-(commit `672e890`). Khi tich hop xong buoc lam sach, chay lai `--giai-doan tat-ca`
-va doi chieu `ket_qua/tom_tat.json` voi bao cao va slide.
+Ca 7 dong trong bang da duoc doi chieu voi `ket_qua/tom_tat.json` sau khi chay
+`python chay.py --giai-doan tat-ca` tu du lieu tho tren `main` (commit `8ae16dc`).
+Gia tri MW duoc lam tron den so nguyen, muc thay doi phan tram den hai chu so thap phan.
 
 | Chi so | Gia tri |
 |---|---|
