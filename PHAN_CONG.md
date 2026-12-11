@@ -132,6 +132,7 @@ Thành lấy tham số nguồn từ `cau_hinh.yaml` do cả nhóm quản lý. Vi
 |---|---|
 | `src/phu_tai_dien/lam_sach.py` | Viết 2 lớp: `BoLamSach`, `BoGhepBang` |
 | `tests/test_lam_sach.py` | Kiểm thử làm sạch và ghép |
+| `tests/conftest.py` | Hải chuẩn bị hai bộ dữ liệu dùng chung cho kiểm thử: `tho` đọc ba CSV nguồn và `sach` ghép chúng bằng `BoGhepBang`. |
 | `tests/du_lieu_mau/` | Các tệp CSV nhỏ chứa lỗi cố ý (xem dưới) |
 | `tu_dien_du_lieu.md` | Hải duy trì tên cột, kiểu, đơn vị và ví dụ bảng sau ghép. Thành đối chiếu cột thô, Hoàng đối chiếu cột phân tích. |
 | `notebooks/1.0-khao-sat-ban-dau.ipynb` | Khảo sát ban đầu: đếm thiếu, kiểu, trùng, bất thường |
@@ -149,7 +150,7 @@ Thành lấy tham số nguồn từ `cau_hinh.yaml` do cả nhóm quản lý. Vi
    - Giữ nguyên các giá trị trông lạ nhưng hợp lệ (mục 9 của từ điển): tỷ lệ tái tạo trên 100%, phụ tải dư âm.
    - Đếm số dòng bị xử lý theo từng loại để `thong_ke_lam_sach` trả về.
 2. **`BoGhepBang`**:
-   - Gộp phụ tải 15 phút → 1 giờ bằng trung bình (nhãn giờ là thời điểm bắt đầu).
+   - Gộp phụ tải 15 phút → 1 giờ bằng trung bình (nhãn giờ là thời điểm bắt đầu). Chỉ tính trung bình cho giờ có đủ bốn mốc sau nội suy.
    - Tính thời tiết cả nước từ 16 bang bằng **trung bình trọng số dân số** (trọng số từ `vung` trong yaml). Nếu một bang thiếu ở một giờ thì chia lại trọng số cho các bang còn lại, không coi là 0.
    - Ghép `inner` theo `thoi_diem_utc`; đếm số giờ không có cặp và ghi nhật ký (không để mất dữ liệu âm thầm).
    - Đổi sang `Europe/Berlin` **sau khi ghép** → cột `thoi_diem_dia_phuong`; hai ngày đổi giờ có 23 hoặc 25 giờ là bình thường.

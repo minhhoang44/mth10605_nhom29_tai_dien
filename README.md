@@ -139,7 +139,9 @@ Bang nay phai khop voi ma that khi nop bai.
 | 12 ngay le roi vao cuoi tuan | Phan loai uu tien "le" | Co quy tac ro rang, co kiem thu |
 
 So dong that truoc/sau tung buoc ghi o `ket_qua/tom_tat.json` va `ket_qua/nhat_ky.log`.
-Cap nhat bang nay cho khop voi ma khi hoan thien `lam_sach.py`.
+Trong phần làm sạch của Hải, mỗi giờ chỉ được tính trung bình khi có đủ bốn mốc phụ tải 15 phút sau nội suy. Bảng phụ tải theo giờ sau đó được ghép với bảng thời tiết theo giờ UTC.
+
+Kết quả tham chiếu từ nhánh `hoanghai` (commit `672e890`): từ 242.496 dòng phụ tải, 969.984 dòng thời tiết và 63 dòng ngày lễ, Hải thu được 60.623 giờ sau ghép. Nhóm dùng con số này để đối chiếu khi tích hợp phần làm sạch vào `main`.
 
 ## Ket qua chinh
 Cac con so duoi day lay tu `ket_qua/tom_tat.json` sau khi chay `--giai-doan tat-ca`
