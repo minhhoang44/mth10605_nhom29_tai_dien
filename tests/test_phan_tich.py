@@ -1,0 +1,115 @@
+from datetime import date
+import json
+import logging
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+import pandas as pd
+import pytest
+import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import chay
+from src import phu_tai_dien as goi
+from src.phu_tai_dien.cau_hinh import CauHinh
+from src.phu_tai_dien.lop_co_so import ThieuCotError
+
+
+def bang_gio():
+    return pd.DataFrame({
+        "thoi_diem_utc": pd.to_datetime(["2024-01-05 09:00", "2024-01-05 17:00",
+                                         "2024-01-06 09:00", "2024-01-06 17:00"], utc=True),
+        "gio": [10, 18, 10, 18], "nam": 2024, "mua_trong_nam": "dong",
+        "loai_ngay": ["lam_viec"] * 2 + ["cuoi_tuan", "cuoi_tuan"],
+        "nhom_nhiet_do": "ret_dam", "nhiet_do_c": -2,
+        "phu_tai_mw": [110, 130, 90, 100], "phu_tai_du_mw": [6, -4, 8, 8],
+    })
+
+
+def test_tinh_tay_va_lap_lai():
+    df = bang_gio()
+    assert goi.tong_hop(df, ["gio"]).phu_tai_mw.tolist() == [100, 115]
+    assert goi.tong_hop(df, []).iloc[0, 0] == 107.5
+    kq = goi.tra_loi_cau_hoi(df)
+    assert kq["chenh_lech_chung_mw"] == 25
+    assert any("+25.0 MW" in cau for cau in kq["ket_luan"])
+    assert kq["chenh_lech_nhiet_do"][0]["chenh_lech_mw"] == 25
+    dinh = {d["chi_so"]: d["gio"] for d in kq["gio_dinh"] if d["pham_vi"] == "nam"}
+    assert dinh == {"phu_tai_du_mw": 10, "phu_tai_mw": 18}
+    assert kq["thong_ke_dai_dich"]["did_hdd_mw"] is None
+    assert kq == goi.tra_loi_cau_hoi(df.iloc[::-1])
+    pd.testing.assert_frame_equal(df, bang_gio())
+
+
+def test_thieu_cot():
+    with pytest.raises(ThieuCotError, match="phu_tai_mw"):
+        goi.tong_hop(pd.DataFrame({"gio": [3]}), ["gio"])
+
+
+def test_did_co_kiem_soat_hdd():
+    rows = []
+    for nam in [2020, 2023, 2024, 2025]:
+        for tuan in [8, 14]:
+            for thu in [1, 2, 3]:
+                trong = tuan == 14
+                hdd = thu + 4 * (trong and nam == 2020)
+                tai = 100 + nam - 2020 + 2 * hdd + 5 * trong - 20 * (trong and nam == 2020)
+                rows.append({"thoi_diem_utc": date.fromisocalendar(nam, tuan, thu),
+                             "gio": 1 if not trong else 2, "nam": nam, "mua_trong_nam": "xuan",
+                             "loai_ngay": "lam_viec", "nhom_nhiet_do": "on_hoa",
+                             "phu_tai_mw": tai, "phu_tai_du_mw": tai, "nhiet_do_c": 18 - hdd})
+    kq = goi.tra_loi_cau_hoi(pd.DataFrame(rows))["thong_ke_dai_dich"]
+    assert kq["did_hdd_mw"] == pytest.approx(-20)
+    assert kq["ty_le_trong_tren_truoc_pct"]["2020"] == pytest.approx(100 * 97 / 104)
+
+
+def test_cac_giai_doan_offline(tmp_path, monkeypatch):
+    ch = CauHinh()
+    monkeypatch.setattr(ch, "duong_dan", lambda ten: tmp_path / ch.lay(f"duong_dan.{ten}"))
+    # Giả lập đúng ranh giới bàn giao để không cần mạng hoặc sửa mã A/B.
+    monkeypatch.setattr(goi, "nap_du_lieu", lambda tep: pd.DataFrame({"x": [1]}))
+    monkeypatch.setattr(goi, "lam_sach", lambda df: df.copy())
+    monkeypatch.setattr(goi, "thong_ke_lam_sach", lambda truoc, sau: {
+        k: 0 for k in ("gia_tri_thieu", "ban_ghi_trung", "kieu_sai", "danh_muc_chuan_hoa")})
+
+    class GhepMau:
+        def __init__(self, ch):
+            pass
+
+        def ghep(self, phu_tai, thoi_tiet, ngay_le):
+            assert len(phu_tai) == len(thoi_tiet) == 7
+            assert len(ngay_le) == 1
+            return bang_gio()
+
+    monkeypatch.setattr(goi._mo_dun_b, "BoGhepBang", GhepMau, raising=False)
+    log = logging.getLogger("test")
+    chay.chay(ch, "tat-ca", log)
+    def ket_qua():
+        return {p: p.read_bytes() for p in ch.duong_dan("ket_qua").rglob("*") if p.is_file()}
+    lan_dau = ket_qua()
+    assert len(list(ch.duong_dan("hinh").glob("*.png"))) == 4
+    assert json.loads(ch.duong_dan("tom_tat").read_text(encoding="utf-8"))["so_dong_sach"] == 4
+    chay.chay(ch, "tat-ca", log)
+    assert ket_qua() == lan_dau
+    for buoc in ["lam-sach", "phan-tich", "bieu-do"]:
+        chay.chay(ch, buoc, log)
+    assert ket_qua() == lan_dau
+
+
+def test_cli_tu_bang_sach(tmp_path):
+    goc = CauHinh.THU_MUC_GOC
+    mau = yaml.safe_load((goc / "cau_hinh.yaml").read_text(encoding="utf-8"))
+    for ten, duong_dan in mau["duong_dan"].items():
+        mau["duong_dan"][ten] = os.path.relpath(tmp_path / duong_dan, goc)
+    tep = tmp_path / "cau_hinh.yaml"
+    tep.write_text(yaml.safe_dump(mau), encoding="utf-8")
+    ch = CauHinh(tep)
+    ch.duong_dan("processed").mkdir(parents=True)
+    bang_gio().to_csv(ch.duong_dan("processed") / "phu_tai_theo_gio.csv", index=False)
+    for giai_doan in ["phan-tich", "bieu-do"]:
+        lenh = [sys.executable, str(goc / "chay.py"), "--giai-doan", giai_doan, "--cau-hinh", str(tep)]
+        subprocess.run(lenh, cwd=tmp_path, capture_output=True, check=True)
+    assert ch.duong_dan("tom_tat").is_file()
+    assert "Hoàn thành bieu-do" in ch.duong_dan("nhat_ky").read_text(encoding="utf-8")
