@@ -24,7 +24,7 @@ Cac phan cua cau tra loi:
 | Thoi tiet theo gio (Open-Meteo Archive) | REST API | https://archive-api.open-meteo.com/v1/archive | data/raw/ | Bang thoi tiet cho 16 vung (bang dai): nhiet do, nhiet do cam nhan, may, buc xa, nang, gio... |
 | Ngay le toan quoc cua Duc | CSV (ngay_le_de.csv) sinh bang thu vien python-holidays (giay phep MIT) | https://pypi.org/project/holidays/ | data/external/ | Bang tra cuu: ngay, ten ngay le |
 
-- Hai bang phu tai va thoi tiet co luoc do cot khac nhau va duoc ghep bang `merge`
+- Hai bang phu tai va thoi tiet co luoc do cot khac nhau va duoc ghep bang `join`
   theo khoa **gio (UTC)**; thieu mot trong hai thi khong tra loi duoc cau hoi.
 - Thoi tiet lay tai 16 diem (mot thanh pho lon cho moi bang, khai bao trong `cau_hinh.yaml`).
   Nhiet do ca nuoc la **trung binh co trong so dan so cua 16 bang**.
@@ -95,8 +95,8 @@ roi chay buoc 4. Thu muc `data/` khong duoc dua len GitHub (da loai trong `.giti
 `-- tai_lieu/             # BAO_CAO.pdf, SLIDE.pdf, tu_dien_du_lieu.md
 ```
 
-Luong du lieu mot chieu: `raw/external` -> `interim` -> `processed` -> `ket_qua`.
-Xoa `interim/`, `processed/`, `ket_qua/` roi chay lai se tao lai toan bo.
+Luong du lieu mot chieu: `raw/external` -> `processed` -> `ket_qua`.
+Sau khi tich hop buoc lam sach, co the chay lai `tat-ca` tu du lieu tho de tao lai `data/processed/` va `ket_qua/`.
 
 ## Danh sach lop
 | Lop | Tep | Trach nhiem |
@@ -144,17 +144,19 @@ Trong phần làm sạch của Hải, mỗi giờ chỉ được tính trung bì
 Kết quả tham chiếu từ nhánh `hoanghai` (commit `672e890`): từ 242.496 dòng phụ tải, 969.984 dòng thời tiết và 63 dòng ngày lễ, Hải thu được 60.623 giờ sau ghép. Nhóm dùng con số này để đối chiếu khi tích hợp phần làm sạch vào `main`.
 
 ## Ket qua chinh
-Cac con so duoi day lay tu `ket_qua/tom_tat.json` sau khi chay `--giai-doan tat-ca`
-va phai trung voi bao cao va slide.
+Ket qua phan tich duoc doi chieu bang ma tren `main` voi bang theo gio cua Hai
+(commit `672e890`). Khi tich hop xong buoc lam sach, chay lai `--giai-doan tat-ca`
+va doi chieu `ket_qua/tom_tat.json` voi bao cao va slide.
 
 | Chi so | Gia tri |
 |---|---|
-| So dong tho / so dong sach | (dien tu tom_tat.json) |
-| Phu tai trung binh mua dong / mua he (MW) | (dien tu tom_tat.json) |
-| Chenh lech ngay lam viec - ngay nghi/le (MW) | (dien tu tom_tat.json) |
-| Gio dinh Load theo nam / theo mua | (dien tu tom_tat.json) |
-| Gio dinh Residual load theo nam | (dien tu tom_tat.json) |
-| Giai doan dai dich: ty le tuan 14-17 / tuan 8-11 so voi doi chung | (dien tu tom_tat.json) |
+| So dong tho / so dong sach | 242.496 dong phu tai, 969.984 dong thoi tiet, 63 dong ngay le / 60.623 gio sau ghep |
+| Phu tai trung binh mua dong / mua he (MW) | 59.182 / 50.454 |
+| Chenh lech ngay lam viec - ngay nghi/le (MW) | 9.970; nhom ret dam: 8.825; nhom nong: 10.900 |
+| Gio dinh Load theo nam / theo mua | 11 gio o tung nam; 18 gio mua dong, 11 gio o ba mua con lai |
+| Gio dinh Residual load theo nam | 19 gio nam 2020; 19 va 20 gio dong hang nam 2023 (69 ngay moi gio); 20 gio o cac nam con lai |
+| Giai doan dai dich: muc thay doi tu tuan 8-11 sang tuan 14-17 | -15,10% nam 2020; -6,50% nam 2023; -5,87% nam 2024; -8,95% nam 2025 |
+| Chenh lech kep co dieu chinh theo do lanh (HDD) | -5.461 MW |
 
 Bieu do nam trong `ket_qua/hinh/`, bang nam trong `ket_qua/bang/`.
 
@@ -168,7 +170,16 @@ Gioi han:
   trong cung mot nam (tuan 8-11 so voi tuan 14-17).
 
 ## Moi truong
-- Python 3.11 tro len (dien phien ban that da chay, vi du 3.11.9)
-- He dieu hanh: dien nhung he da chay thu (vi du Windows 11, Ubuntu 22.04)
+- Yeu cau cua do an: Python 3.11 tro len.
+- Da chay phan tich va ve bieu do tren `main` bang Python 3.14.5 (Windows). Hai ghi nhan Python 3.14.10 (Linux) cho ban tren nhanh `hoanghai`.
 - Thu vien: xem `requirements.txt` (ghim `==`), gom ca `holidays`
 - Seed ngau nhien: khai bao trong `cau_hinh.yaml`
+
+## Dung trong Python
+
+Tu thu muc goc, chay `$env:PYTHONPATH = "src"` (PowerShell) hoac `export PYTHONPATH=src` (Bash) truoc khi dung `import phu_tai_dien`.
+Notebook khao sat tren nhanh `hoanghai` tu thiet lap duong dan. Mo bang Jupyter hoac VS Code va chon kernel cua moi truong du an.
+
+- Trong ban cua Hai, `data/processed/phu_tai_theo_gio.csv` co 24 cot. Tep `phu_tai_theo_gio.json` cung thu muc ghi so dong tho va thong ke lam sach.
+- `ket_qua/bang/` chua 6 bang CSV khi chay phan tich tren `main`. Ban tham chieu cua Hai co 8 bang.
+- Bao cao va slide cua Hai nam trong `tai_lieu/` tren nhanh `hoanghai`. Tu dien cot nam o `tu_dien_du_lieu.md` tai thu muc goc.
