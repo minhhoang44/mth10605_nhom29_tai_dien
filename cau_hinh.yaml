@@ -14,11 +14,11 @@ duong_dan:
 
 nhom:
   so_nhom: "29"
-  thanh_vien: ["24280104", "24280062", "24280065"]  # Thu tu A, B, C
+  thanh_vien: ["24280065", "24280104", "24280062"]
 
 thoi_gian:
   bat_dau: "2020-01-01"
-  ket_thuc: "2026-11-30"                     # da thu: Open-Meteo va Energy-Charts deu co du lieu den ngay nay
+  ket_thuc: "2026-11-30"                     # Open-Meteo va Energy-Charts deu du du lieu den ngay nay
   mui_gio_hien_thi: "Europe/Berlin"          # chi doi sang mui gio nay SAU khi ghep theo UTC
 
 nguon:
@@ -58,7 +58,8 @@ nguon:
     cot_ten: ten_ngay_le
 
 goi_api:
-  thoi_gian_cho_giay: 60
+  thoi_gian_cho_giay: 180                    # phan hoi tron nam lon hon, can timeout dai hon
+  cho_429_ban_dau_giay: 60                  # doc lap timeout, tang dan khi bi gioi han API
   so_lan_thu_lai: 5                          # API Open-Meteo loi ngau nhien (HTTP 500, noi dung rong), da thay can toi 3 lan
   nghi_giua_cac_lan_goi_giay: 3.0
 
