@@ -24,7 +24,7 @@ Cac phan cua cau tra loi:
 | Thoi tiet theo gio (Open-Meteo Archive) | REST API | https://archive-api.open-meteo.com/v1/archive | data/raw/ | Bang thoi tiet cho 16 vung (bang dai): nhiet do, nhiet do cam nhan, may, buc xa, nang, gio... |
 | Ngay le toan quoc cua Duc | CSV (ngay_le_de.csv) sinh bang thu vien python-holidays (giay phep MIT) | https://pypi.org/project/holidays/ | data/external/ | Bang tra cuu: ngay, ten ngay le |
 
-- Hai bang phu tai va thoi tiet co luoc do cot khac nhau va duoc ghep bang `merge`
+- Hai bang phu tai va thoi tiet co luoc do cot khac nhau va duoc ghep bang `join`
   theo khoa **gio (UTC)**; thieu mot trong hai thi khong tra loi duoc cau hoi.
 - Thoi tiet lay tai 16 diem (mot thanh pho lon cho moi bang, khai bao trong `cau_hinh.yaml`).
   Nhiet do ca nuoc la **trung binh co trong so dan so cua 16 bang**.
@@ -36,9 +36,7 @@ Cac phan cua cau tra loi:
 Yeu cau: Python 3.11 tro len, Git.
 
 ```bash
-# 1. Lay ma nguon
-git clone https://github.com/<tai-khoan>/<ten-kho>.git
-cd <ten-kho>
+# 1. Mo terminal trong thu muc chua chay.py va cau_hinh.yaml.
 
 # 2. Tao moi truong ao va cai thu vien
 python -m venv .venv
@@ -92,10 +90,10 @@ roi chay buoc 4. Thu muc `data/` khong duoc dua len GitHub (da loai trong `.giti
 |-- notebooks/
 |   `-- 1.0-khao-sat-ban-dau.ipynb
 |-- ket_qua/              # sinh ra khi chay (hinh/, bang/, tom_tat.json, nhat_ky.log)
-`-- tai_lieu/             # BAO_CAO.pdf, SLIDE.pdf, tu_dien_du_lieu.md
+`-- tai_lieu/             # BAO_CAO.pdf, SLIDE.pdf
 ```
 
-Luong du lieu mot chieu: `raw/external` -> `interim` -> `processed` -> `ket_qua`.
+Luong du lieu mot chieu: `raw/external` -> `processed` -> `ket_qua`.
 Xoa `interim/`, `processed/`, `ket_qua/` roi chay lai se tao lai toan bo.
 
 ## Danh sach lop
@@ -120,7 +118,7 @@ Xoa `interim/`, `processed/`, `ket_qua/` roi chay lai se tao lai toan bo.
 - Sau ham cong khai cua goi `phu_tai_dien`: `nap_du_lieu`, `lam_sach`, `thong_ke_lam_sach`,
   `tong_hop`, `tra_loi_cau_hoi`, `ve_bieu_do`.
 
-Bang nay phai khop voi ma that khi nop bai.
+
 
 ## Quyet dinh lam sach du lieu
 | Khuyet tat | Cach xu ly | Ly do chon |
@@ -139,7 +137,7 @@ Bang nay phai khop voi ma that khi nop bai.
 | 12 ngay le roi vao cuoi tuan | Phan loai uu tien "le" | Co quy tac ro rang, co kiem thu |
 
 So dong that truoc/sau tung buoc ghi o `ket_qua/tom_tat.json` va `ket_qua/nhat_ky.log`.
-Cap nhat bang nay cho khop voi ma khi hoan thien `lam_sach.py`.
+Chỉ gộp giờ có đủ 4 mốc phụ tải sau nội suy. Một giờ đầu và một giờ cuối không khớp giữa hai nguồn do biên năm của phụ tải dùng ngày Đức, còn thời tiết dùng ngày UTC.
 
 ## Ket qua chinh
 Cac con so duoi day lay tu `ket_qua/tom_tat.json` sau khi chay `--giai-doan tat-ca`
@@ -147,12 +145,15 @@ va phai trung voi bao cao va slide.
 
 | Chi so | Gia tri |
 |---|---|
-| So dong tho / so dong sach | (dien tu tom_tat.json) |
-| Phu tai trung binh mua dong / mua he (MW) | (dien tu tom_tat.json) |
-| Chenh lech ngay lam viec - ngay nghi/le (MW) | (dien tu tom_tat.json) |
-| Gio dinh Load theo nam / theo mua | (dien tu tom_tat.json) |
-| Gio dinh Residual load theo nam | (dien tu tom_tat.json) |
-| Giai doan dai dich: ty le tuan 14-17 / tuan 8-11 so voi doi chung | (dien tu tom_tat.json) |
+| Số dòng thô → số giờ sau ghép | 242.496 dòng phụ tải, 969.984 dòng thời tiết và 63 ngày lễ → 60.623 giờ |
+| Phụ tải trung bình mùa đông / mùa hè | 59.182 / 50.454 MW |
+| Phụ tải ngày làm việc trừ ngày nghỉ/lễ | 9.970 MW, riêng nhóm rét đậm 8.825 MW và nhóm nóng 10.900 MW |
+| Giờ đỉnh phụ tải phổ biến nhất | 11 giờ ở từng năm. Theo mùa là 18 giờ vào mùa đông và 11 giờ ở ba mùa còn lại |
+| Giờ đỉnh phụ tải dư phổ biến nhất | 19 giờ năm 2020, 2023 và 20 giờ các năm còn lại |
+| Thay đổi giữa hai kỳ trong năm | −15,10% năm 2020 và −6,50%, −5,87%, −8,95% lần lượt trong 2023–2025 |
+| Chênh lệch trong chênh lệch có điều chỉnh HDD | −5.461 MW |
+
+Mỗi ngày chọn mốc phụ tải lớn nhất theo giờ Đức, rồi lấy giờ xuất hiện nhiều nhất trong từng nhóm. Khi hòa, chọn giờ sớm hơn. Hồi quy DiD dùng phụ tải trung bình ngày làm việc, hiệu ứng cố định theo năm, chỉ báo kỳ, tương tác năm dịch × kỳ và HDD = max(18 − nhiệt độ trung bình ngày, 0). Hệ số tương tác là ước lượng quan sát, còn phụ thuộc giả định xu hướng song song.
 
 Bieu do nam trong `ket_qua/hinh/`, bang nam trong `ket_qua/bang/`.
 
@@ -166,7 +167,16 @@ Gioi han:
   trong cung mot nam (tuan 8-11 so voi tuan 14-17).
 
 ## Moi truong
-- Python 3.11 tro len (dien phien ban that da chay, vi du 3.11.9)
-- He dieu hanh: dien nhung he da chay thu (vi du Windows 11, Ubuntu 22.04)
+- Python 3.11 trở lên. Đã chạy bằng Python 3.14.10.
+- Hệ điều hành đã kiểm thử: Linux.
 - Thu vien: xem `requirements.txt` (ghim `==`), gom ca `holidays`
 - Seed ngau nhien: khai bao trong `cau_hinh.yaml`
+
+## Dùng trong Python
+
+Từ thư mục gốc, đặt `PYTHONPATH=src` khi chạy mã nhập gói `phu_tai_dien`.
+Notebook trong `notebooks/` tự thiết lập đường dẫn. Có thể mở bằng Jupyter hoặc VS Code với kernel dùng cùng môi trường Python.
+
+- `data/processed/phu_tai_theo_gio.csv` chứa bảng phân tích 24 cột. Tệp JSON cùng tên ghi số dòng thô và thống kê làm sạch.
+- `ket_qua/bang/` chứa tám bảng kết quả dùng để đối chiếu từng con số.
+- Báo cáo và slide nằm trong `tai_lieu/`. Lược đồ cột nằm trong `tu_dien_du_lieu.md` ở thư mục gốc.

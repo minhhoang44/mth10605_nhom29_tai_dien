@@ -1,0 +1,2952 @@
+{
+  "nhip_ngay": [
+    {
+      "gio": 0,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 45996.6012175325
+    },
+    {
+      "gio": 0,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 49008.5897582697
+    },
+    {
+      "gio": 0,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "le",
+      "phu_tai_mw": 41827.384375
+    },
+    {
+      "gio": 0,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 41177.8647727273
+    },
+    {
+      "gio": 0,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 44578.9689473684
+    },
+    {
+      "gio": 0,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 40984.0271258503
+    },
+    {
+      "gio": 0,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 43980.6001356852
+    },
+    {
+      "gio": 0,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "le",
+      "phu_tai_mw": 40925.8770833333
+    },
+    {
+      "gio": 0,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 50018.2046153846
+    },
+    {
+      "gio": 0,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 53229.6251838235
+    },
+    {
+      "gio": 0,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "le",
+      "phu_tai_mw": 44363.64375
+    },
+    {
+      "gio": 1,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 44019.2730919003
+    },
+    {
+      "gio": 1,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 47255.3173218673
+    },
+    {
+      "gio": 1,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "le",
+      "phu_tai_mw": 40061.3319444444
+    },
+    {
+      "gio": 1,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 39851.7193548387
+    },
+    {
+      "gio": 1,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 43306.3530405405
+    },
+    {
+      "gio": 1,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 39099.6337837838
+    },
+    {
+      "gio": 1,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 42436.5601851852
+    },
+    {
+      "gio": 1,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "le",
+      "phu_tai_mw": 39136.7952380952
+    },
+    {
+      "gio": 1,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 48253.6599206349
+    },
+    {
+      "gio": 1,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 51390.5023722628
+    },
+    {
+      "gio": 1,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "le",
+      "phu_tai_mw": 42634.93125
+    },
+    {
+      "gio": 2,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 42984.9703470032
+    },
+    {
+      "gio": 2,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 46519.0453658537
+    },
+    {
+      "gio": 2,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "le",
+      "phu_tai_mw": 39260.0668918919
+    },
+    {
+      "gio": 2,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 39011.8545454545
+    },
+    {
+      "gio": 2,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 42546.984
+    },
+    {
+      "gio": 2,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 37960.6124188312
+    },
+    {
+      "gio": 2,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 41642.5507718121
+    },
+    {
+      "gio": 2,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "le",
+      "phu_tai_mw": 37589.59375
+    },
+    {
+      "gio": 2,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 47204.70859375
+    },
+    {
+      "gio": 2,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 50677.8350719424
+    },
+    {
+      "gio": 2,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "le",
+      "phu_tai_mw": 41652.1375
+    },
+    {
+      "gio": 3,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 42575.3901057402
+    },
+    {
+      "gio": 3,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 46703.0235520095
+    },
+    {
+      "gio": 3,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "le",
+      "phu_tai_mw": 38766.0973684211
+    },
+    {
+      "gio": 3,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 39410.5520833333
+    },
+    {
+      "gio": 3,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 42495.7902777778
+    },
+    {
+      "gio": 3,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 37419.0067880795
+    },
+    {
+      "gio": 3,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 41703.8355914718
+    },
+    {
+      "gio": 3,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "le",
+      "phu_tai_mw": 37271.9555555556
+    },
+    {
+      "gio": 3,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 46705.3026515152
+    },
+    {
+      "gio": 3,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 50781.094137931
+    },
+    {
+      "gio": 3,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "le",
+      "phu_tai_mw": 41062.74
+    },
+    {
+      "gio": 4,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 42610.2761029412
+    },
+    {
+      "gio": 4,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 47981.1349941038
+    },
+    {
+      "gio": 4,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "le",
+      "phu_tai_mw": 38771.4677631579
+    },
+    {
+      "gio": 4,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 39139.9090909091
+    },
+    {
+      "gio": 4,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 43137.6086206897
+    },
+    {
+      "gio": 4,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 37361.8267123288
+    },
+    {
+      "gio": 4,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 42724.1093490305
+    },
+    {
+      "gio": 4,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "le",
+      "phu_tai_mw": 37426.65
+    },
+    {
+      "gio": 4,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 46709.2367647059
+    },
+    {
+      "gio": 4,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 51936.8175806452
+    },
+    {
+      "gio": 4,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "le",
+      "phu_tai_mw": 41611.2708333333
+    },
+    {
+      "gio": 5,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 42713.3936962751
+    },
+    {
+      "gio": 5,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 51198.9212833914
+    },
+    {
+      "gio": 5,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "le",
+      "phu_tai_mw": 38730.9048780488
+    },
+    {
+      "gio": 5,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 40282.3875
+    },
+    {
+      "gio": 5,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 46203.1897058824
+    },
+    {
+      "gio": 5,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 37733.8739361702
+    },
+    {
+      "gio": 5,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 45658.0003151261
+    },
+    {
+      "gio": 5,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "le",
+      "phu_tai_mw": 37678.2178571429
+    },
+    {
+      "gio": 5,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 46652.6256944444
+    },
+    {
+      "gio": 5,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 55019.3716049383
+    },
+    {
+      "gio": 5,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "le",
+      "phu_tai_mw": 41766.7083333333
+    },
+    {
+      "gio": 6,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 43474.1478510029
+    },
+    {
+      "gio": 6,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 58036.0848317865
+    },
+    {
+      "gio": 6,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "le",
+      "phu_tai_mw": 38882.205952381
+    },
+    {
+      "gio": 6,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 42416.7607142857
+    },
+    {
+      "gio": 6,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 52743.6025
+    },
+    {
+      "gio": 6,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 38937.5808243728
+    },
+    {
+      "gio": 6,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 52219.8084965035
+    },
+    {
+      "gio": 6,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "le",
+      "phu_tai_mw": 38163.1230769231
+    },
+    {
+      "gio": 6,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 47137.6240131579
+    },
+    {
+      "gio": 6,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 61398.2046407186
+    },
+    {
+      "gio": 6,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "le",
+      "phu_tai_mw": 41381.025
+    },
+    {
+      "gio": 7,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 45878.5877994012
+    },
+    {
+      "gio": 7,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 63327.804146778
+    },
+    {
+      "gio": 7,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "le",
+      "phu_tai_mw": 40549.5475
+    },
+    {
+      "gio": 7,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 43841.8611111111
+    },
+    {
+      "gio": 7,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 57246.0653846154
+    },
+    {
+      "gio": 7,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 41104.3328767123
+    },
+    {
+      "gio": 7,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 57080.7321974965
+    },
+    {
+      "gio": 7,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "le",
+      "phu_tai_mw": 39858.985
+    },
+    {
+      "gio": 7,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 49338.1319078947
+    },
+    {
+      "gio": 7,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 66677.7315789474
+    },
+    {
+      "gio": 7,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "le",
+      "phu_tai_mw": 42552.2875
+    },
+    {
+      "gio": 8,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 49337.5830414013
+    },
+    {
+      "gio": 8,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 66137.6113167476
+    },
+    {
+      "gio": 8,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "le",
+      "phu_tai_mw": 43365.1657894737
+    },
+    {
+      "gio": 8,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 44264.2
+    },
+    {
+      "gio": 8,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 59829.9717741935
+    },
+    {
+      "gio": 8,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 44523.3504237288
+    },
+    {
+      "gio": 8,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 60214.788125
+    },
+    {
+      "gio": 8,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "le",
+      "phu_tai_mw": 43029.3382352941
+    },
+    {
+      "gio": 8,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 52719.2003424658
+    },
+    {
+      "gio": 8,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 69590.9407094594
+    },
+    {
+      "gio": 8,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "le",
+      "phu_tai_mw": 44743.3041666667
+    },
+    {
+      "gio": 9,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 52841.8129222973
+    },
+    {
+      "gio": 9,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 67231.5155618687
+    },
+    {
+      "gio": 9,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "le",
+      "phu_tai_mw": 46488.6066666667
+    },
+    {
+      "gio": 9,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 46295.9626865672
+    },
+    {
+      "gio": 9,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 60499.9682330827
+    },
+    {
+      "gio": 9,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 47578.851779661
+    },
+    {
+      "gio": 9,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 61377.1660616438
+    },
+    {
+      "gio": 9,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "le",
+      "phu_tai_mw": 45714.0342592593
+    },
+    {
+      "gio": 9,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 55708.7599056604
+    },
+    {
+      "gio": 9,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 70340.9638888889
+    },
+    {
+      "gio": 9,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "le",
+      "phu_tai_mw": 48252.9625
+    },
+    {
+      "gio": 10,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 55185.1954545455
+    },
+    {
+      "gio": 10,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 68188.0622191011
+    },
+    {
+      "gio": 10,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "le",
+      "phu_tai_mw": 48448.9796296296
+    },
+    {
+      "gio": 10,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 47937.2713302752
+    },
+    {
+      "gio": 10,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 60875.3462398374
+    },
+    {
+      "gio": 10,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "le",
+      "phu_tai_mw": 46299.4625
+    },
+    {
+      "gio": 10,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 49443.7315371025
+    },
+    {
+      "gio": 10,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 62648.9431818182
+    },
+    {
+      "gio": 10,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "le",
+      "phu_tai_mw": 47405.5405172414
+    },
+    {
+      "gio": 10,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 57946.7642045455
+    },
+    {
+      "gio": 10,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 71356.9189285714
+    },
+    {
+      "gio": 10,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "le",
+      "phu_tai_mw": 52083.2916666667
+    },
+    {
+      "gio": 11,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 57148.4503816794
+    },
+    {
+      "gio": 11,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 69265.2469801223
+    },
+    {
+      "gio": 11,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "le",
+      "phu_tai_mw": 51124.97375
+    },
+    {
+      "gio": 11,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 49312.9308219178
+    },
+    {
+      "gio": 11,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 61486.2303787879
+    },
+    {
+      "gio": 11,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "le",
+      "phu_tai_mw": 46325.2333333333
+    },
+    {
+      "gio": 11,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 50805.7379963899
+    },
+    {
+      "gio": 11,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 63516.1339822404
+    },
+    {
+      "gio": 11,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "le",
+      "phu_tai_mw": 48908.0861111111
+    },
+    {
+      "gio": 11,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 59959.9211538462
+    },
+    {
+      "gio": 11,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 72313.8480263158
+    },
+    {
+      "gio": 11,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "le",
+      "phu_tai_mw": 53570.95
+    },
+    {
+      "gio": 12,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 57383.9087606838
+    },
+    {
+      "gio": 12,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 69285.4433447099
+    },
+    {
+      "gio": 12,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "le",
+      "phu_tai_mw": 51305.2644736842
+    },
+    {
+      "gio": 12,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 48704.8697142857
+    },
+    {
+      "gio": 12,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 61030.8926682692
+    },
+    {
+      "gio": 12,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "le",
+      "phu_tai_mw": 47472.11875
+    },
+    {
+      "gio": 12,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 51091.3628892734
+    },
+    {
+      "gio": 12,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 63413.9524348423
+    },
+    {
+      "gio": 12,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "le",
+      "phu_tai_mw": 48546.0522727273
+    },
+    {
+      "gio": 12,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 60679.4403846154
+    },
+    {
+      "gio": 12,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 71734.7641304348
+    },
+    {
+      "gio": 12,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "le",
+      "phu_tai_mw": 52941.825
+    },
+    {
+      "gio": 13,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 55977.5580717489
+    },
+    {
+      "gio": 13,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 68394.746005386
+    },
+    {
+      "gio": 13,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "le",
+      "phu_tai_mw": 49793.0926470588
+    },
+    {
+      "gio": 13,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 47232.6225
+    },
+    {
+      "gio": 13,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 60133.3279661017
+    },
+    {
+      "gio": 13,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "le",
+      "phu_tai_mw": 45280.3361111111
+    },
+    {
+      "gio": 13,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 49701.8683876812
+    },
+    {
+      "gio": 13,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 62488.2548828125
+    },
+    {
+      "gio": 13,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "le",
+      "phu_tai_mw": 46891.6705882353
+    },
+    {
+      "gio": 13,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 59259.3583333333
+    },
+    {
+      "gio": 13,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 70647.3916666667
+    },
+    {
+      "gio": 13,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "le",
+      "phu_tai_mw": 49599.35
+    },
+    {
+      "gio": 14,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 54705.7961009174
+    },
+    {
+      "gio": 14,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 67238.4475508318
+    },
+    {
+      "gio": 14,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "le",
+      "phu_tai_mw": 48617.0235294118
+    },
+    {
+      "gio": 14,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 45928.9174882629
+    },
+    {
+      "gio": 14,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 58703.8794478528
+    },
+    {
+      "gio": 14,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "le",
+      "phu_tai_mw": 43373.2175
+    },
+    {
+      "gio": 14,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 48463.7399628253
+    },
+    {
+      "gio": 14,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 61231.9622507122
+    },
+    {
+      "gio": 14,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "le",
+      "phu_tai_mw": 45703.6735294118
+    },
+    {
+      "gio": 14,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 58081.3727272727
+    },
+    {
+      "gio": 14,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 69409.3613636364
+    },
+    {
+      "gio": 15,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 54449.1798387097
+    },
+    {
+      "gio": 15,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 66705.1635608856
+    },
+    {
+      "gio": 15,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "le",
+      "phu_tai_mw": 48669.4708333333
+    },
+    {
+      "gio": 15,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 45378.5099770642
+    },
+    {
+      "gio": 15,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 57993.5893545279
+    },
+    {
+      "gio": 15,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "le",
+      "phu_tai_mw": 42602.7818181818
+    },
+    {
+      "gio": 15,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 47831.172243346
+    },
+    {
+      "gio": 15,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 60393.8600373134
+    },
+    {
+      "gio": 15,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "le",
+      "phu_tai_mw": 45078.48046875
+    },
+    {
+      "gio": 15,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 57941.725
+    },
+    {
+      "gio": 15,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 68085.5239130435
+    },
+    {
+      "gio": 16,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 55383.9437214612
+    },
+    {
+      "gio": 16,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 66833.1117699115
+    },
+    {
+      "gio": 16,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "le",
+      "phu_tai_mw": 49783.1583333333
+    },
+    {
+      "gio": 16,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 45408.584228972
+    },
+    {
+      "gio": 16,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 57302.2930528846
+    },
+    {
+      "gio": 16,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "le",
+      "phu_tai_mw": 42736.4977272727
+    },
+    {
+      "gio": 16,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 47837.2152884615
+    },
+    {
+      "gio": 16,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 59698.8846423017
+    },
+    {
+      "gio": 16,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "le",
+      "phu_tai_mw": 45302.4217741935
+    },
+    {
+      "gio": 16,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 59029.1944444444
+    },
+    {
+      "gio": 16,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 68884.0173076923
+    },
+    {
+      "gio": 16,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "le",
+      "phu_tai_mw": 51326.625
+    },
+    {
+      "gio": 17,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 57643.020890411
+    },
+    {
+      "gio": 17,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 68345.0803292894
+    },
+    {
+      "gio": 17,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "le",
+      "phu_tai_mw": 52048.5078947368
+    },
+    {
+      "gio": 17,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 46380.5441314554
+    },
+    {
+      "gio": 17,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 57559.1850490196
+    },
+    {
+      "gio": 17,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "le",
+      "phu_tai_mw": 42802.4638888889
+    },
+    {
+      "gio": 17,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 49386.2923076923
+    },
+    {
+      "gio": 17,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 60201.1828733766
+    },
+    {
+      "gio": 17,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "le",
+      "phu_tai_mw": 46707.8225806452
+    },
+    {
+      "gio": 17,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 61645.6109375
+    },
+    {
+      "gio": 17,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 71227.7196078431
+    },
+    {
+      "gio": 17,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "le",
+      "phu_tai_mw": 53488.925
+    },
+    {
+      "gio": 18,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 58542.1694444445
+    },
+    {
+      "gio": 18,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 68527.1462083333
+    },
+    {
+      "gio": 18,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "le",
+      "phu_tai_mw": 52492.4970588235
+    },
+    {
+      "gio": 18,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 47422.5706097561
+    },
+    {
+      "gio": 18,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 57682.0867584746
+    },
+    {
+      "gio": 18,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "le",
+      "phu_tai_mw": 44285.1222222222
+    },
+    {
+      "gio": 18,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 50404.6873348018
+    },
+    {
+      "gio": 18,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 60531.4946895425
+    },
+    {
+      "gio": 18,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "le",
+      "phu_tai_mw": 48312.6903225806
+    },
+    {
+      "gio": 18,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 62289.5888888889
+    },
+    {
+      "gio": 18,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 71195.0864285714
+    },
+    {
+      "gio": 18,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "le",
+      "phu_tai_mw": 54127.25625
+    },
+    {
+      "gio": 19,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 57212.1153162055
+    },
+    {
+      "gio": 19,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 66976.0630263158
+    },
+    {
+      "gio": 19,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "le",
+      "phu_tai_mw": 51515.0583333333
+    },
+    {
+      "gio": 19,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 47382.7802556818
+    },
+    {
+      "gio": 19,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 57154.4606132075
+    },
+    {
+      "gio": 19,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "le",
+      "phu_tai_mw": 45222.765625
+    },
+    {
+      "gio": 19,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 49965.2549369748
+    },
+    {
+      "gio": 19,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 59982.3238879736
+    },
+    {
+      "gio": 19,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "le",
+      "phu_tai_mw": 48687.1935483871
+    },
+    {
+      "gio": 19,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 60443.5181818182
+    },
+    {
+      "gio": 19,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 69461.3233766234
+    },
+    {
+      "gio": 19,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "le",
+      "phu_tai_mw": 53032.64375
+    },
+    {
+      "gio": 20,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 54307.8772644928
+    },
+    {
+      "gio": 20,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 63307.4906076135
+    },
+    {
+      "gio": 20,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "le",
+      "phu_tai_mw": 49743.05375
+    },
+    {
+      "gio": 20,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 46577.97125
+    },
+    {
+      "gio": 20,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 55314.0922011662
+    },
+    {
+      "gio": 20,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "le",
+      "phu_tai_mw": 45183.3625
+    },
+    {
+      "gio": 20,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 48185.9949203187
+    },
+    {
+      "gio": 20,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 57491.8870866142
+    },
+    {
+      "gio": 20,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "le",
+      "phu_tai_mw": 47695.4358333333
+    },
+    {
+      "gio": 20,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 57784.9664772727
+    },
+    {
+      "gio": 20,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 65738.2462365591
+    },
+    {
+      "gio": 20,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "le",
+      "phu_tai_mw": 50824.54
+    },
+    {
+      "gio": 21,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 52045.7555755396
+    },
+    {
+      "gio": 21,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 59648.8799511855
+    },
+    {
+      "gio": 21,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "le",
+      "phu_tai_mw": 48305.9696428571
+    },
+    {
+      "gio": 21,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 45777.5322115385
+    },
+    {
+      "gio": 21,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 53263.9351405623
+    },
+    {
+      "gio": 21,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "le",
+      "phu_tai_mw": 45722.0125
+    },
+    {
+      "gio": 21,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 46401.805615942
+    },
+    {
+      "gio": 21,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 54346.9337481698
+    },
+    {
+      "gio": 21,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "le",
+      "phu_tai_mw": 45894.8182692308
+    },
+    {
+      "gio": 21,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 55641.6344339623
+    },
+    {
+      "gio": 21,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 62790.44
+    },
+    {
+      "gio": 21,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "le",
+      "phu_tai_mw": 49478.88
+    },
+    {
+      "gio": 22,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 50573.4653368794
+    },
+    {
+      "gio": 22,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 56388.8624497992
+    },
+    {
+      "gio": 22,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "le",
+      "phu_tai_mw": 46885.7474137931
+    },
+    {
+      "gio": 22,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 44728.3393333333
+    },
+    {
+      "gio": 22,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 50526.7301775148
+    },
+    {
+      "gio": 22,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "le",
+      "phu_tai_mw": 45220.875
+    },
+    {
+      "gio": 22,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 44910.9727966102
+    },
+    {
+      "gio": 22,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 50945.6330344828
+    },
+    {
+      "gio": 22,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "le",
+      "phu_tai_mw": 44665.6163461538
+    },
+    {
+      "gio": 22,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 54530.2627118644
+    },
+    {
+      "gio": 22,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 59847.8088495575
+    },
+    {
+      "gio": 22,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "le",
+      "phu_tai_mw": 48745.28
+    },
+    {
+      "gio": 23,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 47559.7131399317
+    },
+    {
+      "gio": 23,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 52573.5069661458
+    },
+    {
+      "gio": 23,
+      "nhom_nhiet_do": "mat",
+      "loai_ngay": "le",
+      "phu_tai_mw": 44027.98125
+    },
+    {
+      "gio": 23,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 42256.8232142857
+    },
+    {
+      "gio": 23,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 47429.428125
+    },
+    {
+      "gio": 23,
+      "nhom_nhiet_do": "nong",
+      "loai_ngay": "le",
+      "phu_tai_mw": 42557.775
+    },
+    {
+      "gio": 23,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 42229.635451505
+    },
+    {
+      "gio": 23,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 47200.5696765499
+    },
+    {
+      "gio": 23,
+      "nhom_nhiet_do": "on_hoa",
+      "loai_ngay": "le",
+      "phu_tai_mw": 41968.0597826087
+    },
+    {
+      "gio": 23,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "cuoi_tuan",
+      "phu_tai_mw": 51892.6095238095
+    },
+    {
+      "gio": 23,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "lam_viec",
+      "phu_tai_mw": 56486.095766129
+    },
+    {
+      "gio": 23,
+      "nhom_nhiet_do": "ret_dam",
+      "loai_ngay": "le",
+      "phu_tai_mw": 46313.73
+    }
+  ],
+  "theo_mua": [
+    {
+      "mua_trong_nam": "dong",
+      "phu_tai_mw": 59182.011500728
+    },
+    {
+      "mua_trong_nam": "he",
+      "phu_tai_mw": 50453.9716954581
+    },
+    {
+      "mua_trong_nam": "thu",
+      "phu_tai_mw": 54699.1879895391
+    },
+    {
+      "mua_trong_nam": "xuan",
+      "phu_tai_mw": 53079.7896409153
+    }
+  ],
+  "chenh_theo_nhiet": [
+    {
+      "nhom_nhiet_do": "mat",
+      "lam_viec": 59665.7360758757,
+      "nghi_le": 49540.3532588925,
+      "chenh_lech_mw": 10125.3828169832
+    },
+    {
+      "nhom_nhiet_do": "nong",
+      "lam_viec": 57102.9703988126,
+      "nghi_le": 46202.723475136,
+      "chenh_lech_mw": 10900.2469236766
+    },
+    {
+      "nhom_nhiet_do": "on_hoa",
+      "lam_viec": 54506.2492664144,
+      "nghi_le": 44738.6209303919,
+      "chenh_lech_mw": 9767.6283360226
+    },
+    {
+      "nhom_nhiet_do": "ret_dam",
+      "lam_viec": 60806.9301295896,
+      "nghi_le": 51982.2295823195,
+      "chenh_lech_mw": 8824.7005472701
+    }
+  ],
+  "chenh_theo_gio_mua": [
+    {
+      "gio": 0,
+      "mua_trong_nam": "dong",
+      "lam_viec": 51548.1363309353,
+      "nghi_le": 48177.0790983607,
+      "chenh_lech_mw": 3371.0572325746
+    },
+    {
+      "gio": 0,
+      "mua_trong_nam": "he",
+      "lam_viec": 43720.1041575492,
+      "nghi_le": 40788.0625668449,
+      "chenh_lech_mw": 2932.0415907043
+    },
+    {
+      "gio": 0,
+      "mua_trong_nam": "thu",
+      "lam_viec": 46415.241518847,
+      "nghi_le": 43439.1713709677,
+      "chenh_lech_mw": 2976.0701478793
+    },
+    {
+      "gio": 0,
+      "mua_trong_nam": "xuan",
+      "lam_viec": 46619.4651515152,
+      "nghi_le": 43041.6715116279,
+      "chenh_lech_mw": 3577.7936398872
+    },
+    {
+      "gio": 1,
+      "mua_trong_nam": "dong",
+      "lam_viec": 49880.5284772182,
+      "nghi_le": 46282.867798913,
+      "chenh_lech_mw": 3597.6606783052
+    },
+    {
+      "gio": 1,
+      "mua_trong_nam": "he",
+      "lam_viec": 42153.2718818381,
+      "nghi_le": 39026.5537433155,
+      "chenh_lech_mw": 3126.7181385226
+    },
+    {
+      "gio": 1,
+      "mua_trong_nam": "thu",
+      "lam_viec": 44918.2407982262,
+      "nghi_le": 41651.9510752688,
+      "chenh_lech_mw": 3266.2897229573
+    },
+    {
+      "gio": 1,
+      "mua_trong_nam": "xuan",
+      "lam_viec": 45046.3808857809,
+      "nghi_le": 41173.9831976744,
+      "chenh_lech_mw": 3872.3976881065
+    },
+    {
+      "gio": 2,
+      "mua_trong_nam": "dong",
+      "lam_viec": 49172.8991007194,
+      "nghi_le": 45217.9251358696,
+      "chenh_lech_mw": 3954.9739648499
+    },
+    {
+      "gio": 2,
+      "mua_trong_nam": "he",
+      "lam_viec": 41283.3243982495,
+      "nghi_le": 37828.4978609626,
+      "chenh_lech_mw": 3454.8265372869
+    },
+    {
+      "gio": 2,
+      "mua_trong_nam": "thu",
+      "lam_viec": 44214.6314301552,
+      "nghi_le": 40570.8880829016,
+      "chenh_lech_mw": 3643.7433472537
+    },
+    {
+      "gio": 2,
+      "mua_trong_nam": "xuan",
+      "lam_viec": 44355.4984848485,
+      "nghi_le": 40116.7334134615,
+      "chenh_lech_mw": 4238.765071387
+    },
+    {
+      "gio": 3,
+      "mua_trong_nam": "dong",
+      "lam_viec": 49421.8019184652,
+      "nghi_le": 44866.6225543478,
+      "chenh_lech_mw": 4555.1793641174
+    },
+    {
+      "gio": 3,
+      "mua_trong_nam": "he",
+      "lam_viec": 41274.7245076586,
+      "nghi_le": 37272.6179144385,
+      "chenh_lech_mw": 4002.1065932201
+    },
+    {
+      "gio": 3,
+      "mua_trong_nam": "thu",
+      "lam_viec": 44505.2546008869,
+      "nghi_le": 40346.7298387097,
+      "chenh_lech_mw": 4158.5247621772
+    },
+    {
+      "gio": 3,
+      "mua_trong_nam": "xuan",
+      "lam_viec": 44706.8605477856,
+      "nghi_le": 39850.5187209302,
+      "chenh_lech_mw": 4856.3418268553
+    },
+    {
+      "gio": 4,
+      "mua_trong_nam": "dong",
+      "lam_viec": 50707.9092925659,
+      "nghi_le": 44976.8652173913,
+      "chenh_lech_mw": 5731.0440751746
+    },
+    {
+      "gio": 4,
+      "mua_trong_nam": "he",
+      "lam_viec": 42143.7548140044,
+      "nghi_le": 37129.6363636364,
+      "chenh_lech_mw": 5014.118450368
+    },
+    {
+      "gio": 4,
+      "mua_trong_nam": "thu",
+      "lam_viec": 45810.719345898,
+      "nghi_le": 40474.2411290323,
+      "chenh_lech_mw": 5336.4782168657
+    },
+    {
+      "gio": 4,
+      "mua_trong_nam": "xuan",
+      "lam_viec": 46085.0308857809,
+      "nghi_le": 40074.2175581395,
+      "chenh_lech_mw": 6010.8133276414
+    },
+    {
+      "gio": 5,
+      "mua_trong_nam": "dong",
+      "lam_viec": 53795.4118705036,
+      "nghi_le": 45155.9542119565,
+      "chenh_lech_mw": 8639.4576585471
+    },
+    {
+      "gio": 5,
+      "mua_trong_nam": "he",
+      "lam_viec": 44881.4587527352,
+      "nghi_le": 37324.2540106952,
+      "chenh_lech_mw": 7557.20474204
+    },
+    {
+      "gio": 5,
+      "mua_trong_nam": "thu",
+      "lam_viec": 49311.8711197339,
+      "nghi_le": 40989.215188172,
+      "chenh_lech_mw": 8322.6559315619
+    },
+    {
+      "gio": 5,
+      "mua_trong_nam": "xuan",
+      "lam_viec": 49411.441958042,
+      "nghi_le": 40385.6386046512,
+      "chenh_lech_mw": 9025.8033533908
+    },
+    {
+      "gio": 6,
+      "mua_trong_nam": "dong",
+      "lam_viec": 60409.9416666667,
+      "nghi_le": 45689.5350543478,
+      "chenh_lech_mw": 14720.4066123188
+    },
+    {
+      "gio": 6,
+      "mua_trong_nam": "he",
+      "lam_viec": 51108.2762035011,
+      "nghi_le": 38500.7811497326,
+      "chenh_lech_mw": 12607.4950537685
+    },
+    {
+      "gio": 6,
+      "mua_trong_nam": "thu",
+      "lam_viec": 56735.9027716186,
+      "nghi_le": 42295.75,
+      "chenh_lech_mw": 14440.1527716186
+    },
+    {
+      "gio": 6,
+      "mua_trong_nam": "xuan",
+      "lam_viec": 55967.0963869464,
+      "nghi_le": 41020.3198837209,
+      "chenh_lech_mw": 14946.7765032255
+    },
+    {
+      "gio": 7,
+      "mua_trong_nam": "dong",
+      "lam_viec": 65919.9432254197,
+      "nghi_le": 47798.4308423913,
+      "chenh_lech_mw": 18121.5123830283
+    },
+    {
+      "gio": 7,
+      "mua_trong_nam": "he",
+      "lam_viec": 56012.3521334792,
+      "nghi_le": 40754.4818181818,
+      "chenh_lech_mw": 15257.8703152974
+    },
+    {
+      "gio": 7,
+      "mua_trong_nam": "thu",
+      "lam_viec": 61819.7498891353,
+      "nghi_le": 44412.4840053763,
+      "chenh_lech_mw": 17407.2658837589
+    },
+    {
+      "gio": 7,
+      "mua_trong_nam": "xuan",
+      "lam_viec": 60683.1414335664,
+      "nghi_le": 43109.9874418605,
+      "chenh_lech_mw": 17573.153991706
+    },
+    {
+      "gio": 8,
+      "mua_trong_nam": "dong",
+      "lam_viec": 68604.5068345324,
+      "nghi_le": 50978.0373641304,
+      "chenh_lech_mw": 17626.4694704019
+    },
+    {
+      "gio": 8,
+      "mua_trong_nam": "he",
+      "lam_viec": 59163.8613238512,
+      "nghi_le": 43896.8663101604,
+      "chenh_lech_mw": 15266.9950136908
+    },
+    {
+      "gio": 8,
+      "mua_trong_nam": "thu",
+      "lam_viec": 64359.1517184035,
+      "nghi_le": 47572.9577956989,
+      "chenh_lech_mw": 16786.1939227046
+    },
+    {
+      "gio": 8,
+      "mua_trong_nam": "xuan",
+      "lam_viec": 63377.6579254079,
+      "nghi_le": 46368.115,
+      "chenh_lech_mw": 17009.5429254079
+    },
+    {
+      "gio": 9,
+      "mua_trong_nam": "dong",
+      "lam_viec": 69207.1002398082,
+      "nghi_le": 54041.2440217391,
+      "chenh_lech_mw": 15165.856218069
+    },
+    {
+      "gio": 9,
+      "mua_trong_nam": "he",
+      "lam_viec": 60161.0594091904,
+      "nghi_le": 46491.402540107,
+      "chenh_lech_mw": 13669.6568690834
+    },
+    {
+      "gio": 9,
+      "mua_trong_nam": "thu",
+      "lam_viec": 65045.2190687361,
+      "nghi_le": 50337.175672043,
+      "chenh_lech_mw": 14708.0433966931
+    },
+    {
+      "gio": 9,
+      "mua_trong_nam": "xuan",
+      "lam_viec": 63810.2191142191,
+      "nghi_le": 49084.1153488372,
+      "chenh_lech_mw": 14726.1037653819
+    },
+    {
+      "gio": 10,
+      "mua_trong_nam": "dong",
+      "lam_viec": 69664.5614508393,
+      "nghi_le": 56061.2679347826,
+      "chenh_lech_mw": 13603.2935160567
+    },
+    {
+      "gio": 10,
+      "mua_trong_nam": "he",
+      "lam_viec": 60927.1797592998,
+      "nghi_le": 48105.3542780749,
+      "chenh_lech_mw": 12821.8254812249
+    },
+    {
+      "gio": 10,
+      "mua_trong_nam": "thu",
+      "lam_viec": 65680.8122505543,
+      "nghi_le": 52156.0024193548,
+      "chenh_lech_mw": 13524.8098311995
+    },
+    {
+      "gio": 10,
+      "mua_trong_nam": "xuan",
+      "lam_viec": 64073.3402097902,
+      "nghi_le": 50525.8879069767,
+      "chenh_lech_mw": 13547.4523028135
+    },
+    {
+      "gio": 11,
+      "mua_trong_nam": "dong",
+      "lam_viec": 70075.1277577938,
+      "nghi_le": 57682.2080163044,
+      "chenh_lech_mw": 12392.9197414894
+    },
+    {
+      "gio": 11,
+      "mua_trong_nam": "he",
+      "lam_viec": 61606.1626367615,
+      "nghi_le": 49199.6852941176,
+      "chenh_lech_mw": 12406.4773426438
+    },
+    {
+      "gio": 11,
+      "mua_trong_nam": "thu",
+      "lam_viec": 66151.4276053215,
+      "nghi_le": 53427.8086021505,
+      "chenh_lech_mw": 12723.619003171
+    },
+    {
+      "gio": 11,
+      "mua_trong_nam": "xuan",
+      "lam_viec": 64387.0055944056,
+      "nghi_le": 51546.9656976744,
+      "chenh_lech_mw": 12840.0398967312
+    },
+    {
+      "gio": 12,
+      "mua_trong_nam": "dong",
+      "lam_viec": 69658.0836930456,
+      "nghi_le": 57485.670923913,
+      "chenh_lech_mw": 12172.4127691325
+    },
+    {
+      "gio": 12,
+      "mua_trong_nam": "he",
+      "lam_viec": 61119.3395514223,
+      "nghi_le": 48780.0659090909,
+      "chenh_lech_mw": 12339.2736423314
+    },
+    {
+      "gio": 12,
+      "mua_trong_nam": "thu",
+      "lam_viec": 65525.1379157428,
+      "nghi_le": 53013.9608870968,
+      "chenh_lech_mw": 12511.177028646
+    },
+    {
+      "gio": 12,
+      "mua_trong_nam": "xuan",
+      "lam_viec": 63724.9318764569,
+      "nghi_le": 50954.0905813954,
+      "chenh_lech_mw": 12770.8412950615
+    },
+    {
+      "gio": 13,
+      "mua_trong_nam": "dong",
+      "lam_viec": 68609.0540767386,
+      "nghi_le": 55896.3233695652,
+      "chenh_lech_mw": 12712.7307071734
+    },
+    {
+      "gio": 13,
+      "mua_trong_nam": "he",
+      "lam_viec": 60149.6136761488,
+      "nghi_le": 47341.8799465241,
+      "chenh_lech_mw": 12807.7337296247
+    },
+    {
+      "gio": 13,
+      "mua_trong_nam": "thu",
+      "lam_viec": 64388.9351995565,
+      "nghi_le": 51357.4185483871,
+      "chenh_lech_mw": 13031.5166511694
+    },
+    {
+      "gio": 13,
+      "mua_trong_nam": "xuan",
+      "lam_viec": 62509.0261363636,
+      "nghi_le": 49143.8826744186,
+      "chenh_lech_mw": 13365.143461945
+    },
+    {
+      "gio": 14,
+      "mua_trong_nam": "dong",
+      "lam_viec": 67382.3521582734,
+      "nghi_le": 54626.6419836957,
+      "chenh_lech_mw": 12755.7101745777
+    },
+    {
+      "gio": 14,
+      "mua_trong_nam": "he",
+      "lam_viec": 58868.6286105033,
+      "nghi_le": 46120.4125668449,
+      "chenh_lech_mw": 12748.2160436584
+    },
+    {
+      "gio": 14,
+      "mua_trong_nam": "thu",
+      "lam_viec": 62966.4360864745,
+      "nghi_le": 49936.0965053763,
+      "chenh_lech_mw": 13030.3395810982
+    },
+    {
+      "gio": 14,
+      "mua_trong_nam": "xuan",
+      "lam_viec": 61060.0788461538,
+      "nghi_le": 47602.6854651163,
+      "chenh_lech_mw": 13457.3933810376
+    },
+    {
+      "gio": 15,
+      "mua_trong_nam": "dong",
+      "lam_viec": 66889.9956834532,
+      "nghi_le": 54434.9582880435,
+      "chenh_lech_mw": 12455.0373954098
+    },
+    {
+      "gio": 15,
+      "mua_trong_nam": "he",
+      "lam_viec": 58011.5373632385,
+      "nghi_le": 45576.4506684492,
+      "chenh_lech_mw": 12435.0866947893
+    },
+    {
+      "gio": 15,
+      "mua_trong_nam": "thu",
+      "lam_viec": 62232.0686252772,
+      "nghi_le": 49494.8615591398,
+      "chenh_lech_mw": 12737.2070661374
+    },
+    {
+      "gio": 15,
+      "mua_trong_nam": "xuan",
+      "lam_viec": 60167.0421328671,
+      "nghi_le": 46898.3605813953,
+      "chenh_lech_mw": 13268.6815514718
+    },
+    {
+      "gio": 16,
+      "mua_trong_nam": "dong",
+      "lam_viec": 67302.487529976,
+      "nghi_le": 55688.1308423913,
+      "chenh_lech_mw": 11614.3566875847
+    },
+    {
+      "gio": 16,
+      "mua_trong_nam": "he",
+      "lam_viec": 57315.3351203501,
+      "nghi_le": 45587.5854278075,
+      "chenh_lech_mw": 11727.7496925426
+    },
+    {
+      "gio": 16,
+      "mua_trong_nam": "thu",
+      "lam_viec": 62026.9244456763,
+      "nghi_le": 50087.1936827957,
+      "chenh_lech_mw": 11939.7307628806
+    },
+    {
+      "gio": 16,
+      "mua_trong_nam": "xuan",
+      "lam_viec": 59447.2714160839,
+      "nghi_le": 46887.951744186,
+      "chenh_lech_mw": 12559.3196718979
+    },
+    {
+      "gio": 17,
+      "mua_trong_nam": "dong",
+      "lam_viec": 69343.9248800959,
+      "nghi_le": 58604.7091032609,
+      "chenh_lech_mw": 10739.2157768351
+    },
+    {
+      "gio": 17,
+      "mua_trong_nam": "he",
+      "lam_viec": 57498.6489059081,
+      "nghi_le": 46550.9467914439,
+      "chenh_lech_mw": 10947.7021144642
+    },
+    {
+      "gio": 17,
+      "mua_trong_nam": "thu",
+      "lam_viec": 63249.2296008869,
+      "nghi_le": 52231.0286290323,
+      "chenh_lech_mw": 11018.2009718547
+    },
+    {
+      "gio": 17,
+      "mua_trong_nam": "xuan",
+      "lam_viec": 60112.2058275058,
+      "nghi_le": 48370.9327906977,
+      "chenh_lech_mw": 11741.2730368082
+    },
+    {
+      "gio": 18,
+      "mua_trong_nam": "dong",
+      "lam_viec": 69767.5097122302,
+      "nghi_le": 59793.692798913,
+      "chenh_lech_mw": 9973.8169133172
+    },
+    {
+      "gio": 18,
+      "mua_trong_nam": "he",
+      "lam_viec": 57546.8249452954,
+      "nghi_le": 47442.5747326203,
+      "chenh_lech_mw": 10104.2502126751
+    },
+    {
+      "gio": 18,
+      "mua_trong_nam": "thu",
+      "lam_viec": 63714.9350886918,
+      "nghi_le": 53557.0161290323,
+      "chenh_lech_mw": 10157.9189596595
+    },
+    {
+      "gio": 18,
+      "mua_trong_nam": "xuan",
+      "lam_viec": 61174.3058275058,
+      "nghi_le": 50239.0623255814,
+      "chenh_lech_mw": 10935.2435019244
+    },
+    {
+      "gio": 19,
+      "mua_trong_nam": "dong",
+      "lam_viec": 68116.4115707434,
+      "nghi_le": 58294.51875,
+      "chenh_lech_mw": 9821.8928207434
+    },
+    {
+      "gio": 19,
+      "mua_trong_nam": "he",
+      "lam_viec": 56891.2288840263,
+      "nghi_le": 47318.3471925134,
+      "chenh_lech_mw": 9572.8816915129
+    },
+    {
+      "gio": 19,
+      "mua_trong_nam": "thu",
+      "lam_viec": 63286.8749223947,
+      "nghi_le": 53281.8567204301,
+      "chenh_lech_mw": 10005.0182019646
+    },
+    {
+      "gio": 19,
+      "mua_trong_nam": "xuan",
+      "lam_viec": 61332.4118881119,
+      "nghi_le": 50654.0418604651,
+      "chenh_lech_mw": 10678.3700276468
+    },
+    {
+      "gio": 20,
+      "mua_trong_nam": "dong",
+      "lam_viec": 64530.1909472422,
+      "nghi_le": 55509.3191576087,
+      "chenh_lech_mw": 9020.8717896335
+    },
+    {
+      "gio": 20,
+      "mua_trong_nam": "he",
+      "lam_viec": 55041.5933260394,
+      "nghi_le": 46398.8204545455,
+      "chenh_lech_mw": 8642.7728714939
+    },
+    {
+      "gio": 20,
+      "mua_trong_nam": "thu",
+      "lam_viec": 60577.6220842572,
+      "nghi_le": 51296.3481182796,
+      "chenh_lech_mw": 9281.2739659776
+    },
+    {
+      "gio": 20,
+      "mua_trong_nam": "xuan",
+      "lam_viec": 59322.026981352,
+      "nghi_le": 49612.3045348837,
+      "chenh_lech_mw": 9709.7224464683
+    },
+    {
+      "gio": 21,
+      "mua_trong_nam": "dong",
+      "lam_viec": 61157.3761990408,
+      "nghi_le": 53496.9095108696,
+      "chenh_lech_mw": 7660.4666881712
+    },
+    {
+      "gio": 21,
+      "mua_trong_nam": "he",
+      "lam_viec": 52983.5601203501,
+      "nghi_le": 45485.9581550802,
+      "chenh_lech_mw": 7497.6019652699
+    },
+    {
+      "gio": 21,
+      "mua_trong_nam": "thu",
+      "lam_viec": 56962.009368071,
+      "nghi_le": 49041.6083333333,
+      "chenh_lech_mw": 7920.4010347376
+    },
+    {
+      "gio": 21,
+      "mua_trong_nam": "xuan",
+      "lam_viec": 56729.463053613,
+      "nghi_le": 48367.9746511628,
+      "chenh_lech_mw": 8361.4884024503
+    },
+    {
+      "gio": 22,
+      "mua_trong_nam": "dong",
+      "lam_viec": 58276.9895683453,
+      "nghi_le": 52401.0002717391,
+      "chenh_lech_mw": 5875.9892966062
+    },
+    {
+      "gio": 22,
+      "mua_trong_nam": "he",
+      "lam_viec": 50317.5364332604,
+      "nghi_le": 44467.038368984,
+      "chenh_lech_mw": 5850.4980642764
+    },
+    {
+      "gio": 22,
+      "mua_trong_nam": "thu",
+      "lam_viec": 53362.2918514412,
+      "nghi_le": 47361.7200268817,
+      "chenh_lech_mw": 6000.5718245595
+    },
+    {
+      "gio": 22,
+      "mua_trong_nam": "xuan",
+      "lam_viec": 53605.7612470862,
+      "nghi_le": 47097.2324418605,
+      "chenh_lech_mw": 6508.5288052258
+    },
+    {
+      "gio": 23,
+      "mua_trong_nam": "dong",
+      "lam_viec": 54798.5254196643,
+      "nghi_le": 49731.000951087,
+      "chenh_lech_mw": 5067.5244685773
+    },
+    {
+      "gio": 23,
+      "mua_trong_nam": "he",
+      "lam_viec": 46828.0724835886,
+      "nghi_le": 41938.9032085561,
+      "chenh_lech_mw": 4889.1692750325
+    },
+    {
+      "gio": 23,
+      "mua_trong_nam": "thu",
+      "lam_viec": 49739.0954545455,
+      "nghi_le": 44715.8815860215,
+      "chenh_lech_mw": 5023.213868524
+    },
+    {
+      "gio": 23,
+      "mua_trong_nam": "xuan",
+      "lam_viec": 49909.8765151515,
+      "nghi_le": 44350.3609302326,
+      "chenh_lech_mw": 5559.515584919
+    }
+  ],
+  "dinh_theo_nam": [
+    {
+      "nam": 2020,
+      "gio": 19,
+      "so_ngay": 77,
+      "chi_so": "phu_tai_du_mw"
+    },
+    {
+      "nam": 2020,
+      "gio": 11,
+      "so_ngay": 222,
+      "chi_so": "phu_tai_mw"
+    },
+    {
+      "nam": 2021,
+      "gio": 20,
+      "so_ngay": 71,
+      "chi_so": "phu_tai_du_mw"
+    },
+    {
+      "nam": 2021,
+      "gio": 11,
+      "so_ngay": 221,
+      "chi_so": "phu_tai_mw"
+    },
+    {
+      "nam": 2022,
+      "gio": 20,
+      "so_ngay": 71,
+      "chi_so": "phu_tai_du_mw"
+    },
+    {
+      "nam": 2022,
+      "gio": 11,
+      "so_ngay": 209,
+      "chi_so": "phu_tai_mw"
+    },
+    {
+      "nam": 2023,
+      "gio": 19,
+      "so_ngay": 69,
+      "chi_so": "phu_tai_du_mw"
+    },
+    {
+      "nam": 2023,
+      "gio": 11,
+      "so_ngay": 206,
+      "chi_so": "phu_tai_mw"
+    },
+    {
+      "nam": 2024,
+      "gio": 20,
+      "so_ngay": 71,
+      "chi_so": "phu_tai_du_mw"
+    },
+    {
+      "nam": 2024,
+      "gio": 11,
+      "so_ngay": 160,
+      "chi_so": "phu_tai_mw"
+    },
+    {
+      "nam": 2025,
+      "gio": 20,
+      "so_ngay": 68,
+      "chi_so": "phu_tai_du_mw"
+    },
+    {
+      "nam": 2025,
+      "gio": 11,
+      "so_ngay": 85,
+      "chi_so": "phu_tai_mw"
+    },
+    {
+      "nam": 2026,
+      "gio": 20,
+      "so_ngay": 66,
+      "chi_so": "phu_tai_du_mw"
+    },
+    {
+      "nam": 2026,
+      "gio": 11,
+      "so_ngay": 66,
+      "chi_so": "phu_tai_mw"
+    }
+  ],
+  "dinh_theo_mua": [
+    {
+      "mua_trong_nam": "dong",
+      "gio": 18,
+      "so_ngay": 207,
+      "chi_so": "phu_tai_du_mw"
+    },
+    {
+      "mua_trong_nam": "dong",
+      "gio": 18,
+      "so_ngay": 215,
+      "chi_so": "phu_tai_mw"
+    },
+    {
+      "mua_trong_nam": "he",
+      "gio": 20,
+      "so_ngay": 253,
+      "chi_so": "phu_tai_du_mw"
+    },
+    {
+      "mua_trong_nam": "he",
+      "gio": 11,
+      "so_ngay": 378,
+      "chi_so": "phu_tai_mw"
+    },
+    {
+      "mua_trong_nam": "thu",
+      "gio": 19,
+      "so_ngay": 203,
+      "chi_so": "phu_tai_du_mw"
+    },
+    {
+      "mua_trong_nam": "thu",
+      "gio": 11,
+      "so_ngay": 304,
+      "chi_so": "phu_tai_mw"
+    },
+    {
+      "mua_trong_nam": "xuan",
+      "gio": 20,
+      "so_ngay": 201,
+      "chi_so": "phu_tai_du_mw"
+    },
+    {
+      "mua_trong_nam": "xuan",
+      "gio": 11,
+      "so_ngay": 332,
+      "chi_so": "phu_tai_mw"
+    }
+  ],
+  "dinh_theo_nam_mua": [
+    {
+      "nam": 2020,
+      "mua_trong_nam": "dong",
+      "gio": 17,
+      "so_ngay": 31,
+      "chi_so": "phu_tai_du_mw"
+    },
+    {
+      "nam": 2020,
+      "mua_trong_nam": "dong",
+      "gio": 18,
+      "so_ngay": 36,
+      "chi_so": "phu_tai_mw"
+    },
+    {
+      "nam": 2020,
+      "mua_trong_nam": "he",
+      "gio": 20,
+      "so_ngay": 32,
+      "chi_so": "phu_tai_du_mw"
+    },
+    {
+      "nam": 2020,
+      "mua_trong_nam": "he",
+      "gio": 11,
+      "so_ngay": 67,
+      "chi_so": "phu_tai_mw"
+    },
+    {
+      "nam": 2020,
+      "mua_trong_nam": "thu",
+      "gio": 17,
+      "so_ngay": 26,
+      "chi_so": "phu_tai_du_mw"
+    },
+    {
+      "nam": 2020,
+      "mua_trong_nam": "thu",
+      "gio": 11,
+      "so_ngay": 54,
+      "chi_so": "phu_tai_mw"
+    },
+    {
+      "nam": 2020,
+      "mua_trong_nam": "xuan",
+      "gio": 20,
+      "so_ngay": 31,
+      "chi_so": "phu_tai_du_mw"
+    },
+    {
+      "nam": 2020,
+      "mua_trong_nam": "xuan",
+      "gio": 11,
+      "so_ngay": 70,
+      "chi_so": "phu_tai_mw"
+    },
+    {
+      "nam": 2021,
+      "mua_trong_nam": "dong",
+      "gio": 18,
+      "so_ngay": 37,
+      "chi_so": "phu_tai_du_mw"
+    },
+    {
+      "nam": 2021,
+      "mua_trong_nam": "dong",
+      "gio": 18,
+      "so_ngay": 29,
+      "chi_so": "phu_tai_mw"
+    },
+    {
+      "nam": 2021,
+      "mua_trong_nam": "he",
+      "gio": 20,
+      "so_ngay": 37,
+      "chi_so": "phu_tai_du_mw"
+    },
+    {
+      "nam": 2021,
+      "mua_trong_nam": "he",
+      "gio": 11,
+      "so_ngay": 78,
+      "chi_so": "phu_tai_mw"
+    },
+    {
+      "nam": 2021,
+      "mua_trong_nam": "thu",
+      "gio": 19,
+      "so_ngay": 29,
+      "chi_so": "phu_tai_du_mw"
+    },
+    {
+      "nam": 2021,
+      "mua_trong_nam": "thu",
+      "gio": 11,
+      "so_ngay": 49,
+      "chi_so": "phu_tai_mw"
+    },
+    {
+      "nam": 2021,
+      "mua_trong_nam": "xuan",
+      "gio": 20,
+      "so_ngay": 30,
+      "chi_so": "phu_tai_du_mw"
+    },
+    {
+      "nam": 2021,
+      "mua_trong_nam": "xuan",
+      "gio": 11,
+      "so_ngay": 69,
+      "chi_so": "phu_tai_mw"
+    },
+    {
+      "nam": 2022,
+      "mua_trong_nam": "dong",
+      "gio": 18,
+      "so_ngay": 29,
+      "chi_so": "phu_tai_du_mw"
+    },
+    {
+      "nam": 2022,
+      "mua_trong_nam": "dong",
+      "gio": 11,
+      "so_ngay": 32,
+      "chi_so": "phu_tai_mw"
+    },
+    {
+      "nam": 2022,
+      "mua_trong_nam": "he",
+      "gio": 20,
+      "so_ngay": 42,
+      "chi_so": "phu_tai_du_mw"
+    },
+    {
+      "nam": 2022,
+      "mua_trong_nam": "he",
+      "gio": 11,
+      "so_ngay": 60,
+      "chi_so": "phu_tai_mw"
+    },
+    {
+      "nam": 2022,
+      "mua_trong_nam": "thu",
+      "gio": 19,
+      "so_ngay": 33,
+      "chi_so": "phu_tai_du_mw"
+    },
+    {
+      "nam": 2022,
+      "mua_trong_nam": "thu",
+      "gio": 11,
+      "so_ngay": 56,
+      "chi_so": "phu_tai_mw"
+    },
+    {
+      "nam": 2022,
+      "mua_trong_nam": "xuan",
+      "gio": 20,
+      "so_ngay": 28,
+      "chi_so": "phu_tai_du_mw"
+    },
+    {
+      "nam": 2022,
+      "mua_trong_nam": "xuan",
+      "gio": 11,
+      "so_ngay": 61,
+      "chi_so": "phu_tai_mw"
+    },
+    {
+      "nam": 2023,
+      "mua_trong_nam": "dong",
+      "gio": 18,
+      "so_ngay": 32,
+      "chi_so": "phu_tai_du_mw"
+    },
+    {
+      "nam": 2023,
+      "mua_trong_nam": "dong",
+      "gio": 18,
+      "so_ngay": 32,
+      "chi_so": "phu_tai_mw"
+    },
+    {
+      "nam": 2023,
+      "mua_trong_nam": "he",
+      "gio": 20,
+      "so_ngay": 38,
+      "chi_so": "phu_tai_du_mw"
+    },
+    {
+      "nam": 2023,
+      "mua_trong_nam": "he",
+      "gio": 11,
+      "so_ngay": 69,
+      "chi_so": "phu_tai_mw"
+    },
+    {
+      "nam": 2023,
+      "mua_trong_nam": "thu",
+      "gio": 19,
+      "so_ngay": 32,
+      "chi_so": "phu_tai_du_mw"
+    },
+    {
+      "nam": 2023,
+      "mua_trong_nam": "thu",
+      "gio": 11,
+      "so_ngay": 48,
+      "chi_so": "phu_tai_mw"
+    },
+    {
+      "nam": 2023,
+      "mua_trong_nam": "xuan",
+      "gio": 19,
+      "so_ngay": 26,
+      "chi_so": "phu_tai_du_mw"
+    },
+    {
+      "nam": 2023,
+      "mua_trong_nam": "xuan",
+      "gio": 11,
+      "so_ngay": 60,
+      "chi_so": "phu_tai_mw"
+    },
+    {
+      "nam": 2024,
+      "mua_trong_nam": "dong",
+      "gio": 17,
+      "so_ngay": 34,
+      "chi_so": "phu_tai_du_mw"
+    },
+    {
+      "nam": 2024,
+      "mua_trong_nam": "dong",
+      "gio": 18,
+      "so_ngay": 33,
+      "chi_so": "phu_tai_mw"
+    },
+    {
+      "nam": 2024,
+      "mua_trong_nam": "he",
+      "gio": 20,
+      "so_ngay": 40,
+      "chi_so": "phu_tai_du_mw"
+    },
+    {
+      "nam": 2024,
+      "mua_trong_nam": "he",
+      "gio": 11,
+      "so_ngay": 55,
+      "chi_so": "phu_tai_mw"
+    },
+    {
+      "nam": 2024,
+      "mua_trong_nam": "thu",
+      "gio": 19,
+      "so_ngay": 25,
+      "chi_so": "phu_tai_du_mw"
+    },
+    {
+      "nam": 2024,
+      "mua_trong_nam": "thu",
+      "gio": 11,
+      "so_ngay": 39,
+      "chi_so": "phu_tai_mw"
+    },
+    {
+      "nam": 2024,
+      "mua_trong_nam": "xuan",
+      "gio": 20,
+      "so_ngay": 27,
+      "chi_so": "phu_tai_du_mw"
+    },
+    {
+      "nam": 2024,
+      "mua_trong_nam": "xuan",
+      "gio": 11,
+      "so_ngay": 43,
+      "chi_so": "phu_tai_mw"
+    },
+    {
+      "nam": 2025,
+      "mua_trong_nam": "dong",
+      "gio": 17,
+      "so_ngay": 31,
+      "chi_so": "phu_tai_du_mw"
+    },
+    {
+      "nam": 2025,
+      "mua_trong_nam": "dong",
+      "gio": 18,
+      "so_ngay": 28,
+      "chi_so": "phu_tai_mw"
+    },
+    {
+      "nam": 2025,
+      "mua_trong_nam": "he",
+      "gio": 20,
+      "so_ngay": 36,
+      "chi_so": "phu_tai_du_mw"
+    },
+    {
+      "nam": 2025,
+      "mua_trong_nam": "he",
+      "gio": 11,
+      "so_ngay": 32,
+      "chi_so": "phu_tai_mw"
+    },
+    {
+      "nam": 2025,
+      "mua_trong_nam": "thu",
+      "gio": 19,
+      "so_ngay": 33,
+      "chi_so": "phu_tai_du_mw"
+    },
+    {
+      "nam": 2025,
+      "mua_trong_nam": "thu",
+      "gio": 11,
+      "so_ngay": 26,
+      "chi_so": "phu_tai_mw"
+    },
+    {
+      "nam": 2025,
+      "mua_trong_nam": "xuan",
+      "gio": 20,
+      "so_ngay": 29,
+      "chi_so": "phu_tai_du_mw"
+    },
+    {
+      "nam": 2025,
+      "mua_trong_nam": "xuan",
+      "gio": 8,
+      "so_ngay": 23,
+      "chi_so": "phu_tai_mw"
+    },
+    {
+      "nam": 2026,
+      "mua_trong_nam": "dong",
+      "gio": 18,
+      "so_ngay": 22,
+      "chi_so": "phu_tai_du_mw"
+    },
+    {
+      "nam": 2026,
+      "mua_trong_nam": "dong",
+      "gio": 18,
+      "so_ngay": 29,
+      "chi_so": "phu_tai_mw"
+    },
+    {
+      "nam": 2026,
+      "mua_trong_nam": "he",
+      "gio": 21,
+      "so_ngay": 31,
+      "chi_so": "phu_tai_du_mw"
+    },
+    {
+      "nam": 2026,
+      "mua_trong_nam": "he",
+      "gio": 8,
+      "so_ngay": 20,
+      "chi_so": "phu_tai_mw"
+    },
+    {
+      "nam": 2026,
+      "mua_trong_nam": "thu",
+      "gio": 19,
+      "so_ngay": 25,
+      "chi_so": "phu_tai_du_mw"
+    },
+    {
+      "nam": 2026,
+      "mua_trong_nam": "thu",
+      "gio": 11,
+      "so_ngay": 32,
+      "chi_so": "phu_tai_mw"
+    },
+    {
+      "nam": 2026,
+      "mua_trong_nam": "xuan",
+      "gio": 20,
+      "so_ngay": 31,
+      "chi_so": "phu_tai_du_mw"
+    },
+    {
+      "nam": 2026,
+      "mua_trong_nam": "xuan",
+      "gio": 8,
+      "so_ngay": 34,
+      "chi_so": "phu_tai_mw"
+    }
+  ],
+  "dai_dich": [
+    {
+      "nam": 2020,
+      "truoc_mw": 64045.5924479167,
+      "trong_mw": 54375.762037037,
+      "thay_doi_pct": -15.0983542212
+    },
+    {
+      "nam": 2023,
+      "truoc_mw": 58080.19015625,
+      "trong_mw": 54306.0524305556,
+      "thay_doi_pct": -6.4981497401
+    },
+    {
+      "nam": 2024,
+      "truoc_mw": 59305.69015625,
+      "trong_mw": 55822.8894188596,
+      "thay_doi_pct": -5.8726249171
+    },
+    {
+      "nam": 2025,
+      "truoc_mw": 59801.7467708333,
+      "trong_mw": 54451.4043402778,
+      "thay_doi_pct": -8.9467995827
+    }
+  ],
+  "so_gio": 60623,
+  "chenh_lam_viec_nghi_mw": 9969.897617909053,
+  "did_hdd_mw": -5460.764451595316,
+  "ket_luan": [
+    "Phụ tải ngày làm việc trừ ngày nghỉ/lễ trung bình bằng 9,970 MW.",
+    "Chênh lệch trong chênh lệch sau điều chỉnh HDD bằng -5,461 MW."
+  ],
+  "so_dong_tho": {
+    "phu_tai": 242496,
+    "thoi_tiet": 969984,
+    "ngay_le": 63
+  },
+  "thong_ke_lam_sach": {
+    "gia_tri_thieu": 12,
+    "ban_ghi_trung": 0,
+    "kieu_sai": 1212543,
+    "danh_muc_chuan_hoa": 18
+  }
+}
