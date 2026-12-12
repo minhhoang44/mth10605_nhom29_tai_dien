@@ -1,12 +1,10 @@
 # Phan cong
 
-| MSSV | Ho ten | Mo-dun / lop phu trach | So commit |
-|---|---|---|---|
-| 24280104 | Thành | lop_co_so.py (bảo trì); nap.py: NguonEnergyCharts, NguonOpenMeteo, NguonNgayLe; test_nap.py | 0 |
-| 24280062 | Hải | lam_sach.py: BoLamSach, BoGhepBang; test_lam_sach.py; tests/du_lieu_mau/ | 0 |
-| 24280065 | Hoàng | cau_hinh.py: CauHinh; phan_tich.py: BoPhanTich; bieu_do.py: BoVeBieuDo; chay.py; \_\_init\_\_.py; test_phan_tich.py, test_bieu_do.py | 0 |
-
-So commit phai khop lich su Git: `git shortlog -sn`.
+| MSSV | Ho ten | Mo-dun / lop phu trach |
+|---|---|---|
+| 24280104 | Thành | lop_co_so.py (bảo trì); nap.py: NguonEnergyCharts, NguonOpenMeteo, NguonNgayLe; test_nap.py |
+| 24280062 | Hải | lam_sach.py: BoLamSach, BoGhepBang; test_lam_sach.py; tests/du_lieu_mau/ |
+| 24280065 | Hoàng | cau_hinh.py: CauHinh; phan_tich.py: BoPhanTich; bieu_do.py: BoVeBieuDo; chay.py; \_\_init\_\_.py; test_phan_tich.py, test_bieu_do.py |
 
 ---
 
@@ -30,13 +28,13 @@ Văn bản giải thích viết có dấu; tên tệp, lớp, hàm, cột dùng 
 | Tệp hoặc thư mục | Trách nhiệm chung |
 |---|---|
 | `cau_hinh.yaml` | Cả nhóm thống nhất tham số nguồn, làm sạch, phân tích và đường dẫn. Mỗi người đối chiếu các giá trị mà mô-đun của mình sử dụng. |
-| `PHAN_CONG.md` | Cả nhóm thống nhất thay đổi phân công và mốc bàn giao. Mỗi người đối chiếu số commit của mình với lịch sử Git. |
+| `PHAN_CONG.md` | Cả nhóm thống nhất thay đổi phân công và mốc bàn giao. |
 | `requirements.txt` | Mỗi người cập nhật thư viện mà phần mình dùng. Khi nghiệm thu, cả nhóm kiểm tra cài đặt trong môi trường sạch. |
 | `.gitignore` | Cả nhóm duy trì quy tắc loại trừ dữ liệu tải về, kết quả sinh ra và môi trường ảo. |
 | `README.md` | Thành đóng góp nguồn và cách lấy dữ liệu, Hải đóng góp quyết định làm sạch, Hoàng cung cấp kết quả phân tích. Cả nhóm hoàn thiện đủ tám mục, kiểm tra hướng dẫn chạy và bảng lớp theo mã thực tế. |
 | `tai_lieu/` | Thành, Hải và Hoàng cùng biên soạn, ghép và rà soát `BAO_CAO.pdf`, `SLIDE.pdf`. Số liệu trong bản nộp lấy từ kết quả chương trình. |
 
-Ngày 6, cả nhóm ghép các phần tài liệu. Ngày 7, cả nhóm đối chiếu bản nộp, chạy `pytest -q` và xác nhận số commit.
+Ngày 6, cả nhóm ghép các phần tài liệu. Ngày 7, cả nhóm đối chiếu bản nộp và chạy `pytest -q`.
 
 ## 1. Giao diện công khai và bàn giao giữa ba phần
 

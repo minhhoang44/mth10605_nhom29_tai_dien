@@ -37,8 +37,8 @@ Yeu cau: Python 3.11 tro len, Git.
 
 ```bash
 # 1. Lay ma nguon
-git clone https://github.com/minhhoang44//mth10605_nhom29_tai_dien.git
-cd /mth10605_nhom29_tai_dien
+git clone https://github.com/minhhoang44/mth10605_nhom29_tai_dien.git
+cd mth10605_nhom29_tai_dien
 
 # 2. Tao moi truong ao va cai thu vien
 python -m venv .venv
@@ -68,7 +68,8 @@ roi chay buoc 4. Thu muc `data/` khong duoc dua len GitHub (da loai trong `.giti
 ```
 .
 |-- README.md             # tep nay
-|-- PHAN_CONG.md          # phan cong va so commit tung thanh vien
+|-- PHAN_CONG.md          # phan cong tung thanh vien
+|-- tu_dien_du_lieu.md   # luoc do cot va don vi
 |-- requirements.txt      # phu thuoc ghim phien ban
 |-- cau_hinh.yaml         # duong dan, nguong, 16 vung va trong so, seed
 |-- chay.py               # diem vao duy nhat cua chuong trinh
@@ -92,7 +93,7 @@ roi chay buoc 4. Thu muc `data/` khong duoc dua len GitHub (da loai trong `.giti
 |-- notebooks/
 |   `-- 1.0-khao-sat-ban-dau.ipynb
 |-- ket_qua/              # sinh ra khi chay (hinh/, bang/, tom_tat.json, nhat_ky.log)
-`-- tai_lieu/             # BAO_CAO.pdf, SLIDE.pdf, tu_dien_du_lieu.md
+`-- tai_lieu/             # BAO_CAO.pdf, SLIDE.pdf
 ```
 
 Luong du lieu mot chieu: `raw/external` -> `processed` -> `ket_qua`.
@@ -164,7 +165,7 @@ Gioi han:
 - Nam 2026 chua tron nam (den 2026-11-30).
 - Ngay le chi la le toan quoc, khong co le rieng tung bang.
 - Thoi tiet chi lay tai 1 thanh pho moi bang; trong so la dan so, khong phai trong so theo tai.
-  Dan so bang la so xap xi (TODO: ghi nguon).
+  Trong so thuc te lay tu `vung[].dan_so_trieu` trong [cau_hinh.yaml](cau_hinh.yaml), tinh bang trieu nguoi. Day la so xap xi; cau hinh chua ghi nam tham chieu hay nguon goc cua cac gia tri. Nguon doi chieu: [Destatis, dan so tung bang ngay 31/12/2024](https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Bevoelkerungsstand/tabelle-geschlechtseintrag-2024.html).
 - Phu tai la toan quoc, khong tach theo vung.
 - Giai doan dai dich khong co nam 2019 lam moc; dung cac nam 2023-2025 lam doi chung va so sanh
   trong cung mot nam (tuan 8-11 so voi tuan 14-17).
