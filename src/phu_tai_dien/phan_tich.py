@@ -45,27 +45,44 @@ class BoPhanTich:
                 ket_qua.append(bang.assign(chi_so=cot, pham_vi="_".join(theo)))
         return pd.concat(ket_qua, ignore_index=True)
 
+    @staticmethod
+    def ky_so_sanh(quy_tac):
+        """Trả về ba mốc bao gồm cả ngày cuối, với hai kỳ dài bằng nhau."""
+        moc = pd.Timestamp(quy_tac["ngay_phong_toa"])
+        cuoi = pd.Timestamp(quy_tac["ket_thuc_ky"])
+        if cuoi < moc:
+            raise LoiDuLieu("Ngày kết thúc kỳ phải từ ngày phong tỏa trở đi")
+        return moc - (cuoi - moc) - pd.Timedelta(days=1), moc, cuoi
+
     def _dai_dich(self, df):
         """So sánh phụ tải giữa hai kỳ và ước lượng tác động có kiểm soát nhu cầu sưởi."""
         quy_tac = self.cau_hinh.lay("phan_tich.dai_dich")
-        nam_dich = pd.Timestamp(quy_tac["ngay_phong_toa"]).year
+        dau, moc, cuoi = self.ky_so_sanh(quy_tac)
+        nam_dich = moc.year
         cac_nam = [nam_dich, *quy_tac["nam_doi_chung"]]
         # Một quan sát cho mỗi ngày làm việc. HDD dùng nhiệt độ ngày và
         # nhiệt độ cơ sở 18 °C nếu cấu hình không chỉ định giá trị khác.
         co_so = quy_tac.get("nhiet_do_co_so_hdd_c", 18.0)
         ngay = (df.loc[df["loai_ngay"].eq("lam_viec")]
                 .groupby("ngay")[["phu_tai_mw", "nhiet_do_c"]].mean().dropna())
-        lich = ngay.index.isocalendar()
-        truoc = lich.week.between(*quy_tac["tuan_truoc"])
-        trong = lich.week.between(*quy_tac["tuan_trong"])
-        ngay = ngay.assign(nam=lich.year, trong=trong, hdd=(co_so - ngay.nhiet_do_c).clip(lower=0))
-        ngay = ngay.loc[lich.year.isin(cac_nam) & (truoc | trong)]
+        # Giữ ngày lịch tại Đức. Tháng 1 thuộc kỳ bắt đầu từ tháng 12 năm trước.
+        ngay.index = ngay.index.tz_localize(None)
+        cac_ky = []
+        for nam in cac_nam:
+            dich = pd.DateOffset(years=nam - nam_dich)
+            ky = ngay.loc[dau + dich:cuoi + dich]
+            cac_ky.append(ky.assign(nam=nam, trong=ky.index >= moc + dich))
+        ngay = pd.concat(cac_ky)
+        ngay["hdd"] = (co_so - ngay.nhiet_do_c).clip(lower=0)
         bang = (ngay.groupby(["nam", "trong"]).agg(phu_tai_mw=("phu_tai_mw", "mean"),
                 so_ngay=("phu_tai_mw", "size")).reset_index())
         muc = bang.pivot(index="nam", columns="trong", values="phu_tai_mw")
         muc = muc.reindex(index=cac_nam, columns=[False, True])
         ty_le = (100 * muc[True] / muc[False].replace(0, np.nan)).dropna()
         thong_ke = {"nhiet_do_co_so_hdd_c": co_so, "did_hdd_mw": None,
+                    "ky_truoc": [str(dau.date()), str((moc - pd.Timedelta(days=1)).date())],
+                    "ky_trong": [str(moc.date()), str(cuoi.date())],
+                    "thay_doi_pct": {str(k): v - 100 for k, v in ty_le.items()},
                     "ty_le_trong_tren_truoc_pct": {str(k): v for k, v in ty_le.items()}}
         if muc.isna().any().any():
             thong_ke["ghi_chu"] = "Thiếu ngày làm việc trong một kỳ hoặc năm so sánh."

@@ -139,12 +139,13 @@ phan_tich:
   uu_tien_loai_ngay: le
   # Gio dinh duoc tinh cho ca hai cot (dich chuyen dinh Load va dinh Residual load).
   cot_dinh: [phu_tai_mw, phu_tai_du_mw]
-  # Giai doan dai dich (so sanh tuan truoc/trong phong toa, doi chung la cac nam sau dich).
+  # Năm so sánh là năm bắt đầu kỳ tháng 12, bao gồm cả đầu tháng 1 năm sau.
   dai_dich:
     nhiet_do_co_so_hdd_c: 18                   # HDD ngày = max(18 - nhiệt độ trung bình ngày, 0)
-    ngay_phong_toa: "2020-03-22"             # TODO: xac nhan voi nguon chinh thuc
-    tuan_truoc: [8, 11]                      # tuan ISO
-    tuan_trong: [14, 17]
+    # Quyết định ngày 13/12/2020, mục 5 (thời hạn ban đầu).
+    # https://www.bundesregierung.de/resource/blob/997532/1827366/69441fb68435a7199b3d3a89bff2c0e6/2020-12-13-beschluss-mpk-data.pdf
+    ngay_phong_toa: "2020-12-16"
+    ket_thuc_ky: "2021-01-10"
     nam_doi_chung: [2023, 2024, 2025]
 
 bieu_do:

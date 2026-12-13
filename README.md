@@ -15,7 +15,7 @@ Cac phan cua cau tra loi:
 2. Chenh lech phu tai giua ngay lam viec va ngay nghi/le, theo gio va theo mua.
 3. Gio dinh phu tai (gio co phu tai cao nhat trong ngay) theo nam va theo mua.
 4. Gio dinh cua phu tai du (phu tai tru dien gio va dien mat troi): dich chuyen ve toi khi dien mat troi tang?
-5. Giai doan dai dich (phong toa dau tien tu 22/3/2020): phu tai ngay lam viec giam bao nhieu so voi cac nam doi chung.
+5. Phụ tải ngày làm việc thay đổi bao nhiêu trong đợt phong tỏa từ 16/12/2020 so với cùng kỳ các năm đối chứng?
 
 ## Nguon du lieu
 | Nguon | Loai | Duong dan | Noi luu | Vai tro |
@@ -58,6 +58,20 @@ pytest -q
 ```
 
 Cac giai doan chay rieng: `nap`, `lam-sach`, `phan-tich`, `bieu-do`, `tat-ca`.
+
+### Dashboard Streamlit
+
+Sau khi cài thư viện từ `requirements.txt` và có bảng sạch
+`data/processed/phu_tai_theo_gio.csv`, chạy từ thư mục gốc trong PowerShell.
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1 --server.port 8502
+```
+
+Mở http://127.0.0.1:8502 và giữ terminal chạy. Dùng Ctrl+C để dừng.
+Chọn năm, mùa, loại ngày và nhiệt độ ở thanh bên. Danh sách trống lấy tất cả.
+Trang Dữ liệu xuất CSV theo bộ lọc. Trang COVID-19 cần đủ các kỳ và năm
+đối chứng để ước lượng chênh lệch kép. Dashboard chỉ đọc bảng sạch.
 Thanh cong thoat ma 0; loi thi in thong bao ro tep/cot roi thoat ma khac 0.
 Nhat ky chi tiet nam o `ket_qua/nhat_ky.log`.
 
@@ -145,8 +159,8 @@ Trong phần làm sạch của Hải, mỗi giờ chỉ được tính trung bì
 Lần chạy `tat-ca` trên `main` từ dữ liệu thô cho 60.623 giờ sau ghép, khớp với kết quả tham chiếu của Hải (commit `672e890`).
 
 ## Ket qua chinh
-Ca 7 dong trong bang da duoc doi chieu voi `ket_qua/tom_tat.json` sau khi chay
-`python chay.py --giai-doan tat-ca` tu du lieu tho tren `main` (commit `8ae16dc`).
+Kết quả COVID-19 được tính lại từ bảng sạch bằng `python chay.py --giai-doan phan-tich`.
+Các mốc và mức thay đổi nằm trong `thong_ke_dai_dich` của `ket_qua/tom_tat.json`.
 Gia tri MW duoc lam tron den so nguyen, muc thay doi phan tram den hai chu so thap phan.
 
 | Chi so | Gia tri |
@@ -156,8 +170,14 @@ Gia tri MW duoc lam tron den so nguyen, muc thay doi phan tram den hai chu so th
 | Chenh lech ngay lam viec - ngay nghi/le (MW) | 9.970; nhom ret dam: 8.825; nhom nong: 10.900 |
 | Gio dinh Load theo nam / theo mua | 11 gio o tung nam; 18 gio mua dong, 11 gio o ba mua con lai |
 | Gio dinh Residual load theo nam | 19 gio nam 2020; 19 va 20 gio dong hang nam 2023 (69 ngay moi gio); 20 gio o cac nam con lai |
-| Giai doan dai dich: muc thay doi tu tuan 8-11 sang tuan 14-17 | -15,10% nam 2020; -6,50% nam 2023; -5,87% nam 2024; -8,95% nam 2025 |
-| Chenh lech kep co dieu chinh theo do lanh (HDD) | -5.461 MW |
+| Mức thay đổi phụ tải trung bình ngày làm việc | 2020–2021 giảm 11,36%, 2023–2024 giảm 7,71%, 2024–2025 giảm 8,87%, 2025–2026 giảm 6,42% |
+| Chênh lệch kép điều chỉnh theo độ lạnh (HDD) | −1.986 MW |
+
+Theo [quyết định ngày 13/12/2020 của Đức, mục 5](https://www.bundesregierung.de/resource/blob/997532/1827366/69441fb68435a7199b3d3a89bff2c0e6/2020-12-13-beschluss-mpk-data.pdf#page=3),
+nhóm lấy thời hạn ban đầu từ 16/12/2020 đến hết 10/01/2021 và 26 ngày liền trước
+(20/11–15/12). Mỗi ngày làm việc có trọng số bằng nhau. Kỳ trước có 18 ngày làm việc
+(64.844 MW), kỳ trong có 16 ngày (57.479 MW). Cột `nam` trong `dai_dich.csv` chỉ
+năm bắt đầu kỳ. Trên trang COVID-19, chọn 2020 sẽ bao gồm cả đầu tháng 1/2021.
 
 Bieu do nam trong `ket_qua/hinh/`, bang nam trong `ket_qua/bang/`.
 
@@ -181,8 +201,9 @@ Gioi han:
 - Thoi tiet chi lay tai 1 thanh pho moi bang; trong so la dan so, khong phai trong so theo tai.
   Trong so thuc te lay tu `vung[].dan_so_trieu` trong [cau_hinh.yaml](cau_hinh.yaml), tinh bang trieu nguoi. Day la so xap xi; cau hinh chua ghi nam tham chieu hay nguon goc cua cac gia tri. Nguon doi chieu: [Destatis, dan so tung bang ngay 31/12/2024](https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Bevoelkerungsstand/tabelle-geschlechtseintrag-2024.html).
 - Phu tai la toan quoc, khong tach theo vung.
-- Giai doan dai dich khong co nam 2019 lam moc; dung cac nam 2023-2025 lam doi chung va so sanh
-  trong cung mot nam (tuan 8-11 so voi tuan 14-17).
+- Dùng cùng ngày tháng trong các kỳ bắt đầu năm 2023, 2024, 2025 làm đối chứng.
+  Đã loại cuối tuần và ngày lễ toàn quốc. Lịch nghỉ riêng của doanh nghiệp quanh Giáng sinh
+  và năm mới có thể khác nhau giữa các năm. DiD cần giả định xu hướng song song.
 
 ## Moi truong
 - Yeu cau cua do an: Python 3.11 tro len.

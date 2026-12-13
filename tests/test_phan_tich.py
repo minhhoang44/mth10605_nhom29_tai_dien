@@ -55,18 +55,34 @@ def test_did_co_kiem_soat_hdd():
     """Kiểm tra mô hình khôi phục mức giảm 20 MW sau khi kiểm soát nhu cầu sưởi."""
     rows = []
     for nam in [2020, 2023, 2024, 2025]:
-        for tuan in [8, 14]:
+        for trong in [False, True]:
             for thu in [1, 2, 3]:
-                trong = tuan == 14
                 hdd = thu + 4 * (trong and nam == 2020)
                 tai = 100 + nam - 2020 + 2 * hdd + 5 * trong - 20 * (trong and nam == 2020)
-                rows.append({"thoi_diem_utc": date.fromisocalendar(nam, tuan, thu),
-                             "gio": 1 if not trong else 2, "nam": nam, "mua_trong_nam": "xuan",
+                ngay = date(nam + 1, 1, thu + 1) if trong else date(nam, 12, thu)
+                rows.append({"thoi_diem_utc": ngay,
+                             "gio": 1, "nam": ngay.year, "mua_trong_nam": "dong",
                              "loai_ngay": "lam_viec", "nhom_nhiet_do": "on_hoa",
                              "phu_tai_mw": tai, "phu_tai_du_mw": tai, "nhiet_do_c": 18 - hdd})
     kq = goi.tra_loi_cau_hoi(pd.DataFrame(rows))["thong_ke_dai_dich"]
     assert kq["did_hdd_mw"] == pytest.approx(-20)
     assert kq["ty_le_trong_tren_truoc_pct"]["2020"] == pytest.approx(100 * 97 / 104)
+
+
+def test_ky_phong_toa_qua_nam_moi():
+    """Kiểm tra ranh giới giờ Đức, ngày lễ và năm gán cho đầu tháng một."""
+    df = pd.DataFrame({
+        "ngay": pd.to_datetime(["2020-11-19", "2020-11-20", "2020-12-15", "2020-12-16",
+                                 "2020-12-25", "2021-01-08", "2021-01-10", "2021-01-11"]
+                                ).tz_localize("Europe/Berlin"),
+        "loai_ngay": ["lam_viec"] * 4 + ["le", "lam_viec", "cuoi_tuan", "lam_viec"],
+        "phu_tai_mw": [999, 100, 120, 80, 999, 90, 999, 999], "nhiet_do_c": 5,
+    })
+    bang, thong_ke = chay.BoPhanTich(CauHinh())._dai_dich(df)
+    assert bang.nam.tolist() == [2020, 2020]
+    assert bang.phu_tai_mw.tolist() == [110, 85]
+    assert thong_ke["ky_trong"] == ["2020-12-16", "2021-01-10"]
+    assert thong_ke["did_hdd_mw"] is None
 
 
 def test_cac_giai_doan_offline(tmp_path, monkeypatch):

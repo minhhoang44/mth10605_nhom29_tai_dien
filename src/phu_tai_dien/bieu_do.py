@@ -99,14 +99,18 @@ class BoVeBieuDo:
         """So sánh phụ tải ngày làm việc trước và trong kỳ phong tỏa qua các năm."""
         truc = hinh.subplots()
         for nam, nhom in bang.groupby("nam"):
-            truc.plot(nhom.trong.astype(int), nhom.phu_tai_mw, "o-", label=str(nam))
-        truc.set(title="Phụ tải ngày làm việc trong hai kỳ so sánh",
-                 ylabel="Phụ tải trung bình (MW)", xlabel="Kỳ so sánh")
-        truc.set_xticks([0, 1], ["Trước phong tỏa", "Cùng kỳ phong tỏa"])
+            truc.plot(nhom.trong.astype(int), nhom.phu_tai_mw, "o-", label=f"{nam}–{nam+1}")
+        dau, moc, cuoi = BoPhanTich.ky_so_sanh(self.cau_hinh.lay("phan_tich.dai_dich"))
+        truoc = moc - pd.Timedelta(days=1)
+        truc.set(title=f"Phụ tải ngày làm việc quanh đợt phong tỏa {moc:%d/%m/%Y}",
+                 ylabel="Phụ tải trung bình (MW)")
+        truc.set_xticks([0, 1], [f"Trước · {dau:%d/%m} – {truoc:%d/%m}",
+                                f"Trong · {moc:%d/%m} – {cuoi:%d/%m}"])
+        truc.margins(x=.24)
         if bang.empty:
             truc.text(0.5, 0.5, "Chưa có dữ liệu trong hai kỳ", ha="center", transform=truc.transAxes)
         else:
-            truc.legend(title="Năm")
+            truc.legend(title="Kỳ", loc="center left", bbox_to_anchor=(1, .5))
 
     @staticmethod
     def _truc(hinh, tieu_de, x, y):

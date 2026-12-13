@@ -208,7 +208,7 @@ Thành lấy tham số nguồn từ `cau_hinh.yaml` do cả nhóm quản lý. Vi
    - **Nhịp tiêu thụ theo giờ:** trung bình `phu_tai_mw` theo giờ (0–23) × `nhom_nhiet_do` × `loai_ngay`.
    - **Dịch chuyển giờ đỉnh:** giờ có phụ tải cao nhất theo mùa và theo năm; thêm góc nhìn `phu_tai_du_mw`.
    - **Chênh lệch ngày làm việc và ngày nghỉ/lễ** theo nhóm nhiệt độ (nóng, rét đậm).
-   - **Đại dịch:** các tuần 14–17 của 2020 so với tuần 8–11 và so với năm đối chứng 2023–2025, kiểu khác biệt trong khác biệt (DiD) có kiểm soát độ lạnh (HDD). Tham số (`dai_dich` trong yaml) đã có; **các tệp `covid/*.py` là bản tham khảo** về cách tính, cần viết lại thành phương thức của lớp, không chép nguyên.
+   - **Đại dịch** – So sánh 20/11–15/12/2020 với 16/12/2020–10/01/2021 và cùng kỳ bắt đầu năm 2023, 2024, 2025 bằng chênh lệch kép (DiD) có kiểm soát độ lạnh (HDD). Dùng tham số `dai_dich` trong YAML và phương thức của lớp. Các tệp `covid/*.py` chỉ dùng để tham khảo.
    - `tra_loi_cau_hoi` trả kết luận ngắn (số cụ thể, có đơn vị) để ghi vào `tom_tat.json`. Cả nhóm dùng tệp này làm nguồn số liệu khi viết tài liệu.
    - Đặt `seed` từ yaml nếu có bước ngẫu nhiên; chạy hai lần phải ra cùng kết quả.
 4. **`BoVeBieuDo`:** vẽ và lưu `.png` vào `ket_qua/hinh/`:
