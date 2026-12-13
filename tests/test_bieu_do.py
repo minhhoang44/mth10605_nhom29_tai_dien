@@ -8,6 +8,7 @@ from src.phu_tai_dien import ve_bieu_do
 
 
 def test_ve_png_vao_thu_muc_tam(tmp_path):
+    """Kiểm tra bốn ảnh xuất ra có đúng định dạng PNG và nằm trong thư mục tạm."""
     df = pd.DataFrame({
         "thoi_diem_utc": ["2024-01-01T00:00Z"], "nam": [2024], "gio": [1],
         "mua_trong_nam": ["dong"], "nhom_nhiet_do": ["mat"], "loai_ngay": ["le"],

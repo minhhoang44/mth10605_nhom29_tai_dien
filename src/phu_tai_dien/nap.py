@@ -128,6 +128,7 @@ class NguonEnergyCharts(_NguonTheoNam):
 
     @staticmethod
     def _tham_so(ch: CauHinh, cfg: dict, bd: date, kt: date) -> dict[str, str]:
+        """Tạo tham số truy vấn phụ tải từ đầu ngày bắt đầu đến hết ngày kết thúc theo UTC."""
         return {**{str(k): str(v) for k, v in cfg.get("tham_so", {}).items()},
                 "start": f"{bd.isoformat()}T00:00Z", "end": f"{kt.isoformat()}T23:59Z"}
 
@@ -179,6 +180,7 @@ class NguonOpenMeteo(_NguonTheoNam):
 
     @staticmethod
     def _tham_so(ch: CauHinh, cfg: dict, bd: date, kt: date) -> dict[str, str]:
+        """Tạo tham số truy vấn thời tiết theo tọa độ các vùng, khoảng ngày và biến đo."""
         return {"latitude": ",".join(str(v["vi_do"]) for v in ch.vung),
                 "longitude": ",".join(str(v["kinh_do"]) for v in ch.vung),
                 "start_date": bd.isoformat(), "end_date": kt.isoformat(),

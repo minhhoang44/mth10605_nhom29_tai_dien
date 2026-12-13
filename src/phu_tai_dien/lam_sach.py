@@ -27,9 +27,11 @@ class BoLamSach:
     """Chuẩn hóa một bảng thô. Thống kê đi cùng bảng trả về qua attrs."""
 
     def __init__(self, cau_hinh: CauHinh | None = None):
+        """Khởi tạo bộ làm sạch với cấu hình được cung cấp hoặc cấu hình mặc định."""
         self.cau_hinh = cau_hinh or CauHinh()
 
     def lam_sach(self, df: pd.DataFrame, nguon: str | None = None) -> pd.DataFrame:
+        """Làm sạch bảng theo nguồn và lưu thống kê xử lý trong thuộc tính attrs của kết quả."""
         if nguon is None:
             if "time" in df or "bang" in df or "temperature_2m" in df:
                 nguon = "thoi_tiet"
@@ -166,11 +168,13 @@ class BoGhepBang:
     """Nhận ba bảng thô và trả một dòng cho mỗi giờ UTC có đủ dữ liệu."""
 
     def __init__(self, cau_hinh: CauHinh | None = None):
+        """Dùng chung cấu hình cho bước làm sạch và bước ghép bảng."""
         self.bo_lam_sach = BoLamSach(cau_hinh)
         self.cau_hinh = self.bo_lam_sach.cau_hinh
 
     def ghep(self, phu_tai: pd.DataFrame, thoi_tiet: pd.DataFrame,
              ngay_le: pd.DataFrame) -> pd.DataFrame:
+        """Làm sạch ba nguồn và ghép phụ tải, thời tiết và lịch theo từng giờ UTC."""
         tai = self.bo_lam_sach.lam_sach(phu_tai, "phu_tai")
         tiet = self.bo_lam_sach.lam_sach(thoi_tiet, "thoi_tiet")
         lich = self.bo_lam_sach.lam_sach(ngay_le, "ngay_le")

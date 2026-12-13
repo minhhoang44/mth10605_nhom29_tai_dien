@@ -18,6 +18,7 @@ from src.phu_tai_dien.lop_co_so import ThieuCotError
 
 
 def bang_gio():
+    """Tạo bảng bốn giờ mẫu cho ngày làm việc và cuối tuần."""
     return pd.DataFrame({
         "thoi_diem_utc": pd.to_datetime(["2024-01-05 09:00", "2024-01-05 17:00",
                                          "2024-01-06 09:00", "2024-01-06 17:00"], utc=True),
@@ -29,6 +30,7 @@ def bang_gio():
 
 
 def test_tinh_tay_va_lap_lai():
+    """Đối chiếu chỉ số với kết quả tính tay và kiểm tra tính ổn định khi đảo thứ tự dòng."""
     df = bang_gio()
     assert goi.tong_hop(df, ["gio"]).phu_tai_mw.tolist() == [100, 115]
     assert goi.tong_hop(df, []).iloc[0, 0] == 107.5
@@ -44,11 +46,13 @@ def test_tinh_tay_va_lap_lai():
 
 
 def test_thieu_cot():
+    """Kiểm tra phép tổng hợp báo đúng tên cột phụ tải bị thiếu."""
     with pytest.raises(ThieuCotError, match="phu_tai_mw"):
         goi.tong_hop(pd.DataFrame({"gio": [3]}), ["gio"])
 
 
 def test_did_co_kiem_soat_hdd():
+    """Kiểm tra mô hình khôi phục mức giảm 20 MW sau khi kiểm soát nhu cầu sưởi."""
     rows = []
     for nam in [2020, 2023, 2024, 2025]:
         for tuan in [8, 14]:
@@ -66,6 +70,7 @@ def test_did_co_kiem_soat_hdd():
 
 
 def test_cac_giai_doan_offline(tmp_path, monkeypatch):
+    """So sánh các tệp đầu ra khi chạy toàn bộ và chạy từng giai đoạn trên dữ liệu giả."""
     ch = CauHinh()
     monkeypatch.setattr(ch, "duong_dan", lambda ten: tmp_path / ch.lay(f"duong_dan.{ten}"))
     # Giả lập đúng ranh giới bàn giao để không cần mạng hoặc sửa mã A/B.
@@ -73,9 +78,11 @@ def test_cac_giai_doan_offline(tmp_path, monkeypatch):
 
     class GhepMau:
         def __init__(self, ch):
+            """Nhận cấu hình để mô phỏng cách khởi tạo bộ ghép thật."""
             pass
 
         def ghep(self, phu_tai, thoi_tiet, ngay_le):
+            """Kiểm tra số dòng của ba nguồn rồi trả về bảng giờ mẫu kèm thống kê."""
             assert len(phu_tai) == len(thoi_tiet) == 7
             assert len(ngay_le) == 1
             bang = bang_gio()
@@ -87,6 +94,7 @@ def test_cac_giai_doan_offline(tmp_path, monkeypatch):
     log = logging.getLogger("test")
     chay.chay(ch, "tat-ca", log)
     def ket_qua():
+        """Đọc nội dung từng tệp theo đường dẫn để so sánh giữa các lần chạy."""
         return {p: p.read_bytes() for p in ch.duong_dan("ket_qua").rglob("*") if p.is_file()}
     lan_dau = ket_qua()
     assert len(list(ch.duong_dan("hinh").glob("*.png"))) == 4
@@ -99,6 +107,7 @@ def test_cac_giai_doan_offline(tmp_path, monkeypatch):
 
 
 def test_cli_tu_bang_sach(tmp_path):
+    """Kiểm tra lệnh phân tích và vẽ biểu đồ từ bảng sạch có sẵn."""
     goc = CauHinh.THU_MUC_GOC
     mau = yaml.safe_load((goc / "cau_hinh.yaml").read_text(encoding="utf-8"))
     for ten, duong_dan in mau["duong_dan"].items():

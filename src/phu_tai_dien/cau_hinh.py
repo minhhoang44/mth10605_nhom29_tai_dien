@@ -14,6 +14,7 @@ class CauHinh:
     THU_MUC_GOC = Path(__file__).resolve().parents[2]
 
     def __init__(self, duong_dan: str | Path = "cau_hinh.yaml") -> None:
+        """Đọc tệp cấu hình và kiểm tra các giá trị bắt buộc."""
         self.tep = self.THU_MUC_GOC / duong_dan
         self._du_lieu = self._doc_yaml()
 
@@ -56,6 +57,7 @@ class CauHinh:
         return self.lay("vung")
 
     def _doc_yaml(self) -> dict:
+        """Đọc YAML và kiểm tra dữ liệu cấp cao nhất là một bảng khóa–giá trị."""
         try:
             with self.tep.open(encoding="utf-8") as tep:
                 du_lieu = yaml.safe_load(tep)
@@ -67,6 +69,7 @@ class CauHinh:
         return du_lieu
 
     def _lay_ngay(self, khoa: str) -> date:
+        """Đọc giá trị ngày theo khóa và báo lỗi nếu ngày không hợp lệ."""
         gia_tri = self.lay(khoa)
         if type(gia_tri) is date:
             return gia_tri
@@ -84,6 +87,7 @@ class CauHinh:
         return ngay
 
     def _kiem_tra_nhom(self) -> None:
+        """Kiểm tra mã nhóm và ba mã số sinh viên phân biệt."""
         so_nhom = self.lay("nhom.so_nhom")
         self._lay_ma_hop_le("nhom.so_nhom", so_nhom, {"NN"})
         thanh_vien = self.lay("nhom.thanh_vien")
@@ -101,6 +105,7 @@ class CauHinh:
             self._bao_loi("nhom.thanh_vien phải gồm ba MSSV khác nhau")
 
     def _lay_ma_hop_le(self, khoa: str, gia_tri, ma_mau: set[str]) -> str:
+        """Trả về mã đã bỏ khoảng trắng hai đầu và từ chối mã rỗng hoặc mã mẫu."""
         thong_bao = f"Cần điền giá trị thật cho {khoa}"
         if type(gia_tri) not in (str, int):
             self._bao_loi(thong_bao)
@@ -112,6 +117,7 @@ class CauHinh:
         return ma
 
     def _kiem_tra_vung(self) -> None:
+        """Kiểm tra danh sách vùng và trọng số dân số dương, hữu hạn của từng vùng."""
         danh_sach = self.vung
         if not isinstance(danh_sach, list) or not danh_sach:
             self._bao_loi("vung phải là danh sách vùng có dữ liệu")
@@ -122,6 +128,7 @@ class CauHinh:
                 self._bao_loi(f"{khoa} phải là số dương hữu hạn")
 
     def _lay_khoa(self, bang, khoa: str, duong_dan_khoa: str):
+        """Lấy giá trị theo khóa hoặc báo lỗi kèm đường dẫn đầy đủ của khóa."""
         if not isinstance(bang, dict):
             self._bao_loi(f"Cần bảng khóa–giá trị để đọc {duong_dan_khoa}")
         if khoa not in bang:
@@ -129,4 +136,5 @@ class CauHinh:
         return bang[khoa]
 
     def _bao_loi(self, thong_bao: str):
+        """Phát sinh LoiDuLieu kèm đường dẫn tệp cấu hình và mô tả lỗi."""
         raise LoiDuLieu(f"{self.tep}: {thong_bao}")

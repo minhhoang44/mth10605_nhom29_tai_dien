@@ -40,11 +40,13 @@ CAC_CSV = [
 def chan_tac_dong_ngoai(monkeypatch: pytest.MonkeyPatch) -> Mock:
     """Mọi mạng thật/đọc data thật đều làm test thất bại; không ngủ thật."""
     def cam_mang(*args, **kwargs):
+        """Đánh dấu kiểm thử thất bại nếu có yêu cầu mạng thật."""
         pytest.fail("Bộ test nạp dữ liệu không được gọi mạng thật")
 
     doc_csv = pd.read_csv
 
     def doc_khong_dung_data(tep, *args, **kwargs):
+        """Chặn việc đọc CSV trong thư mục dữ liệu thật của đồ án."""
         if isinstance(tep, (str, Path)) and Path(tep).resolve().is_relative_to(GOC / "data"):
             pytest.fail("Bộ test không được đọc dữ liệu thật trong data/")
         return doc_csv(tep, *args, **kwargs)
@@ -88,6 +90,7 @@ def cau_hinh(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> CauHinh:
 
 
 def _json_phu_tai(bat_dau, ket_thuc) -> dict:
+    """Tạo dữ liệu JSON phụ tải mẫu cho khoảng ngày yêu cầu."""
     moc = pd.date_range(bat_dau, pd.Timestamp(ket_thuc) + pd.Timedelta(days=1),
                         freq="15min", inclusive="left", tz="UTC")
     cot = {"Load": 50000.0, "Residual load": -20.0, "Solar": 0.0,
@@ -97,6 +100,7 @@ def _json_phu_tai(bat_dau, ket_thuc) -> dict:
 
 
 def _json_thoi_tiet(bat_dau, ket_thuc) -> list[dict]:
+    """Tạo phản hồi thời tiết mẫu theo vùng cho khoảng ngày yêu cầu."""
     moc = pd.date_range(bat_dau, pd.Timestamp(ket_thuc) + pd.Timedelta(days=1),
                         freq="h", inclusive="left").strftime("%Y-%m-%dT%H:%M").tolist()
     return [{"hourly": {"time": moc.copy(), **{
@@ -105,6 +109,7 @@ def _json_thoi_tiet(bat_dau, ket_thuc) -> list[dict]:
 
 
 def _phan_hoi(ma: int, du_lieu=None, retry_after: str | None = None) -> requests.Response:
+    """Tạo phản hồi HTTP giả với mã trạng thái, dữ liệu JSON và Retry-After tùy chọn."""
     r = requests.Response()
     r.status_code = ma
     r._content = json.dumps({} if du_lieu is None else du_lieu).encode("utf-8")
@@ -117,6 +122,7 @@ def _phan_hoi(ma: int, du_lieu=None, retry_after: str | None = None) -> requests
 def http_gia(cau_hinh: CauHinh, monkeypatch: pytest.MonkeyPatch) -> Mock:
     """Giả lập ở ranh giới HTTP, vẫn chạy thật phần chuyển đổi/kiểm tra/ghi CSV."""
     def tra_loi(url, *, params, timeout):
+        """Trả về dữ liệu mẫu theo địa chỉ API và khoảng ngày trong yêu cầu."""
         if url == cau_hinh.lay("nguon.phu_tai.url"):
             du_lieu = _json_phu_tai(params["start"][:10], params["end"][:10])
         else:
@@ -131,6 +137,7 @@ def http_gia(cau_hinh: CauHinh, monkeypatch: pytest.MonkeyPatch) -> Mock:
 
 @pytest.mark.parametrize("ten,lop,cot,mong_doi", CAC_CSV)
 def test_nap_du_lieu_doc_dung_ba_nguon(ten, lop, cot, mong_doi):
+    """Kiểm tra việc nhận diện và đọc đúng từng nguồn trong ba nguồn dữ liệu."""
     df = nap.nap_du_lieu(MAU / ten)
     assert len(df) == 2
     assert df[cot].tolist() == mong_doi
@@ -138,6 +145,7 @@ def test_nap_du_lieu_doc_dung_ba_nguon(ten, lop, cot, mong_doi):
 
 
 def test_nap_du_lieu_khong_phu_thuoc_ten_tep(tmp_path):
+    """Kiểm tra việc đổi tên tệp không ảnh hưởng đến nhận diện nguồn."""
     tep = tmp_path / "open_meteo_nhung_la_phu_tai.csv"
     tep.write_bytes((MAU / "nap_phu_tai.csv").read_bytes())
     assert nap.nap_du_lieu(tep)["Load"].tolist() == [50000.0, 51000.0]
@@ -145,6 +153,7 @@ def test_nap_du_lieu_khong_phu_thuoc_ten_tep(tmp_path):
 
 @pytest.mark.parametrize("loai", ["khong_ton_tai", "rong", "chi_tieu_de", "thieu_cot", "la"])
 def test_nap_du_lieu_bao_loi_dau_vao(tmp_path, loai):
+    """Kiểm tra lỗi khi đường dẫn hoặc nội dung đầu vào không hợp lệ."""
     tep = tmp_path / "mau.csv"
     if loai == "rong":
         tep.touch()
@@ -161,6 +170,7 @@ def test_nap_du_lieu_bao_loi_dau_vao(tmp_path, loai):
 
 
 def test_nap_du_lieu_tu_choi_thu_muc_tron_nguon(tmp_path):
+    """Kiểm tra bộ nạp từ chối thư mục chứa nhiều loại nguồn."""
     for ten, *_ in CAC_CSV:
         shutil.copyfile(MAU / ten, tmp_path / ten)
     with pytest.raises(LoiDuLieu, match="nhiều loại nguồn"):
@@ -170,6 +180,7 @@ def test_nap_du_lieu_tu_choi_thu_muc_tron_nguon(tmp_path):
 @pytest.mark.parametrize("ten,lop,cot,mong_doi", CAC_CSV)
 def test_doc_khong_ghi_tep_va_nap_cap_nhat_so_dong(tmp_path, monkeypatch, ten, lop, cot,
                                                mong_doi):
+    """Kiểm tra thao tác đọc không ghi tệp và thao tác nạp cập nhật số dòng."""
     tep = tmp_path / ten
     tep.write_bytes((MAU / ten).read_bytes())
     truoc = {p.name: p.read_bytes() for p in tmp_path.iterdir()}
@@ -185,6 +196,7 @@ def test_doc_khong_ghi_tep_va_nap_cap_nhat_so_dong(tmp_path, monkeypatch, ten, l
 
 
 def test_nap_du_lieu_giu_nguyen_thieu_am_va_ty_le_tren_100(tmp_path):
+    """Kiểm tra bộ nạp giữ nguyên giá trị thiếu, số âm và tỷ lệ trên 100%."""
     df = pd.read_csv(MAU / "nap_phu_tai.csv")
     df["Load"] = float("nan")
     tep = tmp_path / "mau.csv"
@@ -196,6 +208,7 @@ def test_nap_du_lieu_giu_nguyen_thieu_am_va_ty_le_tren_100(tmp_path):
 
 
 def test_energy_json_dung_utc_giu_cot_va_bo_deprecated():
+    """Kiểm tra chuyển đổi sang UTC và giữ các cột còn hiệu lực của Energy-Charts."""
     du_lieu = _json_phu_tai("2024-01-01", "2024-01-01")
     du_lieu["production_types"].extend([
         {"name": "deprecated", "data": [0] * 96},
@@ -212,6 +225,7 @@ def test_energy_json_dung_utc_giu_cot_va_bo_deprecated():
 
 @pytest.mark.parametrize("loai", ["thieu_khoa", "rong", "thoi_gian_thieu", "lech", "trung"])
 def test_energy_json_bao_loi_cau_truc(loai):
+    """Kiểm tra bộ chuyển đổi từ chối cấu trúc JSON phụ tải không hợp lệ."""
     du_lieu = _json_phu_tai("2024-01-01", "2024-01-01")
     if loai == "thieu_khoa":
         del du_lieu["production_types"]
@@ -228,6 +242,7 @@ def test_energy_json_bao_loi_cau_truc(loai):
 
 
 def test_thoi_tiet_json_ghep_dung_16_bang():
+    """Kiểm tra dữ liệu thời tiết của 16 bang được ghép đúng."""
     du_lieu = _json_thoi_tiet("2024-01-01", "2024-01-01")
     truoc = copy.deepcopy(du_lieu)
     df = nap.NguonOpenMeteo.chuyen_json_sang_bang(du_lieu, VUNG)
@@ -240,12 +255,14 @@ def test_thoi_tiet_json_ghep_dung_16_bang():
 
 
 def test_thoi_tiet_ma_vung_theo_thu_tu_cau_hinh(cau_hinh):
+    """Kiểm tra mã vùng được gán theo thứ tự vùng trong cấu hình."""
     cau_hinh.vung.reverse()
     assert nap.NguonOpenMeteo(cau_hinh).ma_vung == tuple(reversed(VUNG))
 
 
 @pytest.mark.parametrize("loai", ["thieu_vung", "thieu_bien", "lech", "trung_ma"])
 def test_thoi_tiet_json_bao_loi_tung_vung(loai):
+    """Kiểm tra lỗi dữ liệu thời tiết trong từng vùng được phát hiện."""
     du_lieu = _json_thoi_tiet("2024-01-01", "2024-01-01")
     ma = list(VUNG)
     if loai == "thieu_vung":
@@ -269,6 +286,7 @@ def test_thoi_tiet_json_bao_loi_tung_vung(loai):
 ])
 def test_tai_ve_dung_ranh_gioi_nam_va_nam_nhuan(cau_hinh, http_gia, lop, bd, kt,
                                              khoang, so_ngay):
+    """Kiểm tra các mốc tải dữ liệu ở ranh giới năm và trong năm nhuận."""
     cau_hinh.ngay_bat_dau, cau_hinh.ngay_ket_thuc = bd, kt
     nguon = lop(cau_hinh)
     tep = nguon.tai_ve()
@@ -289,6 +307,7 @@ def test_tai_ve_dung_ranh_gioi_nam_va_nam_nhuan(cau_hinh, http_gia, lop, bd, kt,
 
 @pytest.mark.parametrize("lop", CAC_NGUON)
 def test_tai_ve_khong_luu_khi_thieu_moc_gio(cau_hinh, http_gia, lop):
+    """Kiểm tra dữ liệu tải về thiếu mốc thời gian không được lưu."""
     if lop is nap.NguonEnergyCharts:
         du_lieu = _json_phu_tai("2024-01-01", "2024-01-01")
         du_lieu["unix_seconds"].pop()
@@ -306,6 +325,7 @@ def test_tai_ve_khong_luu_khi_thieu_moc_gio(cau_hinh, http_gia, lop):
 
 @pytest.mark.parametrize("lop", CAC_NGUON)
 def test_tai_ve_dung_cache_khong_goi_api(cau_hinh, http_gia, lop):
+    """Kiểm tra bộ nạp dùng bộ nhớ đệm hợp lệ mà không gọi API."""
     nguon = lop(cau_hinh)
     tep = nguon.tai_ve()
     truoc = {p: p.read_bytes() for p in tep}
@@ -319,6 +339,7 @@ def test_tai_ve_dung_cache_khong_goi_api(cau_hinh, http_gia, lop):
 @pytest.mark.parametrize("lop", CAC_NGUON)
 @pytest.mark.parametrize("loai", ["rong", "thieu_moc"])
 def test_tai_ve_cache_hong_duoc_giu_nguyen(cau_hinh, http_gia, lop, loai):
+    """Kiểm tra tệp bộ nhớ đệm bị lỗi vẫn được giữ nguyên."""
     if loai == "thieu_moc":
         tep = lop(cau_hinh).tai_ve()[0]
         pd.read_csv(tep).iloc[:-1].to_csv(tep, index=False)
@@ -336,6 +357,7 @@ def test_tai_ve_cache_hong_duoc_giu_nguyen(cau_hinh, http_gia, lop, loai):
 
 
 def test_http_500_thu_lai_roi_thanh_cong(cau_hinh, http_gia, chan_tac_dong_ngoai):
+    """Kiểm tra yêu cầu thành công khi thử lại sau lỗi HTTP 500."""
     http_gia.side_effect = [
         _phan_hoi(500), _phan_hoi(200, _json_phu_tai("2024-01-01", "2024-01-01"))
     ]
@@ -345,6 +367,7 @@ def test_http_500_thu_lai_roi_thanh_cong(cau_hinh, http_gia, chan_tac_dong_ngoai
 
 
 def test_http_500_dung_sau_nam_lan(cau_hinh, http_gia, chan_tac_dong_ngoai):
+    """Kiểm tra bộ tải dừng sau năm lần gặp lỗi HTTP 500 liên tiếp."""
     http_gia.side_effect = None
     http_gia.return_value = _phan_hoi(500)
     with pytest.raises(LoiDuLieu, match="sau 5 lần"):
@@ -356,6 +379,7 @@ def test_http_500_dung_sau_nam_lan(cau_hinh, http_gia, chan_tac_dong_ngoai):
 
 @pytest.mark.parametrize("loai", ["timeout", "json_hong", "json_rong"])
 def test_http_loi_tam_thoi_phuc_hoi(cau_hinh, http_gia, loai):
+    """Kiểm tra bộ tải phục hồi sau lỗi kết nối tạm thời."""
     hong = requests.Timeout("Hết thời gian chờ") if loai == "timeout" else _phan_hoi(200)
     if loai == "json_hong":
         hong._content = b"{invalid-json"
@@ -366,6 +390,7 @@ def test_http_loi_tam_thoi_phuc_hoi(cau_hinh, http_gia, loai):
 
 @pytest.mark.parametrize("ma", [400, 401, 403, 404])
 def test_http_4xx_khong_thu_lai(cau_hinh, http_gia, chan_tac_dong_ngoai, ma):
+    """Kiểm tra bộ tải dừng ngay với các mã lỗi yêu cầu được thử nghiệm."""
     http_gia.side_effect = [_phan_hoi(ma)]
     with pytest.raises(LoiDuLieu, match=f"HTTP {ma}"):
         nap.NguonEnergyCharts(cau_hinh).tai_ve()
@@ -375,6 +400,7 @@ def test_http_4xx_khong_thu_lai(cau_hinh, http_gia, chan_tac_dong_ngoai, ma):
 
 @pytest.mark.parametrize("header,giay", [("4", 5), ("14", 15), ("635", 636), ("0", 1)])
 def test_http_429_retry_after_giay(cau_hinh, http_gia, chan_tac_dong_ngoai, header, giay):
+    """Kiểm tra thời gian chờ sau lỗi 429 khi Retry-After được tính bằng giây."""
     http_gia.side_effect = [_phan_hoi(429, retry_after=header),
                             _phan_hoi(200, _json_phu_tai("2024-01-01", "2024-01-01"))]
     assert len(nap.NguonEnergyCharts(cau_hinh).tai_ve()) == 1
@@ -384,11 +410,13 @@ def test_http_429_retry_after_giay(cau_hinh, http_gia, chan_tac_dong_ngoai, head
 
 def test_http_429_retry_after_ngay_http(cau_hinh, http_gia, monkeypatch,
                                       chan_tac_dong_ngoai):
+    """Kiểm tra thời gian chờ sau lỗi 429 khi Retry-After là ngày giờ HTTP."""
     hien_tai = datetime(2024, 1, 1, tzinfo=timezone.utc)
 
     class DongHoCoDinh(datetime):
         @classmethod
         def now(cls, tz=None):
+            """Trả về thời điểm cố định để tính khoảng chờ trong kiểm thử."""
             return hien_tai
 
     monkeypatch.setattr(nap, "datetime", DongHoCoDinh)
@@ -401,6 +429,7 @@ def test_http_429_retry_after_ngay_http(cau_hinh, http_gia, monkeypatch,
 
 @pytest.mark.parametrize("header", [None, "sai", "-1", "nan", "inf"])
 def test_http_429_header_sai_dung_backoff(cau_hinh, http_gia, chan_tac_dong_ngoai, header):
+    """Kiểm tra thời gian chờ tăng dần khi Retry-After không hợp lệ."""
     http_gia.side_effect = [_phan_hoi(429, retry_after=header),
                             _phan_hoi(429, retry_after=header),
                             _phan_hoi(200, _json_phu_tai("2024-01-01", "2024-01-01"))]
@@ -410,6 +439,7 @@ def test_http_429_header_sai_dung_backoff(cau_hinh, http_gia, chan_tac_dong_ngoa
 
 
 def test_ngay_le_sinh_dung_ngon_ngu_va_doc_lai(cau_hinh, monkeypatch):
+    """Kiểm tra ngôn ngữ của lịch ngày lễ và khả năng đọc lại tệp đã tạo."""
     sinh_lich = Mock(wraps=nap.holidays.country_holidays)
     monkeypatch.setattr(nap.holidays, "country_holidays", sinh_lich)
     nguon = nap.NguonNgayLe(cau_hinh.duong_dan("external"), cau_hinh)
@@ -422,6 +452,7 @@ def test_ngay_le_sinh_dung_ngon_ngu_va_doc_lai(cau_hinh, monkeypatch):
 
 
 def test_ghi_that_bai_khong_lam_hong_tep_dich(cau_hinh, tmp_path, monkeypatch):
+    """Kiểm tra lỗi ghi dữ liệu không làm thay đổi tệp đích."""
     tep = tmp_path / "ngay_le.csv"
     tep.write_bytes((MAU / "nap_ngay_le.csv").read_bytes())
     truoc = {p.name: p.read_bytes() for p in tmp_path.iterdir() if p.is_file()}

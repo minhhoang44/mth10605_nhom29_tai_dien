@@ -14,6 +14,7 @@ class ThieuCotError(LoiDuLieu):
     """Báo tên cột bắt buộc bị thiếu và đường dẫn tệp nếu có."""
 
     def __init__(self, cot: str, duong_dan: str | Path | None = None) -> None:
+        """Ghi nhận tên cột bị thiếu và đường dẫn nguồn nếu có."""
         self.cot = cot
         thong_bao = f"Thiếu cột bắt buộc {cot!r}"
         if duong_dan is not None:
@@ -27,6 +28,7 @@ class NguonDuLieu(ABC):
     COT_BAT_BUOC = ()
 
     def __init__(self, duong_dan: str | Path) -> None:
+        """Lưu đường dẫn nguồn và khởi tạo số dòng đã nạp bằng không."""
         self._duong_dan = Path(duong_dan)
         self._so_dong = 0
 
@@ -67,5 +69,6 @@ class NguonDuLieu(ABC):
         return self._so_dong
 
     def __repr__(self) -> str:
+        """Trả về chuỗi gồm tên lớp nguồn và đường dẫn dữ liệu."""
         ten_lop = type(self).__name__
         return f"{ten_lop}({str(self.duong_dan)!r})"

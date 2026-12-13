@@ -29,6 +29,7 @@ def ghi_tep(dich, ghi):
 
 
 def ghi_json(du_lieu, dich):
+    """Ghi dữ liệu thành JSON UTF-8 và từ chối giá trị NaN hoặc vô cực."""
     noi_dung = json.dumps(du_lieu, ensure_ascii=False, indent=2, allow_nan=False)
     ghi_tep(dich, lambda tam: tam.write_text(noi_dung, encoding="utf-8"))
 
@@ -56,6 +57,7 @@ def tao_bang_sach(ch):
 
 
 def chay(ch, giai_doan, nhat_ky):
+    """Chạy giai đoạn được chọn và lưu kết quả theo cấu hình của đồ án."""
     if giai_doan == "nap":
         from src.phu_tai_dien.nap import NguonEnergyCharts, NguonOpenMeteo, NguonNgayLe
 
@@ -92,6 +94,7 @@ def chay(ch, giai_doan, nhat_ky):
 
 
 def main():
+    """Đọc tham số dòng lệnh, thiết lập nhật ký và chạy giai đoạn được yêu cầu."""
     if sys.platform == "win32":
         for luong in (sys.stdout, sys.stderr):
             if not luong.isatty():

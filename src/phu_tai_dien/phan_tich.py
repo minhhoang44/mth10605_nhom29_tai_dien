@@ -11,6 +11,7 @@ from .lop_co_so import LoiDuLieu, NguonDuLieu
 
 class BoPhanTich:
     def __init__(self, cau_hinh: CauHinh):
+        """Lưu cấu hình dùng cho các phép phân tích phụ tải."""
         self.cau_hinh = cau_hinh
 
     def tong_hop(self, df: pd.DataFrame, theo: list[str]) -> pd.DataFrame:
@@ -22,6 +23,7 @@ class BoPhanTich:
                 .agg(phu_tai_mw=("phu_tai_mw", "mean")))
 
     def _chenh_lech(self, df, theo):
+        """Tính phụ tải trung bình ngày làm việc trừ ngày nghỉ và lễ theo từng nhóm."""
         trung_binh = self.tong_hop(df, [*theo, "nhom_ngay"])
         bang = trung_binh.pivot(index=theo, columns="nhom_ngay", values="phu_tai_mw")
         bang = bang.reindex(columns=["lam_viec", "nghi_le"])
@@ -29,6 +31,7 @@ class BoPhanTich:
         return bang.reset_index()
 
     def _gio_dinh(self, df, cac_cot):
+        """Tìm các giờ đạt đỉnh trong ngày thường xuyên nhất theo năm, mùa và từng mùa trong năm."""
         # Đồng đỉnh trong ngày lấy thời điểm sớm nhất. Khi hai giờ có cùng
         # số ngày đạt đỉnh, giữ cả hai để thể hiện đúng phân bố.
         ket_qua = []
@@ -43,6 +46,7 @@ class BoPhanTich:
         return pd.concat(ket_qua, ignore_index=True)
 
     def _dai_dich(self, df):
+        """So sánh phụ tải giữa hai kỳ và ước lượng tác động có kiểm soát nhu cầu sưởi."""
         quy_tac = self.cau_hinh.lay("phan_tich.dai_dich")
         nam_dich = pd.Timestamp(quy_tac["ngay_phong_toa"]).year
         cac_nam = [nam_dich, *quy_tac["nam_doi_chung"]]
@@ -83,6 +87,7 @@ class BoPhanTich:
         return bang, thong_ke
 
     def phan_tich(self, df):
+        """Kiểm tra dữ liệu theo giờ rồi trả về các bảng phân tích và bản tóm tắt."""
         cac_cot = self.cau_hinh.lay("phan_tich.cot_dinh")
         NguonDuLieu.kiem_tra_cot(df, ["thoi_diem_utc", "gio", "nam", "nhom_nhiet_do",
                                      "nhiet_do_c", "mua_trong_nam", "loai_ngay", *cac_cot])
@@ -115,6 +120,7 @@ class BoPhanTich:
 
     @staticmethod
     def _ket_luan(bang, thong_ke):
+        """Diễn giải các chỉ số trong bảng phân tích và thống kê đại dịch thành câu kết luận."""
         cau = []
         ten_nhom = {"ret_dam": "rét đậm", "mat": "mát", "on_hoa": "ôn hòa", "nong": "nóng"}
         nhip = bang["nhip_ngay"].query("loai_ngay == 'lam_viec'")
@@ -144,4 +150,5 @@ class BoPhanTich:
         return cau
 
     def tra_loi_cau_hoi(self, df: pd.DataFrame) -> dict[str, object]:
+        """Trả về phần tóm tắt kết quả phân tích phụ tải theo giờ."""
         return self.phan_tich(df)[1]
