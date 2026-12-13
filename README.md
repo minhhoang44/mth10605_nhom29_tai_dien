@@ -120,6 +120,8 @@ Chay lai `tat-ca` tu du lieu tho de tao lai `data/processed/` va `ket_qua/`.
 | LoiDuLieu | src/phu_tai_dien/lop_co_so.py | Ngoai le goc cua chuong trinh, ke thua Exception. |
 | ThieuCotError | src/phu_tai_dien/lop_co_so.py | Ngoai le bao mot cot bat buoc khong co trong bang (ke thua LoiDuLieu). |
 | NguonDuLieu | src/phu_tai_dien/lop_co_so.py | Lop truu tuong (abc): `doc()` tra DataFrame, `nap()` kiem tra cot bat buoc, `__len__`, `__repr__`. |
+| _NguonTheoNam | src/phu_tai_dien/nap.py | Cung cấp quy trình chung để đọc CSV, kiểm tra dữ liệu đã lưu và tải dữ liệu theo từng năm cho hai nguồn phụ tải và thời tiết. |
+| NguonCSV | src/phu_tai_dien/nap.py | Nhận diện nguồn theo tên cột, kiểm tra các cột bắt buộc và đọc một tệp CSV hoặc thư mục chứa các tệp cùng nguồn. |
 | NguonEnergyCharts | src/phu_tai_dien/nap.py | Goi API phu tai theo nam, dem cache CSV vao data/raw/ va doc lai theo ten cot. |
 | NguonOpenMeteo | src/phu_tai_dien/nap.py | Goi API thoi tiet cho 16 vung trong mot yeu cau, luu bang dai (cot `bang`) va doc lai. |
 | NguonNgayLe | src/phu_tai_dien/nap.py | Sinh ngay_le_de.csv bang python-holidays (co dinh ngon ngu) va doc lai. |
@@ -128,7 +130,7 @@ Chay lai `tat-ca` tu du lieu tho de tao lai `data/processed/` va `ket_qua/`.
 | BoPhanTich | src/phu_tai_dien/phan_tich.py | Tong hop phu tai theo gio, nhom nhiet do, loai ngay, giai doan dai dich va tra loi cau hoi. |
 | BoVeBieuDo | src/phu_tai_dien/bieu_do.py | Ve cac bieu do va luu thanh tep png vao thu muc dau ra. |
 
-- Quan he ke thua: `NguonEnergyCharts`, `NguonOpenMeteo`, `NguonNgayLe` ke thua `NguonDuLieu`.
+- `_NguonTheoNam`, `NguonCSV` và `NguonNgayLe` kế thừa trực tiếp từ `NguonDuLieu`. Hai lớp `NguonEnergyCharts` và `NguonOpenMeteo` kế thừa từ `_NguonTheoNam`.
 - Quan he chua: `BoGhepBang` chua cac bang tu `NguonDuLieu`; `BoPhanTich` va `BoVeBieuDo` nhan `CauHinh`.
 - Phuong thuc dac biet cai de: `__repr__`, `__len__`. `@property` nam trong `NguonDuLieu` va
   `NguonOpenMeteo`; `@staticmethod` nam trong `NguonDuLieu` va `NguonOpenMeteo`.
