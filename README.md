@@ -167,7 +167,7 @@ Gia tri MW duoc lam tron den so nguyen, muc thay doi phan tram den hai chu so th
 |---|---|
 | So dong tho / so dong sach | 242.496 dong phu tai, 969.984 dong thoi tiet, 63 dong ngay le / 60.623 gio sau ghep |
 | Phu tai trung binh mua dong / mua he (MW) | 59.182 / 50.454 |
-| Chenh lech ngay lam viec - ngay nghi/le (MW) | 9.970; nhom ret dam: 8.825; nhom nong: 10.900 |
+| Chenh lech ngay lam viec - ngay nghi/le (MW) | 9.970; nhom ret dam: 8.814; nhom nong: 10.899 |
 | Gio dinh Load theo nam / theo mua | 11 gio o tung nam; 18 gio mua dong, 11 gio o ba mua con lai |
 | Gio dinh Residual load theo nam | 19 gio nam 2020; 19 va 20 gio dong hang nam 2023 (69 ngay moi gio); 20 gio o cac nam con lai |
 | Mức thay đổi phụ tải trung bình ngày làm việc | 2020–2021 giảm 11,36%, 2023–2024 giảm 7,71%, 2024–2025 giảm 8,87%, 2025–2026 giảm 6,42% |
@@ -199,7 +199,7 @@ Gioi han:
 - Nam 2026 chua tron nam (den 2026-11-30).
 - Ngay le chi la le toan quoc, khong co le rieng tung bang.
 - Thoi tiet chi lay tai 1 thanh pho moi bang; trong so la dan so, khong phai trong so theo tai.
-  Trong so thuc te lay tu `vung[].dan_so_trieu` trong [cau_hinh.yaml](cau_hinh.yaml), tinh bang trieu nguoi. Day la so xap xi; cau hinh chua ghi nam tham chieu hay nguon goc cua cac gia tri. Nguon doi chieu: [Destatis, dan so tung bang ngay 31/12/2024](https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Bevoelkerungsstand/tabelle-geschlechtseintrag-2024.html).
+  Trọng số `vung[].dan_so_trieu` trong [cau_hinh.yaml](cau_hinh.yaml) dùng [dân số từng bang ngày 31/12/2024 theo Destatis](https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Bevoelkerungsstand/tabelle-geschlechtseintrag-2024.html), tính bằng triệu người và giữ cố định cho giai đoạn 2020–2026.
 - Phu tai la toan quoc, khong tach theo vung.
 - Dùng cùng ngày tháng trong các kỳ bắt đầu năm 2023, 2024, 2025 làm đối chứng.
   Đã loại cuối tuần và ngày lễ toàn quốc. Lịch nghỉ riêng của doanh nghiệp quanh Giáng sinh

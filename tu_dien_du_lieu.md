@@ -115,26 +115,26 @@ Có 12 ngày lễ rơi vào cuối tuần (ví dụ `2021-12-25` là thứ Bảy
 
 ## 5. Mã vùng (cột `bang`)
 
-Mỗi bang lấy một thành phố làm điểm đo. Trọng số là dân số bang (triệu người, số xấp xỉ, chưa kiểm chứng với Destatis).
+Mỗi bang lấy một thành phố làm điểm đo. Trọng số cố định là [dân số bang ngày 31/12/2024 theo Destatis](https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Bevoelkerungsstand/tabelle-geschlechtseintrag-2024.html), tính bằng triệu người. Tổng 16 bang là 83.577.140 người.
 
 | `bang` | Bang | Thành phố lấy mẫu (`thanh_pho`) | Dân số (triệu) |
 |---|---|---|---|
-| NW | Nordrhein-Westfalen | Koln | 18,1 |
-| BY | Bayern | Munchen | 13,4 |
-| BW | Baden-Württemberg | Stuttgart | 11,3 |
-| NI | Niedersachsen | Hannover | 8,1 |
-| HE | Hessen | Frankfurt | 6,4 |
-| RP | Rheinland-Pfalz | Mainz | 4,1 |
-| SN | Sachsen | Dresden | 4,0 |
-| BE | Berlin | Berlin | 3,8 |
-| SH | Schleswig-Holstein | Kiel | 2,9 |
-| BB | Brandenburg | Potsdam | 2,6 |
-| ST | Sachsen-Anhalt | Magdeburg | 2,2 |
-| TH | Thüringen | Erfurt | 2,1 |
-| HH | Hamburg | Hamburg | 1,9 |
-| MV | Mecklenburg-Vorpommern | Schwerin | 1,6 |
-| SL | Saarland | Saarbrucken | 1,0 |
-| HB | Bremen | Bremen | 0,7 |
+| NW | Nordrhein-Westfalen | Koln | 18,034454 |
+| BY | Bayern | Munchen | 13,248928 |
+| BW | Baden-Württemberg | Stuttgart | 11,245898 |
+| NI | Niedersachsen | Hannover | 8,004489 |
+| HE | Hessen | Frankfurt | 6,280793 |
+| RP | Rheinland-Pfalz | Mainz | 4,129569 |
+| SN | Sachsen | Dresden | 4,042422 |
+| BE | Berlin | Berlin | 3,685265 |
+| SH | Schleswig-Holstein | Kiel | 2,959517 |
+| BB | Brandenburg | Potsdam | 2,556747 |
+| ST | Sachsen-Anhalt | Magdeburg | 2,135597 |
+| TH | Thüringen | Erfurt | 2,100277 |
+| HH | Hamburg | Hamburg | 1,862565 |
+| MV | Mecklenburg-Vorpommern | Schwerin | 1,573597 |
+| SL | Saarland | Saarbrucken | 1,012141 |
+| HB | Bremen | Bremen | 0,704881 |
 
 Nhiệt độ cả nước tại một giờ = tổng (nhiệt độ vùng × dân số vùng) chia tổng dân số các vùng có dữ liệu.
 Nếu một vùng thiếu giá trị ở giờ đó thì trọng số được chia lại cho các vùng còn lại (không coi thiếu là 0).
@@ -184,8 +184,8 @@ Phụ tải lấy từ tệp Energy-Charts 2024 (trung bình 4 mốc 00:00–00:
 | `buc_xa_wm2` | 0.0 |
 | `thoi_gian_nang_giay` | 0.0 |
 | `ty_le_ban_ngay` | 0.0 |
-| `toc_do_gio_10m_kmh` | 17.11 |
-| `toc_do_gio_100m_kmh` | 31.44 |
+| `toc_do_gio_10m_kmh` | 17.10 |
+| `toc_do_gio_100m_kmh` | 31.43 |
 | `nam` | 2024 |
 | `gio` | 1 |
 | `mua_trong_nam` | `dong` |

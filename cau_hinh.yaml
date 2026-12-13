@@ -36,7 +36,6 @@ nguon:
     cot_thoi_gian: time
     cot_vung: bang
     mui_gio_yeu_cau: UTC
-    # TODO: kiem tra ten bien o lan tai dau tien (API tra loi 400 kem ly do neu sai ten)
     bien:
       - temperature_2m
       - apparent_temperature
@@ -64,24 +63,26 @@ goi_api:
   nghi_giua_cac_lan_goi_giay: 3.0
 
 # 16 vung (bang) dung de tinh nhiet do trung binh co trong so cho ca nuoc.
-# Toa do va dan_so_trieu la so XAP XI, TODO: doi chieu dan so bang voi Destatis roi ghi nguon.
+# Tọa độ xấp xỉ. Trọng số cố định cho giai đoạn 2020–2026 là dân số bang ngày 31/12/2024.
+# dan_so_trieu = cột Insgesamt của Destatis chia 1.000.000. Tổng 16 bang là 83.577.140 người.
+# https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Bevoelkerungsstand/tabelle-geschlechtseintrag-2024.html
 vung:
-  - {ma: NW, thanh_pho: Koln,        vi_do: 50.94, kinh_do: 6.96,  dan_so_trieu: 18.1}
-  - {ma: BY, thanh_pho: Munchen,     vi_do: 48.14, kinh_do: 11.58, dan_so_trieu: 13.4}
-  - {ma: BW, thanh_pho: Stuttgart,   vi_do: 48.78, kinh_do: 9.18,  dan_so_trieu: 11.3}
-  - {ma: NI, thanh_pho: Hannover,    vi_do: 52.37, kinh_do: 9.73,  dan_so_trieu: 8.1}
-  - {ma: HE, thanh_pho: Frankfurt,   vi_do: 50.11, kinh_do: 8.68,  dan_so_trieu: 6.4}
-  - {ma: RP, thanh_pho: Mainz,       vi_do: 50.00, kinh_do: 8.27,  dan_so_trieu: 4.1}
-  - {ma: SN, thanh_pho: Dresden,     vi_do: 51.05, kinh_do: 13.74, dan_so_trieu: 4.0}
-  - {ma: BE, thanh_pho: Berlin,      vi_do: 52.52, kinh_do: 13.41, dan_so_trieu: 3.8}
-  - {ma: SH, thanh_pho: Kiel,        vi_do: 54.32, kinh_do: 10.14, dan_so_trieu: 2.9}
-  - {ma: BB, thanh_pho: Potsdam,     vi_do: 52.40, kinh_do: 13.07, dan_so_trieu: 2.6}
-  - {ma: ST, thanh_pho: Magdeburg,   vi_do: 52.13, kinh_do: 11.63, dan_so_trieu: 2.2}
-  - {ma: TH, thanh_pho: Erfurt,      vi_do: 50.98, kinh_do: 11.03, dan_so_trieu: 2.1}
-  - {ma: HH, thanh_pho: Hamburg,     vi_do: 53.55, kinh_do: 9.99,  dan_so_trieu: 1.9}
-  - {ma: MV, thanh_pho: Schwerin,    vi_do: 53.63, kinh_do: 11.41, dan_so_trieu: 1.6}
-  - {ma: SL, thanh_pho: Saarbrucken, vi_do: 49.23, kinh_do: 7.00,  dan_so_trieu: 1.0}
-  - {ma: HB, thanh_pho: Bremen,      vi_do: 53.08, kinh_do: 8.80,  dan_so_trieu: 0.7}
+  - {ma: NW, thanh_pho: Koln,        vi_do: 50.94, kinh_do: 6.96,  dan_so_trieu: 18.034454}
+  - {ma: BY, thanh_pho: Munchen,     vi_do: 48.14, kinh_do: 11.58, dan_so_trieu: 13.248928}
+  - {ma: BW, thanh_pho: Stuttgart,   vi_do: 48.78, kinh_do: 9.18,  dan_so_trieu: 11.245898}
+  - {ma: NI, thanh_pho: Hannover,    vi_do: 52.37, kinh_do: 9.73,  dan_so_trieu: 8.004489}
+  - {ma: HE, thanh_pho: Frankfurt,   vi_do: 50.11, kinh_do: 8.68,  dan_so_trieu: 6.280793}
+  - {ma: RP, thanh_pho: Mainz,       vi_do: 50.00, kinh_do: 8.27,  dan_so_trieu: 4.129569}
+  - {ma: SN, thanh_pho: Dresden,     vi_do: 51.05, kinh_do: 13.74, dan_so_trieu: 4.042422}
+  - {ma: BE, thanh_pho: Berlin,      vi_do: 52.52, kinh_do: 13.41, dan_so_trieu: 3.685265}
+  - {ma: SH, thanh_pho: Kiel,        vi_do: 54.32, kinh_do: 10.14, dan_so_trieu: 2.959517}
+  - {ma: BB, thanh_pho: Potsdam,     vi_do: 52.40, kinh_do: 13.07, dan_so_trieu: 2.556747}
+  - {ma: ST, thanh_pho: Magdeburg,   vi_do: 52.13, kinh_do: 11.63, dan_so_trieu: 2.135597}
+  - {ma: TH, thanh_pho: Erfurt,      vi_do: 50.98, kinh_do: 11.03, dan_so_trieu: 2.100277}
+  - {ma: HH, thanh_pho: Hamburg,     vi_do: 53.55, kinh_do: 9.99,  dan_so_trieu: 1.862565}
+  - {ma: MV, thanh_pho: Schwerin,    vi_do: 53.63, kinh_do: 11.41, dan_so_trieu: 1.573597}
+  - {ma: SL, thanh_pho: Saarbrucken, vi_do: 49.23, kinh_do: 7.00,  dan_so_trieu: 1.012141}
+  - {ma: HB, thanh_pho: Bremen,      vi_do: 53.08, kinh_do: 8.80,  dan_so_trieu: 0.704881}
 
 # Doi ten cot tho -> ten chuan (snake_case, khong dau). Chi giu cac cot liet ke o day.
 anh_xa_cot:
