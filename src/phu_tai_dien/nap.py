@@ -7,7 +7,7 @@ import math
 import tempfile
 import time
 from collections.abc import Mapping, Sequence
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
@@ -248,6 +248,33 @@ class NguonCSV(NguonDuLieu):
         if not day_du and tot_nhat and len(ung_vien) == 1:
             return ung_vien[0]
         raise LoiDuLieu(f"Không nhận diện được duy nhất một nguồn từ cột CSV {tep}")
+
+
+# Tác giả: Hải (nhánh hoanghai).
+def cac_nguon(cfg):
+    """Liệt kê các tệp phụ tải, thời tiết theo năm và lịch ngày lễ trong kỳ khảo sát."""
+    for nam in range(cfg.ngay_bat_dau.year, cfg.ngay_ket_thuc.year + 1):
+        dau = max(date(nam, 1, 1), cfg.ngay_bat_dau)
+        cuoi = min(date(nam, 12, 31), cfg.ngay_ket_thuc)
+        for ten, lop in [("phu_tai", NguonEnergyCharts), ("thoi_tiet", NguonOpenMeteo)]:
+            tep = cfg.lay(f"nguon.{ten}.tep_raw").format(nam=nam)
+            yield ten, lop(cfg.duong_dan("raw") / tep, cfg), dau, cuoi
+    tep = cfg.duong_dan("external") / cfg.lay("nguon.ngay_le.tep")
+    yield "ngay_le", NguonNgayLe(tep, cfg), cfg.ngay_bat_dau, cfg.ngay_ket_thuc
+
+
+# Tác giả: Hải (nhánh hoanghai).
+def trong_ky(bang, ten, dau, cuoi, cfg):
+    """Lọc phụ tải theo ngày địa phương, thời tiết theo UTC và giữ nguyên lịch ngày lễ."""
+    if ten == "ngay_le":
+        return bang
+    cot = cfg.lay(f"nguon.{ten}.cot_thoi_gian")
+    moc = pd.to_datetime(bang[cot], utc=True, format="mixed", errors="coerce")
+    if moc.isna().any():
+        raise LoiDuLieu(f"{ten}: {moc.isna().sum()} giá trị {cot} không hợp lệ")
+    mui = cfg.lay("thoi_gian.mui_gio_hien_thi") if ten == "phu_tai" else "UTC"
+    return bang.loc[(moc >= pd.Timestamp(dau, tz=mui)) &
+                    (moc < pd.Timestamp(cuoi + timedelta(days=1), tz=mui))]
 
 
 def nap_du_lieu(duong_dan: str | Path) -> pd.DataFrame:
