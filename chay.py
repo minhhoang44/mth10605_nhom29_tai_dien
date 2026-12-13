@@ -89,7 +89,7 @@ def chay(ch, giai_doan, nhat_ky):
                     lambda tam: du_lieu.to_csv(tam, index=False))
         ghi_json({**thong_ke, **tom_tat}, ch.duong_dan("tom_tat"))
     if giai_doan in ("bieu-do", "tat-ca"):
-        cac_tep = BoVeBieuDo(ch).ve_tu_bang(bang, ch.duong_dan("hinh"))
+        cac_tep = BoVeBieuDo(ch).ve_tu_bang(bang, ch.duong_dan("hinh"), df)
         nhat_ky.info("Đã ghi %d hình", len(cac_tep))
 
 

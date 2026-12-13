@@ -97,7 +97,7 @@ def test_cac_giai_doan_offline(tmp_path, monkeypatch):
         """Đọc nội dung từng tệp theo đường dẫn để so sánh giữa các lần chạy."""
         return {p: p.read_bytes() for p in ch.duong_dan("ket_qua").rglob("*") if p.is_file()}
     lan_dau = ket_qua()
-    assert len(list(ch.duong_dan("hinh").glob("*.png"))) == 4
+    assert len(list(ch.duong_dan("hinh").glob("*.png"))) == 11
     assert json.loads(ch.duong_dan("tom_tat").read_text(encoding="utf-8"))["so_dong_sach"] == 4
     chay.chay(ch, "tat-ca", log)
     assert ket_qua() == lan_dau

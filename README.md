@@ -161,6 +161,20 @@ Gia tri MW duoc lam tron den so nguyen, muc thay doi phan tram den hai chu so th
 
 Bieu do nam trong `ket_qua/hinh/`, bang nam trong `ket_qua/bang/`.
 
+Chạy `python chay.py --giai-doan bieu-do` từ bảng sạch để xuất 11 hình.
+Ngoài bốn hình về nhịp ngày, giờ đỉnh, chênh lệch theo nhiệt độ và đại dịch,
+chương trình tạo thêm bảy hình sau. Các hình mới dùng GW (1 GW = 1.000 MW).
+
+| Tên ảnh | Nội dung |
+|---|---|
+| `chenh_lech_gio_mua.png` | Phụ tải ngày làm việc trừ ngày nghỉ/lễ theo 24 giờ và bốn mùa |
+| `nhiet_do_phu_tai.png` | Quan sát theo giờ và trung bình theo từng độ C, tách hai nhóm ngày |
+| `phu_tai_du.png` | Phụ tải, phụ tải dư và điện mặt trời trung bình theo giờ địa phương |
+| `phu_tai_theo_mua.png` | Phụ tải trung bình theo mùa |
+| `xu_huong_thang.png` | Phụ tải trung bình theo tháng địa phương có dữ liệu |
+| `phan_bo_phu_tai.png` | Biểu đồ hộp theo nhóm nhiệt độ và số giờ quan sát |
+| `tuong_quan_thoi_tiet.png` | Hệ số Pearson giữa phụ tải và các biến thời tiết, ô trống khi không xác định |
+
 Gioi han:
 - Nam 2026 chua tron nam (den 2026-11-30).
 - Ngay le chi la le toan quoc, khong co le rieng tung bang.

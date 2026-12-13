@@ -2,12 +2,18 @@
 
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
+from matplotlib import dates as mdates
 from matplotlib.backends.backend_agg import FigureCanvasAgg
 from matplotlib.figure import Figure
 
 from .cau_hinh import CauHinh
 from .phan_tich import BoPhanTich
+
+MUA = {"xuan": "Xuân", "he": "Hạ", "thu": "Thu", "dong": "Đông"}
+NHIET = {"ret_dam": "Rét đậm", "mat": "Mát", "on_hoa": "Ôn hòa", "nong": "Nóng"}
+XANH, CAM, LUC = "#205493", "#c95020", "#008473"
 
 
 class BoVeBieuDo:
@@ -18,19 +24,34 @@ class BoVeBieuDo:
     def ve_bieu_do(self, df: pd.DataFrame, thu_muc_ra: str | Path) -> list[Path]:
         """Phân tích dữ liệu theo giờ, lưu biểu đồ và trả về đường dẫn các ảnh."""
         cac_bang, _ = BoPhanTich(self.cau_hinh).phan_tich(df)
-        return self.ve_tu_bang(cac_bang, thu_muc_ra)
+        return self.ve_tu_bang(cac_bang, thu_muc_ra, df)
 
-    def ve_tu_bang(self, bang, thu_muc_ra):
-        """Vẽ bốn biểu đồ từ các bảng phân tích và trả về danh sách tệp đã lưu."""
+    def ve_tu_bang(self, bang, thu_muc_ra, df=None):
+        """Vẽ từ các bảng tổng hợp và bổ sung năm hình nếu có dữ liệu theo giờ."""
         thu_muc = Path(thu_muc_ra)
         thu_muc.mkdir(parents=True, exist_ok=True)
         cau_hinh = self.cau_hinh.lay("bieu_do")
         tep_anh = []
-        for ten, ham in [("nhip_ngay", self._nhip_ngay), ("gio_dinh", self._gio_dinh),
-                         ("chenh_lech_nhiet_do", self._chenh_lech), ("dai_dich", self._dai_dich)]:
+        bieu_do = {
+            "nhip_ngay": (self._nhip_ngay, bang["nhip_ngay"]),
+            "gio_dinh": (self._gio_dinh, bang["gio_dinh"]),
+            "chenh_lech_nhiet_do": (self._chenh_lech, bang["chenh_lech_nhiet_do"]),
+            "dai_dich": (self._dai_dich, bang["dai_dich"]),
+            "chenh_lech_gio_mua": (self._ban_do_gio, bang["chenh_lech_gio_mua"]),
+            "phu_tai_theo_mua": (self._theo_mua, bang["phu_tai_theo_mua"]),
+        }
+        if df is not None:
+            bieu_do.update({
+                "nhiet_do_phu_tai": (self._nhiet_do, df),
+                "phu_tai_du": (self._phu_tai_du, df),
+                "xu_huong_thang": (self._xu_huong, df),
+                "phan_bo_phu_tai": (self._phan_bo, df),
+                "tuong_quan_thoi_tiet": (self._tuong_quan, df),
+            })
+        for ten, (ham, du_lieu) in bieu_do.items():
             hinh = Figure(figsize=(cau_hinh["rong_inch"], cau_hinh["cao_inch"]), layout="constrained")
             FigureCanvasAgg(hinh)
-            ham(hinh, bang[ten])
+            ham(hinh, du_lieu)
             tep = thu_muc / f"{ten}.{cau_hinh['dinh_dang']}"
             hinh.savefig(tep, dpi=cau_hinh["dpi"])
             tep_anh.append(tep)
@@ -86,3 +107,120 @@ class BoVeBieuDo:
             truc.text(0.5, 0.5, "Chưa có dữ liệu trong hai kỳ", ha="center", transform=truc.transAxes)
         else:
             truc.legend(title="Năm")
+
+    @staticmethod
+    def _truc(hinh, tieu_de, x, y):
+        """Tạo hệ trục với tiêu đề, đơn vị và lưới ngang chung."""
+        truc = hinh.subplots()
+        truc.set(xlabel=x, ylabel=y)
+        truc.set_title(tieu_de, loc="left", weight="bold", pad=14)
+        truc.spines[["top", "right"]].set_visible(False)
+        truc.set_axisbelow(True)
+        truc.grid(axis="y", color="#e2e8f0")
+        return truc
+
+    def _ban_do_gio(self, hinh, bang):
+        """Tô màu mức chênh lệch ngày làm việc trừ ngày nghỉ theo mùa và giờ."""
+        luoi = bang.pivot(index="mua_trong_nam", columns="gio", values="chenh_lech_mw")
+        luoi = luoi.reindex(index=list(MUA), columns=range(24)) / 1000
+        truc = hinh.subplots()
+        am = luoi.min().min() < 0
+        bien = max(1, luoi.abs().max().max())
+        anh = truc.imshow(luoi, aspect="auto", cmap="RdBu_r" if am else "YlGnBu",
+                          vmin=-bien if am else 0, vmax=bien, interpolation="nearest")
+        truc.set_xticks(range(24))
+        truc.set_yticks(range(4), MUA.values())
+        truc.set_xlabel("Giờ địa phương")
+        truc.set_title("Chênh lệch phụ tải theo mùa và giờ • Ngày làm việc trừ ngày nghỉ/lễ",
+                       weight="bold", pad=14)
+        for i, hang in enumerate(luoi.to_numpy()):
+            for j, gia_tri in enumerate(hang):
+                if np.isfinite(gia_tri):
+                    mau = "white" if abs(gia_tri) > bien * .58 else "#12263a"
+                    truc.text(j, i, f"{gia_tri:.1f}", ha="center", va="center", color=mau, fontsize=8)
+        hinh.colorbar(anh, ax=truc, orientation="horizontal", label="Chênh lệch trung bình (GW)",
+                      shrink=.72, aspect=40)
+
+    def _theo_mua(self, hinh, bang):
+        """So sánh phụ tải trung bình của các giờ có dữ liệu trong từng mùa."""
+        truc = self._truc(hinh, "Phụ tải trung bình theo mùa", "Mùa", "Phụ tải (GW)")
+        tai = bang.set_index("mua_trong_nam").phu_tai_mw.reindex(list(MUA)).dropna() / 1000
+        cot = truc.bar([MUA[m] for m in tai.index], tai, width=.58, color=XANH)
+        truc.bar_label(cot, fmt="%.2f", padding=5)
+        truc.margins(y=.16)
+
+    def _nhiet_do(self, hinh, df):
+        """Vẽ từng giờ quan sát và trung bình theo khoảng 1 °C có ít nhất 24 mẫu."""
+        truc = self._truc(hinh, "Nhiệt độ và phụ tải điện theo giờ",
+                          "Nhiệt độ (°C) • Đường trung bình theo từng 1 °C với ít nhất 24 giờ quan sát",
+                          "Phụ tải (GW)")
+        for lam_viec, ten, mau in [(False, "Ngày nghỉ/lễ", CAM), (True, "Ngày làm việc", XANH)]:
+            nhom = df.loc[df.loai_ngay.eq("lam_viec") == lam_viec]
+            if nhom.empty:
+                continue
+            tai = nhom.phu_tai_mw / 1000
+            truc.scatter(nhom.nhiet_do_c, tai, color=mau, s=5, alpha=.08, linewidths=0)
+            nhiet = tai.groupby(nhom.nhiet_do_c.round()).agg(["mean", "count"])
+            tb = nhiet["mean"].where(nhiet["count"] >= 24)
+            truc.plot(tb.index, tb, color=mau, label=ten, linewidth=2.5)
+        truc.legend()
+
+    def _phu_tai_du(self, hinh, df):
+        """So sánh phụ tải, phụ tải dư và điện mặt trời trung bình theo giờ."""
+        truc = self._truc(hinh, "Phụ tải và sản lượng điện mặt trời trong ngày",
+                          "Giờ địa phương", "Công suất trung bình (GW)")
+        for cot, ten, mau in [("phu_tai_mw", "Phụ tải", XANH),
+                              ("phu_tai_du_mw", "Phụ tải dư", CAM),
+                              ("dien_mat_troi_mw", "Điện mặt trời", LUC)]:
+            if cot in df:
+                tb = df.groupby("gio")[cot].mean().reindex(range(24)) / 1000
+                truc.plot(tb.index, tb, ".-", color=mau, label=ten, linewidth=2)
+        truc.set_xticks(range(24))
+        truc.margins(y=.18)
+        truc.legend(ncol=3, loc="upper center")
+
+    def _xu_huong(self, hinh, df):
+        """Tính trung bình theo tháng địa phương và để trống tháng thiếu dữ liệu."""
+        gio = pd.to_datetime(df.thoi_diem_utc, utc=True)
+        gio = gio.dt.tz_convert(self.cau_hinh.lay("thoi_gian.mui_gio_hien_thi"))
+        tai = df.phu_tai_mw.set_axis(gio.dt.tz_localize(None)).resample("MS").mean() / 1000
+        truc = self._truc(hinh, "Xu hướng phụ tải trung bình theo tháng",
+                          "Tháng quan sát", "Phụ tải (GW)")
+        truc.plot(tai.index, tai, ".-", color=XANH, linewidth=2)
+        if len(tai) >= 24:
+            truc.xaxis.set_major_locator(mdates.YearLocator())
+            truc.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
+            truc.xaxis.grid(True, color="#e2e8f0")
+        else:
+            truc.set_xticks(tai.index[::3], tai.index[::3].strftime("%m/%Y"))
+
+    def _phan_bo(self, hinh, df):
+        """Vẽ trung vị, các tứ phân vị và ngoại lệ của phụ tải theo nhóm nhiệt độ."""
+        truc = self._truc(hinh, "Phân bố phụ tải theo nhóm nhiệt độ",
+                          "Nhóm nhiệt độ và số giờ quan sát", "Phụ tải (GW)")
+        mau = {ten: df.loc[df.nhom_nhiet_do.eq(ma), "phu_tai_mw"].dropna() / 1000
+               for ma, ten in NHIET.items()}
+        mau = {k: v for k, v in mau.items() if len(v)}
+        if mau:
+            truc.boxplot(list(mau.values()), patch_artist=True, widths=.48,
+                         boxprops=dict(facecolor="#bedbf3", edgecolor=XANH),
+                         medianprops=dict(color=CAM, linewidth=2.5),
+                         flierprops=dict(markersize=3, alpha=.25))
+            truc.set_xticks(range(1, len(mau) + 1), [f"{k}\n{len(v):,} giờ" for k, v in mau.items()])
+
+    def _tuong_quan(self, hinh, df):
+        """Tính tương quan Pearson theo cặp và để trống hệ số không xác định."""
+        cot = {"phu_tai_mw": "Phụ tải", "nhiet_do_c": "Nhiệt độ", "do_am_pct": "Độ ẩm",
+               "luong_mua_mm": "Lượng mưa", "may_che_phu_pct": "Mây che phủ",
+               "buc_xa_wm2": "Bức xạ", "toc_do_gio_10m_kmh": "Tốc độ gió"}
+        he_so = df[[k for k in cot if k in df]].rename(columns=cot).corr(min_periods=2)
+        truc = hinh.subplots()
+        anh = truc.imshow(he_so, cmap="RdBu_r", vmin=-1, vmax=1)
+        truc.set_xticks(range(len(he_so)), he_so.columns, rotation=25, ha="right")
+        truc.set_yticks(range(len(he_so)), he_so.columns)
+        truc.set_title("Tương quan giữa thời tiết và phụ tải theo giờ", weight="bold", pad=14)
+        for (i, j), r in np.ndenumerate(he_so.to_numpy()):
+            if np.isfinite(r):
+                truc.text(j, i, f"{r:.2f}", ha="center", va="center",
+                          color="white" if abs(r) > .55 else "#12263a")
+        hinh.colorbar(anh, ax=truc, label="Hệ số Pearson", shrink=.85)
