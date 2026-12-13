@@ -33,7 +33,7 @@ Cac phan cua cau tra loi:
 - Khoang thoi gian: 2020-01-01 den 2026-11-30 (nam 2026 chua tron nam).
 
 ## Cach chay
-Yeu cau: Python 3.11 tro len, Git.
+Cần Python 3.12 trở lên và Git.
 
 ```bash
 # 1. Lay ma nguon
@@ -144,7 +144,7 @@ Bang nay phai khop voi ma that khi nop bai.
 | Gia tri thieu: cot Nuclear thieu 24.964 o nam 2023; cot lech luoc do giua cac nam (Nuclear, Fossil coal-derived gas) | Chon cot theo ten, loai cot khong dung; thieu o cot dung thi noi suy tuyen tinh toi da 3 gio, dai hon thi loai dong | Cot nay khong phuc vu cau hoi; khoang thieu ngan khong lam lech dang duong tai |
 | Danh muc/ten cot chua chuan (khoang trang, dau `/`, chu hoa; hai nguon dat ten khac nhau) | Doi ten theo `anh_xa_cot` trong cau_hinh.yaml sang snake_case khong dau, co don vi | Ten thong nhat de ghep bang va doc ma de dang |
 | Ban ghi trung | Khu trung theo (thoi_diem_utc, bang), giu ban ghi dau tien, dem so dong bi loai | Mot thoi diem va mot vung chi co mot gia tri. Trong du lieu that bang 0, duoc chung minh bang tep mau co chu y |
-| Gia tri do bat thuong cuc bo: 3 cum tut cua Load (2020-03-29 00:45, 2026-03-28 00:00, 2026-10-29 18:15-19:00 UTC) | So sanh voi trung vi truot 9 diem, lech tren 8% thi coi la thieu roi noi suy | Z-score toan cuc khong bat duoc; day la loi do nghi van, ghi ro la gia dinh |
+| Phụ tải `Load` có 12 mốc bất thường thuộc 8 cụm. Ví dụ, cụm ngày 29/10/2026 kéo dài từ 18:15 đến 19:00 UTC. | So sanh voi trung vi truot 9 diem, lech tren 8% thi coi la thieu roi noi suy | Z-score toan cuc khong bat duoc; day la loi do nghi van, ghi ro la gia dinh |
 | Load am hoac bang khong | Coi la loi do (chi ap dung cho Load) | Phu tai luoi khong the am hoac khong |
 | Residual load am, ty le tai tao tren 100% | Giu nguyen | Hop le: dien gio va mat troi co the vuot phu tai |
 | Doi gio mua he (ngay 23 hoac 25 gio) | Ghep theo gio UTC, chi doi sang Europe/Berlin sau khi ghep | Tranh gio bi trung hoac mat khi doi gio |
@@ -156,7 +156,7 @@ Bang nay phai khop voi ma that khi nop bai.
 So dong that truoc/sau tung buoc ghi o `ket_qua/tom_tat.json` va `ket_qua/nhat_ky.log`.
 Trong phần làm sạch của Hải, mỗi giờ chỉ được tính trung bình khi có đủ bốn mốc phụ tải 15 phút sau nội suy. Bảng phụ tải theo giờ sau đó được ghép với bảng thời tiết theo giờ UTC.
 
-Lần chạy `tat-ca` trên `main` từ dữ liệu thô cho 60.623 giờ sau ghép, khớp với kết quả tham chiếu của Hải (commit `672e890`).
+Chạy `tat-ca` từ dữ liệu thô cho 60.623 giờ sau ghép.
 
 ## Ket qua chinh
 Kết quả COVID-19 được tính lại từ bảng sạch bằng `python chay.py --giai-doan phan-tich`.
@@ -206,16 +206,16 @@ Gioi han:
   và năm mới có thể khác nhau giữa các năm. DiD cần giả định xu hướng song song.
 
 ## Moi truong
-- Yeu cau cua do an: Python 3.11 tro len.
-- Da chay phan tich va ve bieu do tren `main` bang Python 3.14.5 (Windows). Hai ghi nhan Python 3.14.10 (Linux) cho ban tren nhanh `hoanghai`.
+- Các thư viện trong `requirements.txt` yêu cầu Python 3.12 trở lên.
+- Nhóm đã chạy phân tích và vẽ biểu đồ bằng Python 3.14.5 trên Windows.
 - Thu vien: xem `requirements.txt` (ghim `==`), gom ca `holidays`
 - Seed ngau nhien: khai bao trong `cau_hinh.yaml`
 
 ## Dung trong Python
 
 Tu thu muc goc, chay `$env:PYTHONPATH = "src"` (PowerShell) hoac `export PYTHONPATH=src` (Bash) truoc khi dung `import phu_tai_dien`.
-Notebook khao sat tren nhanh `hoanghai` tu thiet lap duong dan. Mo bang Jupyter hoac VS Code va chon kernel cua moi truong du an.
+Notebook khảo sát trong `notebooks/` tự thiết lập đường dẫn. Mở bằng Jupyter hoặc VS Code và chọn kernel của môi trường dự án.
 
-- Trong ban cua Hai, `data/processed/phu_tai_theo_gio.csv` co 24 cot. Tep `phu_tai_theo_gio.json` cung thu muc ghi so dong tho va thong ke lam sach.
-- `ket_qua/bang/` chua 6 bang CSV khi chay phan tich tren `main`. Ban tham chieu cua Hai co 8 bang.
-- Bao cao va slide cua Hai nam trong `tai_lieu/` tren nhanh `hoanghai`. Tu dien cot nam o `tu_dien_du_lieu.md` tai thu muc goc.
+- `data/processed/phu_tai_theo_gio.csv` có 24 cột. Tệp `phu_tai_theo_gio.json` cùng thư mục ghi số dòng thô và thống kê làm sạch.
+- Giai đoạn phân tích tạo 6 bảng CSV trong `ket_qua/bang/`.
+- Báo cáo và slide nằm trong `tai_lieu/`. Từ điển dữ liệu nằm ở `tu_dien_du_lieu.md` tại thư mục gốc.
