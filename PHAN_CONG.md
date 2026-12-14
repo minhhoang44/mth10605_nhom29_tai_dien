@@ -2,11 +2,14 @@
 
 | MSSV | Ho ten | Mo-dun / lop phu trach | So commit |
 |---|---|---|---|
-| 24280104 | Thành | lop_co_so.py (bảo trì); nap.py: NguonEnergyCharts, NguonOpenMeteo, NguonNgayLe; test_nap.py | 1 |
+| 24280104 | Thành | lop_co_so.py (bảo trì); nap.py: NguonEnergyCharts, NguonOpenMeteo, NguonNgayLe; test_nap.py | 9 |
 | 24280062 | Hải | lam_sach.py: BoLamSach, BoGhepBang; test_lam_sach.py; tests/du_lieu_mau/ | 2 |
-| 24280065 | Hoàng | cau_hinh.py: CauHinh; phan_tich.py: BoPhanTich; bieu_do.py: BoVeBieuDo; chay.py; \_\_init\_\_.py; test_phan_tich.py, test_bieu_do.py | 28 |
+| 24280065 | Hoàng | cau_hinh.py: CauHinh; phan_tich.py: BoPhanTich; bieu_do.py: BoVeBieuDo; chay.py; \_\_init\_\_.py; test_phan_tich.py, test_bieu_do.py | 29 |
 
-Bảng tính mỗi commit một lần cho từng tác giả chính và đồng tác giả trên hai nhánh `main` và `hoanghai`. Các commit chỉ đổi mã khi viết lại lịch sử được tính một lần. Hải có hai commit trên `hoanghai`, gồm [672e890](https://github.com/minhhoang44/mth10605_nhom29_tai_dien/commit/672e890) (tương ứng với `5b2e8bf` trên `main`) và [cd72d36](https://github.com/minhhoang44/mth10605_nhom29_tai_dien/commit/cd72d36). Thành là đồng tác giả của [commit 33042f4](https://github.com/minhhoang44/mth10605_nhom29_tai_dien/commit/33042f4) về nạp dữ liệu và kiểm thử ngoại tuyến.
+Bảng tính mỗi commit một lần cho từng tác giả chính và đồng tác giả trên `main`, `hoanghai` và nhánh cũ `a-nap` của [PR #1](https://github.com/minhhoang44/mth10605_nhom29_tai_dien/pull/1/commits). Những commit chỉ đổi mã khi viết lại lịch sử được tính một lần.
+
+- **Thành** có 8 commit trên `a-nap` (gồm 1 commit gộp nhánh) và là đồng tác giả của [commit 33042f4](https://github.com/minhhoang44/mth10605_nhom29_tai_dien/commit/33042f4) trên `main`. Commit này tổng hợp công việc từ PR #1 và được tính riêng.
+- **Hải** có hai commit trên `hoanghai`, gồm [672e890](https://github.com/minhhoang44/mth10605_nhom29_tai_dien/commit/672e890) (tương ứng với `5b2e8bf` trên `main`) và [cd72d36](https://github.com/minhhoang44/mth10605_nhom29_tai_dien/commit/cd72d36).
 
 ---
 
