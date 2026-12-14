@@ -78,36 +78,51 @@ Nhat ky chi tiet nam o `ket_qua/nhat_ky.log`.
 Neu khong co mang, chep san du lieu tho vao `data/raw/` va `data/external/`
 roi chay buoc 4. Thu muc `data/` khong duoc dua len GitHub (da loai trong `.gitignore`).
 
-## Cau truc thu muc
+## Cấu trúc thư mục
 ```
 .
-|-- README.md             # tep nay
-|-- PHAN_CONG.md          # phan cong tung thanh vien
-|-- tu_dien_du_lieu.md   # luoc do cot va don vi
-|-- requirements.txt      # phu thuoc ghim phien ban
-|-- cau_hinh.yaml         # duong dan, nguong, 16 vung va trong so, seed
-|-- chay.py               # diem vao duy nhat cua chuong trinh
+|-- README.md              # Tổng quan và hướng dẫn chạy
+|-- PHAN_CONG.md           # Phân công từng thành viên
+|-- tu_dien_du_lieu.md     # Mô tả các cột và đơn vị đo
+|-- requirements.txt       # Thư viện và phiên bản
+|-- cau_hinh.yaml          # Đường dẫn, ngưỡng, trọng số 16 bang và seed
+|-- chay.py                # Chạy các giai đoạn xử lý từ dòng lệnh
+|-- app.py                 # Dashboard Streamlit
+|-- .streamlit/
+|   `-- config.toml        # Cấu hình Streamlit
+|-- pytest.ini             # Cấu hình kiểm thử
 |-- .gitignore
-|-- data/
-|   |-- raw/              # du lieu goc, chi doc
-|   |-- external/         # bang tra cuu (ngay le)
-|   |-- interim/          # du lieu trung gian, sinh tu ma
-|   `-- processed/        # du lieu sach cho phan tich
+|-- data/                  # Dữ liệu cục bộ, không lưu trên GitHub
+|   |-- raw/               # Phụ tải và thời tiết theo năm
+|   |-- external/          # Lịch ngày lễ
+|   |-- interim/           # Dữ liệu trung gian
+|   `-- processed/         # Dữ liệu sạch cho phân tích và dashboard
 |-- src/phu_tai_dien/
-|   |-- __init__.py       # xuat 6 ham cong khai
-|   |-- cau_hinh.py       # doc va kiem tra cau_hinh.yaml
-|   |-- lop_co_so.py      # lop truu tuong va ngoai le rieng
-|   |-- nap.py            # nap du lieu
-|   |-- lam_sach.py       # lam sach va hop nhat
-|   |-- phan_tich.py      # tong hop, tra loi cau hoi
-|   `-- bieu_do.py        # ve bieu do
+|   |-- __init__.py        # Sáu hàm công khai
+|   |-- cau_hinh.py        # Đọc và kiểm tra cấu hình
+|   |-- lop_co_so.py       # Lớp trừu tượng và ngoại lệ
+|   |-- nap.py             # Nạp dữ liệu
+|   |-- lam_sach.py        # Làm sạch và ghép bảng
+|   |-- phan_tich.py       # Tổng hợp và phân tích
+|   `-- bieu_do.py         # Vẽ biểu đồ
 |-- tests/
-|   |-- du_lieu_mau/      # tep nho dung cho kiem thu
-|   `-- test_nap.py, test_lam_sach.py, test_phan_tich.py, test_bieu_do.py
+|   |-- du_lieu_mau/       # 7 tệp CSV mẫu
+|   |-- conftest.py        # Dữ liệu dùng chung cho kiểm thử
+|   |-- test_nap.py
+|   |-- test_lam_sach.py
+|   |-- test_phan_tich.py
+|   |-- test_bieu_do.py
+|   `-- test_dashboard.py
 |-- notebooks/
 |   `-- 1.0-khao-sat-ban-dau.ipynb
-|-- ket_qua/              # sinh ra khi chay (hinh/, bang/, tom_tat.json, nhat_ky.log)
-`-- tai_lieu/             # BAO_CAO.pdf, SLIDE.pdf
+|-- ket_qua/               # Kết quả tạo khi chạy, không lưu trên GitHub
+|   |-- hinh/              # 11 biểu đồ PNG
+|   |-- bang/              # 6 bảng CSV
+|   |-- tom_tat.json
+|   `-- nhat_ky.log
+`-- tai_lieu/
+    |-- BAO_CAO.pdf
+    `-- SLIDE.pdf
 ```
 
 Luong du lieu mot chieu: `raw/external` -> `processed` -> `ket_qua`.
