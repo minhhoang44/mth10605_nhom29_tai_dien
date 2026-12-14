@@ -3,10 +3,10 @@
 | MSSV | Ho ten | Mo-dun / lop phu trach | So commit |
 |---|---|---|---|
 | 24280104 | Thành | lop_co_so.py (bảo trì); nap.py: NguonEnergyCharts, NguonOpenMeteo, NguonNgayLe; test_nap.py | 1 |
-| 24280062 | Hải | lam_sach.py: BoLamSach, BoGhepBang; test_lam_sach.py; tests/du_lieu_mau/ | 1 |
-| 24280065 | Hoàng | cau_hinh.py: CauHinh; phan_tich.py: BoPhanTich; bieu_do.py: BoVeBieuDo; chay.py; \_\_init\_\_.py; test_phan_tich.py, test_bieu_do.py | 27 |
+| 24280062 | Hải | lam_sach.py: BoLamSach, BoGhepBang; test_lam_sach.py; tests/du_lieu_mau/ | 2 |
+| 24280065 | Hoàng | cau_hinh.py: CauHinh; phan_tich.py: BoPhanTich; bieu_do.py: BoVeBieuDo; chay.py; \_\_init\_\_.py; test_phan_tich.py, test_bieu_do.py | 28 |
 
-Bảng tính mỗi commit một lần cho từng tác giả chính và đồng tác giả trên `main` theo lệnh `git shortlog -sn --group=author --group=trailer:co-authored-by main`. Thành là đồng tác giả của [commit 33042f4](https://github.com/minhhoang44/mth10605_nhom29_tai_dien/commit/33042f4) về nạp dữ liệu và kiểm thử ngoại tuyến.
+Bảng tính mỗi commit một lần cho từng tác giả chính và đồng tác giả trên hai nhánh `main` và `hoanghai`. Các commit chỉ đổi mã khi viết lại lịch sử được tính một lần. Hải có hai commit trên `hoanghai`, gồm [672e890](https://github.com/minhhoang44/mth10605_nhom29_tai_dien/commit/672e890) (tương ứng với `5b2e8bf` trên `main`) và [cd72d36](https://github.com/minhhoang44/mth10605_nhom29_tai_dien/commit/cd72d36). Thành là đồng tác giả của [commit 33042f4](https://github.com/minhhoang44/mth10605_nhom29_tai_dien/commit/33042f4) về nạp dữ liệu và kiểm thử ngoại tuyến.
 
 ---
 
