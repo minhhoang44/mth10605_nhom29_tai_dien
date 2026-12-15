@@ -8,9 +8,6 @@
 
 Cột **So commit** chỉ tính các commit thay đổi tệp Python (`*.py`), notebook (`*.ipynb`) hoặc tệp trong `tests/` trên `main`, `hoanghai` và nhánh cũ `a-nap` của [PR #1](https://github.com/minhhoang44/mth10605_nhom29_tai_dien/pull/1/commits). Mỗi tác giả và đồng tác giả được tính một lần cho mỗi commit. Các bản trùng do viết lại lịch sử chỉ tính một lần.
 
-- **Thành** có 7 commit đáp ứng tiêu chí trên `a-nap` và là đồng tác giả của [commit 33042f4](https://github.com/minhhoang44/mth10605_nhom29_tai_dien/commit/33042f4) tổng hợp PR #1 trên `main`.
-- **Hải** đứng tên 2 commit trên `hoanghai`, gồm [672e890](https://github.com/minhhoang44/mth10605_nhom29_tai_dien/commit/672e890) (tương ứng với `5b2e8bf` trên `main`) và [cd72d36](https://github.com/minhhoang44/mth10605_nhom29_tai_dien/commit/cd72d36). Nhóm tính thêm cho Hải 1 commit tích hợp notebook và hai hàm nạp dữ liệu do Hải viết. Commit [5ca19e5](https://github.com/minhhoang44/mth10605_nhom29_tai_dien/commit/5ca19e5) này do Hoàng đứng tên trên `main` và được tính cho cả hai thành viên.
-
 ---
 
 # Chi tiết phân công
