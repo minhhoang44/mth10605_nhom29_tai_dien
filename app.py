@@ -65,10 +65,15 @@ def loc(df, quy_tac=None):
 
 def ve(fig, cao=360):
     """Thống nhất bố cục, chú giải và công cụ tải ảnh Plotly."""
-    fig.update_layout(height=cao, margin=dict(l=5, r=12, t=12, b=5),
-                      legend=dict(orientation="h", y=1.02, yanchor="bottom", title_text=""),
+    co_chu_giai = any(trace.showlegend for trace in fig.data)
+    co_tieu_de_nhom = bool(fig.layout.annotations)
+    le_tren = 16 + 36 * co_chu_giai + 24 * co_tieu_de_nhom
+    fig.update_layout(height=cao, margin=dict(l=68, r=24, t=le_tren, b=64),
+                      legend=dict(orientation="h", y=1.13 if co_tieu_de_nhom else 1.02,
+                                  yanchor="bottom", title_text=""),
                       colorway=MAU, hoverlabel=dict(font_size=14), separators=",.")
-    fig.update_yaxes(gridcolor="#dfe8ec")
+    fig.update_xaxes(automargin=True, title_standoff=10)
+    fig.update_yaxes(automargin=True, title_standoff=10, gridcolor="#dfe8ec")
     st.plotly_chart(fig, theme=None, width="stretch", config={"displaylogo": False,
                     "toImageButtonOptions": {"scale": 2}})
 
