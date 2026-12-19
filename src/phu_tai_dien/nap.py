@@ -22,7 +22,7 @@ logger = logging.getLogger(__name__)
 
 class NguonNgayLe(NguonDuLieu):
     """Đọc CSV hoặc sinh lịch ngày lễ toàn quốc.
-    Tham số: duong_dan: tệp/thư mục/CauHinh; cau_hinh: cấu hình tùy chọn.
+    Tham số: duong_dan: đường dẫn chứa file dữ liệu ngày lễ; cau_hinh: cấu hình tùy chọn
     Trả về: Đối tượng nguồn ngày lễ, chưa đọc hay ghi dữ liệu khi khởi tạo.
     Ngoại lệ: LoiDuLieu: khi cấu hình ngày lễ không hợp lệ.
     """
@@ -80,7 +80,7 @@ class NguonNgayLe(NguonDuLieu):
 
 class _NguonTheoNam(NguonDuLieu):
     """Dùng chung việc đọc CSV và tải dữ liệu theo năm.
-    Tham số: duong_dan: tệp/thư mục/CauHinh; cau_hinh: cấu hình tùy chọn.
+    Tham số: duong_dan: đường dẫn chứa dữ liệu của lớp; cau_hinh: cấu hình tùy chọn.
     Trả về: Đối tượng nguồn dữ liệu theo cấu hình.
     Ngoại lệ: LoiDuLieu: khi cấu hình nguồn không hợp lệ.
     """
@@ -153,7 +153,7 @@ class _NguonTheoNam(NguonDuLieu):
 
 class NguonEnergyCharts(_NguonTheoNam):
     """Nạp phụ tải điện quốc gia từ CSV hoặc Energy-Charts.
-    Tham số: duong_dan: tệp/thư mục/CauHinh; cau_hinh: cấu hình tùy chọn.
+    Tham số: duong_dan: đường dẫn chứa file dữ liệu Energy-Charts; cau_hinh: cấu hình tùy chọn.
     Trả về: Đối tượng nguồn phụ tải điện với nhịp dữ liệu 15 phút.
     Ngoại lệ: LoiDuLieu: khi cấu hình nguồn không hợp lệ.
     """
@@ -203,7 +203,7 @@ class NguonEnergyCharts(_NguonTheoNam):
 
 class NguonOpenMeteo(_NguonTheoNam):
     """Nạp thời tiết theo giờ của các bang từ CSV hoặc Open-Meteo.
-    Tham số: duong_dan: tệp/thư mục/CauHinh; cau_hinh: cấu hình tùy chọn.
+    Tham số: duong_dan: đường dẫn chứa file dữ liệu Open meteo; cau_hinh: cấu hình tùy chọn.
     Trả về: Đối tượng nguồn thời tiết theo danh sách vùng cấu hình.
     Ngoại lệ: LoiDuLieu: khi cấu hình nguồn thời tiết không hợp lệ.
     """
