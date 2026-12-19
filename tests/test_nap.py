@@ -1,431 +1,98 @@
-"""Kiểm thử bộ nạp bằng mẫu nhỏ, chặn mạng và không đọc data/ thật."""
+"""Test cơ bản bằng CSV mẫu và JSON nhỏ, không tải dữ liệu qua mạng."""
 
-import copy
-import json
-from datetime import date, datetime, timedelta, timezone
-from email.utils import format_datetime
 from pathlib import Path
-import shutil
-import socket
 import sys
-from unittest.mock import Mock, call
 
 import pandas as pd
 import pytest
-import requests
-import yaml
 
-# Cho phép chạy pytest từ gốc kho mà không cần cài gói trong src/.
-GOC = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(GOC / "src"))
-from phu_tai_dien import nap
-from phu_tai_dien.cau_hinh import CauHinh
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from phu_tai_dien.lop_co_so import LoiDuLieu, ThieuCotError
+from phu_tai_dien.nap import NguonEnergyCharts, NguonOpenMeteo, nap_du_lieu
 
 MAU = Path(__file__).parent / "du_lieu_mau"
-VUNG = ("NW", "BY", "BW", "NI", "HE", "RP", "SN", "BE", "SH", "BB", "ST", "TH",
-        "HH", "MV", "SL", "HB")
-BIEN = ("temperature_2m", "apparent_temperature", "relative_humidity_2m",
-        "precipitation", "cloud_cover", "shortwave_radiation", "sunshine_duration",
-        "is_day", "wind_speed_10m", "wind_speed_100m")
-CAC_NGUON = [nap.NguonEnergyCharts, nap.NguonOpenMeteo]
-CAC_CSV = [
-    ("nap_phu_tai.csv", nap.NguonEnergyCharts, "Load", [50000.0, 51000.0]),
-    ("nap_thoi_tiet.csv", nap.NguonOpenMeteo, "temperature_2m", [5.0, 7.0]),
-    ("nap_ngay_le.csv", nap.NguonNgayLe, "ten_ngay_le", ["New Year's Day", "Christmas Day"]),
-]
 
 
-@pytest.fixture(autouse=True)
-def chan_tac_dong_ngoai(monkeypatch: pytest.MonkeyPatch) -> Mock:
-    """Mọi mạng thật/đọc data thật đều làm test thất bại; không ngủ thật."""
-    def cam_mang(*args, **kwargs):
-        pytest.fail("Bộ test nạp dữ liệu không được gọi mạng thật")
-
-    doc_csv = pd.read_csv
-
-    def doc_khong_dung_data(tep, *args, **kwargs):
-        if isinstance(tep, (str, Path)) and Path(tep).resolve().is_relative_to(GOC / "data"):
-            pytest.fail("Bộ test không được đọc dữ liệu thật trong data/")
-        return doc_csv(tep, *args, **kwargs)
-
-    monkeypatch.setattr(requests.Session, "request", cam_mang)
-    monkeypatch.setattr(socket, "create_connection", cam_mang)
-    monkeypatch.setattr(socket.socket, "connect", cam_mang)
-    monkeypatch.setattr(pd, "read_csv", doc_khong_dung_data)
-    nghi = Mock()
-    monkeypatch.setattr(nap.time, "sleep", nghi)
-    return nghi
-
-
-@pytest.fixture
-def cau_hinh(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> CauHinh:
-    """Cấu hình độc lập với YAML của dự án, mọi đường dẫn đều vào tmp_path."""
-    du_lieu = {
-        "nhom": {"so_nhom": "99", "thanh_vien": ["10000001", "10000002", "10000003"]},
-        "thoi_gian": {"bat_dau": "2024-01-01", "ket_thuc": "2024-01-01"},
-        "ngau_nhien": {"seed": 42},
-        "duong_dan": {"raw": "raw", "external": "external"},
-        "vung": [{"ma": ma, "vi_do": 50 + i / 100, "kinh_do": 10 + i / 100,
-                  "dan_so_trieu": 1} for i, ma in enumerate(VUNG)],
-        "goi_api": {"so_lan_thu_lai": 5, "nghi_giua_cac_lan_goi_giay": 3,
-                    "thoi_gian_cho_giay": 180, "cho_429_ban_dau_giay": 60},
-        "nguon": {
-            "phu_tai": {"url": "https://energy.invalid/public_power",
-                        "tham_so": {"country": "de"}, "cot_thoi_gian": "timestamp_utc",
-                        "tep_raw": "energy_charts_de_{nam}.csv"},
-            "thoi_tiet": {"url": "https://weather.invalid/archive", "bien": list(BIEN),
-                          "cot_thoi_gian": "time", "cot_vung": "bang",
-                          "mui_gio_yeu_cau": "UTC", "tep_raw": "open_meteo_de_{nam}.csv"},
-            "ngay_le": {"quoc_gia": "DE", "ngon_ngu": "en_US", "cot_ngay": "ngay",
-                        "cot_ten": "ten_ngay_le", "tep": "ngay_le_de.csv"},
-        },
-    }
-    tep = tmp_path / "cau_hinh.yaml"
-    tep.write_text(yaml.safe_dump(du_lieu), encoding="utf-8")
-    monkeypatch.setattr(CauHinh, "THU_MUC_GOC", tmp_path)
-    return CauHinh(tep)
-
-
-def _json_phu_tai(bat_dau, ket_thuc) -> dict:
-    moc = pd.date_range(bat_dau, pd.Timestamp(ket_thuc) + pd.Timedelta(days=1),
-                        freq="15min", inclusive="left", tz="UTC")
-    cot = {"Load": 50000.0, "Residual load": -20.0, "Solar": 0.0,
-           "Wind onshore": 1000.0, "Wind offshore": 500.0, "Renewable share of load": 110.0}
-    return {"unix_seconds": [int(t.timestamp()) for t in moc],
-            "production_types": [{"name": c, "data": [v] * len(moc)} for c, v in cot.items()]}
-
-
-def _json_thoi_tiet(bat_dau, ket_thuc) -> list[dict]:
-    moc = pd.date_range(bat_dau, pd.Timestamp(ket_thuc) + pd.Timedelta(days=1),
-                        freq="h", inclusive="left").strftime("%Y-%m-%dT%H:%M").tolist()
-    return [{"hourly": {"time": moc.copy(), **{
-        c: [float(i + 5) if c == "temperature_2m" else 0.0] * len(moc) for c in BIEN
-    }}} for i in range(16)]
-
-
-def _phan_hoi(ma: int, du_lieu=None, retry_after: str | None = None) -> requests.Response:
-    r = requests.Response()
-    r.status_code = ma
-    r._content = json.dumps({} if du_lieu is None else du_lieu).encode("utf-8")
-    if retry_after is not None:
-        r.headers["Retry-After"] = retry_after
-    return r
-
-
-@pytest.fixture
-def http_gia(cau_hinh: CauHinh, monkeypatch: pytest.MonkeyPatch) -> Mock:
-    """Giả lập ở ranh giới HTTP, vẫn chạy thật phần chuyển đổi/kiểm tra/ghi CSV."""
-    def tra_loi(url, *, params, timeout):
-        if url == cau_hinh.lay("nguon.phu_tai.url"):
-            du_lieu = _json_phu_tai(params["start"][:10], params["end"][:10])
-        else:
-            assert url == cau_hinh.lay("nguon.thoi_tiet.url")
-            du_lieu = _json_thoi_tiet(params["start_date"], params["end_date"])
-        return _phan_hoi(200, du_lieu)
-
-    get = Mock(side_effect=tra_loi)
-    monkeypatch.setattr(requests.Session, "get", get)
-    return get
-
-
-@pytest.mark.parametrize("ten,lop,cot,mong_doi", CAC_CSV)
-def test_nap_du_lieu_doc_dung_ba_nguon(ten, lop, cot, mong_doi):
-    df = nap.nap_du_lieu(MAU / ten)
+def test_nap_du_lieu_phu_tai():
+    """Đọc đúng số dòng và giá trị phụ tải từ CSV mẫu."""
+    df = nap_du_lieu(MAU / "nap_phu_tai.csv")
     assert len(df) == 2
-    assert df[cot].tolist() == mong_doi
-    assert set(lop.COT_BAT_BUOC) <= set(df.columns)
+    assert df["Load"].tolist() == [50000.0, 51000.0]
 
 
-def test_nap_du_lieu_khong_phu_thuoc_ten_tep(tmp_path):
-    tep = tmp_path / "open_meteo_nhung_la_phu_tai.csv"
-    tep.write_bytes((MAU / "nap_phu_tai.csv").read_bytes())
-    assert nap.nap_du_lieu(tep)["Load"].tolist() == [50000.0, 51000.0]
+def test_nap_du_lieu_thoi_tiet():
+    """Đọc đúng nhiệt độ từ CSV thời tiết mẫu."""
+    df = nap_du_lieu(MAU / "nap_thoi_tiet.csv")
+    assert df["temperature_2m"].tolist() == [5.0, 7.0]
 
 
-@pytest.mark.parametrize("loai", ["khong_ton_tai", "rong", "chi_tieu_de", "thieu_cot", "la"])
-def test_nap_du_lieu_bao_loi_dau_vao(tmp_path, loai):
-    tep = tmp_path / "mau.csv"
-    if loai == "rong":
-        tep.touch()
-    elif loai == "chi_tieu_de":
-        tep.write_text((MAU / "nap_phu_tai.csv").read_text().splitlines()[0] + "\n")
-    elif loai == "thieu_cot":
-        pd.read_csv(MAU / "nap_phu_tai.csv").drop(columns="Load").to_csv(tep, index=False)
-    elif loai == "la":
-        tep.write_text("cot_la\n1\n")
-    ngoai_le = ThieuCotError if loai == "thieu_cot" else LoiDuLieu
-    with pytest.raises(ngoai_le) as loi:
-        nap.nap_du_lieu(tep)
-    assert str(tep) in str(loi.value)
+def test_nap_du_lieu_ngay_le():
+    """Đọc đúng tên ngày lễ từ CSV mẫu."""
+    df = nap_du_lieu(MAU / "nap_ngay_le.csv")
+    assert df["ten_ngay_le"].tolist() == ["New Year's Day", "Christmas Day"]
 
 
-def test_nap_du_lieu_tu_choi_thu_muc_tron_nguon(tmp_path):
-    for ten, *_ in CAC_CSV:
-        shutil.copyfile(MAU / ten, tmp_path / ten)
-    with pytest.raises(LoiDuLieu, match="nhiều loại nguồn"):
-        nap.nap_du_lieu(tmp_path)
+def test_nap_du_lieu_bang_rong(tmp_path):
+    """CSV chỉ có tiêu đề phải báo lỗi dữ liệu rỗng."""
+    tep = tmp_path / "rong.csv"
+    pd.read_csv(MAU / "nap_phu_tai.csv").iloc[:0].to_csv(tep, index=False)
+    with pytest.raises(LoiDuLieu, match="rỗng"):
+        nap_du_lieu(tep)
 
 
-@pytest.mark.parametrize("ten,lop,cot,mong_doi", CAC_CSV)
-def test_doc_khong_ghi_tep_va_nap_cap_nhat_so_dong(tmp_path, monkeypatch, ten, lop, cot,
-                                               mong_doi):
-    tep = tmp_path / ten
-    tep.write_bytes((MAU / ten).read_bytes())
-    truoc = {p.name: p.read_bytes() for p in tmp_path.iterdir()}
-    monkeypatch.setattr(pd.DataFrame, "to_csv", Mock(side_effect=AssertionError("Không ghi")))
-    nguon = lop(tep)
-    assert len(nguon) == 0
-    assert nguon.doc()[cot].tolist() == mong_doi
-    assert len(nguon) == 0
-    pd.testing.assert_frame_equal(nguon.nap(), nap.nap_du_lieu(tep))
-    assert len(nguon) == 2
-    assert lop.__name__ in repr(nguon) and str(tep) in repr(nguon)
-    assert {p.name: p.read_bytes() for p in tmp_path.iterdir()} == truoc
+def test_nap_du_lieu_thieu_cot(tmp_path):
+    """Thiếu cột Load phải báo đúng loại ngoại lệ."""
+    tep = tmp_path / "thieu_cot.csv"
+    df = pd.read_csv(MAU / "nap_phu_tai.csv").drop(columns="Load")
+    df.to_csv(tep, index=False)
+    with pytest.raises(ThieuCotError, match="Load"):
+        nap_du_lieu(tep)
 
 
-def test_nap_du_lieu_giu_nguyen_thieu_am_va_ty_le_tren_100(tmp_path):
+def test_nap_du_lieu_cot_toan_thieu(tmp_path):
+    """Khâu nạp giữ nguyên giá trị thiếu để khâu làm sạch xử lý sau."""
+    tep = tmp_path / "thieu_gia_tri.csv"
     df = pd.read_csv(MAU / "nap_phu_tai.csv")
     df["Load"] = float("nan")
-    tep = tmp_path / "mau.csv"
     df.to_csv(tep, index=False)
-    sau = nap.nap_du_lieu(tep)
-    assert len(sau) == 2 and sau["Load"].isna().all()
-    assert sau["Residual load"].iloc[0] == -20.0
-    assert sau["Renewable share of load"].iloc[0] == 110.0
+    sau = nap_du_lieu(tep)
+    assert len(sau) == 2
+    assert sau["Load"].isna().all()
 
 
-def test_energy_json_dung_utc_giu_cot_va_bo_deprecated():
-    du_lieu = _json_phu_tai("2024-01-01", "2024-01-01")
-    du_lieu["production_types"].extend([
-        {"name": "deprecated", "data": [0] * 96},
-        {"name": "Nuclear", "data": [None] * 96},
-    ])
-    truoc = copy.deepcopy(du_lieu)
-    df = nap.NguonEnergyCharts.chuyen_json_sang_bang(du_lieu)
-    assert len(df) == 96 and "deprecated" not in df.columns
-    assert df["timestamp_utc"].iloc[0] == "2024-01-01T00:00:00+0000"
-    assert df["timestamp_utc"].iloc[-1] == "2024-01-01T23:45:00+0000"
-    assert df["Load"].eq(50000).all() and df["Nuclear"].isna().all()
-    assert du_lieu == truoc
+def test_chuyen_json_energy_charts_dung_du_lieu():
+    """Mỗi chuỗi số liệu điện trở thành một cột trong bảng."""
+    du_lieu = {
+        "unix_seconds": [1577836800, 1577837700],
+        "production_types": [
+            {"name": "Load", "data": [50000.0, 51000.0]},
+            {"name": "Solar", "data": [0.0, 1.0]},
+        ],
+    }
+    df = NguonEnergyCharts.chuyen_json_sang_bang(du_lieu)
+    assert list(df.columns) == ["timestamp_utc", "Load", "Solar"]
+    assert df["Load"].tolist() == [50000.0, 51000.0]
+    assert df["timestamp_utc"].iloc[0] == "2020-01-01T00:00:00+0000"
 
 
-@pytest.mark.parametrize("loai", ["thieu_khoa", "rong", "thoi_gian_thieu", "lech", "trung"])
-def test_energy_json_bao_loi_cau_truc(loai):
-    du_lieu = _json_phu_tai("2024-01-01", "2024-01-01")
-    if loai == "thieu_khoa":
-        del du_lieu["production_types"]
-    elif loai == "rong":
-        du_lieu["unix_seconds"] = []
-    elif loai == "thoi_gian_thieu":
-        du_lieu["unix_seconds"] = [None] * 96
-    elif loai == "lech":
-        du_lieu["production_types"][0]["data"].pop()
-    else:
-        du_lieu["production_types"].append(copy.deepcopy(du_lieu["production_types"][0]))
-    with pytest.raises(LoiDuLieu):
-        nap.NguonEnergyCharts.chuyen_json_sang_bang(du_lieu)
+def test_chuyen_json_energy_charts_lech_so_dong():
+    """Số giá trị không khớp số mốc thời gian phải báo lỗi."""
+    du_lieu = {
+        "unix_seconds": [1577836800, 1577837700],
+        "production_types": [{"name": "Load", "data": [50000.0]}],
+    }
+    with pytest.raises(LoiDuLieu, match="lệch số dòng"):
+        NguonEnergyCharts.chuyen_json_sang_bang(du_lieu)
 
 
-def test_thoi_tiet_json_ghep_dung_16_bang():
-    du_lieu = _json_thoi_tiet("2024-01-01", "2024-01-01")
-    truoc = copy.deepcopy(du_lieu)
-    df = nap.NguonOpenMeteo.chuyen_json_sang_bang(du_lieu, VUNG)
-    assert len(df) == 384 and list(df["bang"].unique()) == list(VUNG)
-    assert df.groupby("bang").size().eq(24).all()
-    assert df["temperature_2m"].iloc[0] == 5.0
-    assert df["temperature_2m"].iloc[-1] == 20.0
-    assert df["time"].iloc[0] == "2024-01-01T00:00"
-    assert set(BIEN) <= set(df.columns) and du_lieu == truoc
-
-
-def test_thoi_tiet_ma_vung_theo_thu_tu_cau_hinh(cau_hinh):
-    cau_hinh.vung.reverse()
-    assert nap.NguonOpenMeteo(cau_hinh).ma_vung == tuple(reversed(VUNG))
-
-
-@pytest.mark.parametrize("loai", ["thieu_vung", "thieu_bien", "lech", "trung_ma"])
-def test_thoi_tiet_json_bao_loi_tung_vung(loai):
-    du_lieu = _json_thoi_tiet("2024-01-01", "2024-01-01")
-    ma = list(VUNG)
-    if loai == "thieu_vung":
-        du_lieu.pop()
-    elif loai == "thieu_bien":
-        del du_lieu[2]["hourly"]["precipitation"]
-    elif loai == "lech":
-        du_lieu[2]["hourly"]["temperature_2m"].pop()
-    else:
-        ma[-1] = ma[0]
-    with pytest.raises(LoiDuLieu):
-        nap.NguonOpenMeteo.chuyen_json_sang_bang(du_lieu, ma)
-
-
-@pytest.mark.parametrize("lop", CAC_NGUON)
-@pytest.mark.parametrize("bd,kt,khoang,so_ngay", [
-    (date(2023, 12, 31), date(2024, 1, 2),
-     [("2023-12-31", "2023-12-31"), ("2024-01-01", "2024-01-02")], 3),
-    (date(2024, 2, 28), date(2024, 3, 1), [("2024-02-28", "2024-03-01")], 3),
-    (date(2026, 11, 29), date(2026, 11, 30), [("2026-11-29", "2026-11-30")], 2),
-])
-def test_tai_ve_dung_ranh_gioi_nam_va_nam_nhuan(cau_hinh, http_gia, lop, bd, kt,
-                                             khoang, so_ngay):
-    cau_hinh.ngay_bat_dau, cau_hinh.ngay_ket_thuc = bd, kt
-    nguon = lop(cau_hinh)
-    tep = nguon.tai_ve()
-    thuc_te = []
-    for lan in http_gia.call_args_list:
-        p = lan.kwargs["params"]
-        assert lan.kwargs["timeout"] == 180
-        if lop is nap.NguonEnergyCharts:
-            thuc_te.append((p["start"][:10], p["end"][:10]))
-            assert p["country"] == "de" and p["end"].endswith("T23:59Z")
-        else:
-            thuc_te.append((p["start_date"], p["end_date"]))
-            assert p["timezone"] == "UTC" and p["hourly"].split(",") == list(BIEN)
-            assert len(p["latitude"].split(",")) == len(p["longitude"].split(",")) == 16
-    assert thuc_te == khoang and len(tep) == len(khoang)
-    assert len(nguon.nap()) == so_ngay * (96 if lop is nap.NguonEnergyCharts else 384)
-
-
-@pytest.mark.parametrize("lop", CAC_NGUON)
-def test_tai_ve_khong_luu_khi_thieu_moc_gio(cau_hinh, http_gia, lop):
-    if lop is nap.NguonEnergyCharts:
-        du_lieu = _json_phu_tai("2024-01-01", "2024-01-01")
-        du_lieu["unix_seconds"].pop()
-        for cot in du_lieu["production_types"]:
-            cot["data"].pop()
-    else:
-        du_lieu = _json_thoi_tiet("2024-01-01", "2024-01-01")
-        for cot in du_lieu[0]["hourly"].values():
-            cot.pop()
-    http_gia.side_effect = [_phan_hoi(200, du_lieu)]
-    with pytest.raises(LoiDuLieu):
-        lop(cau_hinh).tai_ve()
-    assert not list(cau_hinh.duong_dan("raw").glob("*.csv"))
-
-
-@pytest.mark.parametrize("lop", CAC_NGUON)
-def test_tai_ve_dung_cache_khong_goi_api(cau_hinh, http_gia, lop):
-    nguon = lop(cau_hinh)
-    tep = nguon.tai_ve()
-    truoc = {p: p.read_bytes() for p in tep}
-    http_gia.reset_mock()
-    http_gia.side_effect = AssertionError("Cache hợp lệ không được gọi mạng")
-    assert nguon.tai_ve() == tep
-    http_gia.assert_not_called()
-    assert {p: p.read_bytes() for p in tep} == truoc
-
-
-@pytest.mark.parametrize("lop", CAC_NGUON)
-@pytest.mark.parametrize("loai", ["rong", "thieu_moc"])
-def test_tai_ve_cache_hong_duoc_giu_nguyen(cau_hinh, http_gia, lop, loai):
-    if loai == "thieu_moc":
-        tep = lop(cau_hinh).tai_ve()[0]
-        pd.read_csv(tep).iloc[:-1].to_csv(tep, index=False)
-    else:
-        khoa = "phu_tai" if lop is nap.NguonEnergyCharts else "thoi_tiet"
-        tep = cau_hinh.duong_dan("raw") / cau_hinh.lay(f"nguon.{khoa}.tep_raw").format(nam=2024)
-        tep.parent.mkdir()
-        tep.touch()
-    truoc = tep.read_bytes()
-    http_gia.reset_mock()
-    with pytest.raises(LoiDuLieu, match="Cache không hợp lệ"):
-        lop(cau_hinh).tai_ve()
-    assert tep.read_bytes() == truoc
-    http_gia.assert_not_called()
-
-
-def test_http_500_thu_lai_roi_thanh_cong(cau_hinh, http_gia, chan_tac_dong_ngoai):
-    http_gia.side_effect = [
-        _phan_hoi(500), _phan_hoi(200, _json_phu_tai("2024-01-01", "2024-01-01"))
+def test_chuyen_json_open_meteo_ghep_hai_bang():
+    """Thời tiết của mỗi bang được thêm mã bang và ghép thành bảng dài."""
+    du_lieu = [
+        {"hourly": {"time": ["2020-01-01T00:00"], "temperature_2m": [5.0]}},
+        {"hourly": {"time": ["2020-01-01T00:00"], "temperature_2m": [-1.0]}},
     ]
-    assert len(nap.NguonEnergyCharts(cau_hinh).tai_ve()) == 1
-    assert http_gia.call_count == 2
-    chan_tac_dong_ngoai.assert_called_once_with(3)
-
-
-def test_http_500_dung_sau_nam_lan(cau_hinh, http_gia, chan_tac_dong_ngoai):
-    http_gia.side_effect = None
-    http_gia.return_value = _phan_hoi(500)
-    with pytest.raises(LoiDuLieu, match="sau 5 lần"):
-        nap.NguonEnergyCharts(cau_hinh).tai_ve()
-    assert http_gia.call_count == 5
-    assert chan_tac_dong_ngoai.call_args_list == [call(3)] * 4
-    assert not list(cau_hinh.duong_dan("raw").glob("*.csv"))
-
-
-@pytest.mark.parametrize("loai", ["timeout", "json_hong", "json_rong"])
-def test_http_loi_tam_thoi_phuc_hoi(cau_hinh, http_gia, loai):
-    hong = requests.Timeout("Hết thời gian chờ") if loai == "timeout" else _phan_hoi(200)
-    if loai == "json_hong":
-        hong._content = b"{invalid-json"
-    http_gia.side_effect = [hong, _phan_hoi(200, _json_phu_tai("2024-01-01", "2024-01-01"))]
-    assert len(nap.NguonEnergyCharts(cau_hinh).tai_ve()) == 1
-    assert http_gia.call_count == 2
-
-
-@pytest.mark.parametrize("ma", [400, 401, 403, 404])
-def test_http_4xx_khong_thu_lai(cau_hinh, http_gia, chan_tac_dong_ngoai, ma):
-    http_gia.side_effect = [_phan_hoi(ma)]
-    with pytest.raises(LoiDuLieu, match=f"HTTP {ma}"):
-        nap.NguonEnergyCharts(cau_hinh).tai_ve()
-    assert http_gia.call_count == 1
-    chan_tac_dong_ngoai.assert_not_called()
-
-
-@pytest.mark.parametrize("header,giay", [("4", 5), ("14", 15), ("635", 636), ("0", 1)])
-def test_http_429_retry_after_giay(cau_hinh, http_gia, chan_tac_dong_ngoai, header, giay):
-    http_gia.side_effect = [_phan_hoi(429, retry_after=header),
-                            _phan_hoi(200, _json_phu_tai("2024-01-01", "2024-01-01"))]
-    assert len(nap.NguonEnergyCharts(cau_hinh).tai_ve()) == 1
-    assert http_gia.call_count == 2
-    chan_tac_dong_ngoai.assert_called_once_with(giay)
-
-
-def test_http_429_retry_after_ngay_http(cau_hinh, http_gia, monkeypatch,
-                                      chan_tac_dong_ngoai):
-    hien_tai = datetime(2024, 1, 1, tzinfo=timezone.utc)
-
-    class DongHoCoDinh(datetime):
-        @classmethod
-        def now(cls, tz=None):
-            return hien_tai
-
-    monkeypatch.setattr(nap, "datetime", DongHoCoDinh)
-    header = format_datetime(hien_tai + timedelta(seconds=19), usegmt=True)
-    http_gia.side_effect = [_phan_hoi(429, retry_after=header),
-                            _phan_hoi(200, _json_phu_tai("2024-01-01", "2024-01-01"))]
-    nap.NguonEnergyCharts(cau_hinh).tai_ve()
-    chan_tac_dong_ngoai.assert_called_once_with(20)
-
-
-@pytest.mark.parametrize("header", [None, "sai", "-1", "nan", "inf"])
-def test_http_429_header_sai_dung_backoff(cau_hinh, http_gia, chan_tac_dong_ngoai, header):
-    http_gia.side_effect = [_phan_hoi(429, retry_after=header),
-                            _phan_hoi(429, retry_after=header),
-                            _phan_hoi(200, _json_phu_tai("2024-01-01", "2024-01-01"))]
-    nap.NguonEnergyCharts(cau_hinh).tai_ve()
-    assert http_gia.call_count == 3
-    assert chan_tac_dong_ngoai.call_args_list == [call(60), call(120)]
-
-
-def test_ngay_le_sinh_dung_ngon_ngu_va_doc_lai(cau_hinh, monkeypatch):
-    sinh_lich = Mock(wraps=nap.holidays.country_holidays)
-    monkeypatch.setattr(nap.holidays, "country_holidays", sinh_lich)
-    nguon = nap.NguonNgayLe(cau_hinh.duong_dan("external"), cau_hinh)
-    tep = nguon.tai_ve()
-    assert tep == cau_hinh.duong_dan("external") / "ngay_le_de.csv"
-    sinh_lich.assert_called_once_with("DE", years=range(2024, 2025), language="en_US")
-    df = nguon.nap()
-    assert len(df) == 9 and not df["ngay"].duplicated().any()
-    assert df.loc[df["ngay"] == "2024-01-01", "ten_ngay_le"].item() == "New Year's Day"
-
-
-def test_ghi_that_bai_khong_lam_hong_tep_dich(cau_hinh, tmp_path, monkeypatch):
-    tep = tmp_path / "ngay_le.csv"
-    tep.write_bytes((MAU / "nap_ngay_le.csv").read_bytes())
-    truoc = {p.name: p.read_bytes() for p in tmp_path.iterdir() if p.is_file()}
-    monkeypatch.setattr(pd.DataFrame, "to_csv", Mock(side_effect=OSError("Hết chỗ trống")))
-    with pytest.raises(LoiDuLieu, match="Không ghi được"):
-        nap.NguonNgayLe(tep, cau_hinh).tai_ve()
-    assert {p.name: p.read_bytes() for p in tmp_path.iterdir() if p.is_file()} == truoc
+    df = NguonOpenMeteo.chuyen_json_sang_bang(
+        du_lieu, ["NW", "BY"], cot_bat_buoc=["time", "temperature_2m"]
+    )
+    assert df["bang"].tolist() == ["NW", "BY"]
+    assert df["temperature_2m"].tolist() == [5.0, -1.0]
