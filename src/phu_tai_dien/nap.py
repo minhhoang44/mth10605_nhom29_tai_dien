@@ -20,14 +20,21 @@ from .lop_co_so import LoiDuLieu, NguonDuLieu
 
 logger = logging.getLogger(__name__)
 
-
 class NguonNgayLe(NguonDuLieu):
-    """Đọc CSV hoặc sinh lịch ngày lễ toàn quốc bằng python-holidays."""
+    """Đọc CSV hoặc sinh lịch ngày lễ toàn quốc.
+    Tham số: duong_dan: tệp/thư mục/CauHinh; cau_hinh: cấu hình tùy chọn.
+    Trả về: Đối tượng nguồn ngày lễ, chưa đọc hay ghi dữ liệu khi khởi tạo.
+    Ngoại lệ: LoiDuLieu: khi cấu hình ngày lễ không hợp lệ.
+    """
     COT_BAT_BUOC = ("ngay", "ten_ngay_le")
 
-    def __init__(self, duong_dan: str | Path | CauHinh | None = None, cau_hinh: CauHinh | None = None) -> None:
-        """Nhận tệp/thư mục hoặc CauHinh; không đọc hay ghi dữ liệu khi khởi tạo."""
-        dd, self._cau_hinh = _chuan_hoa_dau_vao(duong_dan, cau_hinh, "external", "nguon.ngay_le.tep")
+    def __init__(
+        self, duong_dan: str | Path | CauHinh | None = None, cau_hinh: CauHinh | None = None
+    ) -> None:
+        """Nhận tệp/thư mục hoặc CauHinh, không đọc hay ghi dữ liệu khi khởi tạo."""
+        dd, self._cau_hinh = _chuan_hoa_dau_vao(
+            duong_dan, cau_hinh, "external", "nguon.ngay_le.tep"
+        )
         super().__init__(dd)
         if self._cau_hinh is not None:
             cfg = self._cau_hinh.lay("nguon.ngay_le")
@@ -42,11 +49,19 @@ class NguonNgayLe(NguonDuLieu):
         return dd / str(ch.lay("nguon.ngay_le.tep"))
 
     def doc(self) -> pd.DataFrame:
-        """Đọc lịch có sẵn, không ghi tệp. Trả về DataFrame ngày và tên ngày lễ."""
+        """Đọc CSV ngày lễ có sẵn, không ghi tệp.
+        Tham số: Không có.
+        Trả về: DataFrame gồm cột ngày và tên ngày lễ theo cấu hình.
+        Ngoại lệ: LoiDuLieu: tệp lỗi/rỗng; ThieuCotError: thiếu cột bắt buộc.
+        """
         return _doc_bang_csv([self._tep_ngay_le()], self.COT_BAT_BUOC)
 
     def tai_ve(self) -> Path:
-        """Sinh lịch cho các năm cấu hình với ngôn ngữ cố định. Trả về đường dẫn CSV đã ghi."""
+        """Sinh lịch ngày lễ cho các năm cấu hình và lưu CSV.
+        Tham số: Không có.
+        Trả về: Path của tệp ngày lễ đã lưu.
+        Ngoại lệ: LoiDuLieu: cấu hình sai, không sinh được lịch hoặc không ghi được CSV.
+        """
         ch = self._cau_hinh or CauHinh()
         cfg = ch.lay("nguon.ngay_le")
         try:
@@ -54,7 +69,8 @@ class NguonNgayLe(NguonDuLieu):
                 cfg["quoc_gia"], years=range(ch.ngay_bat_dau.year, ch.ngay_ket_thuc.year + 1),
                 language=cfg["ngon_ngu"],
             )
-            df = pd.DataFrame([(d.isoformat(), t) for d, t in sorted(lich.items())], columns=[cfg["cot_ngay"], cfg["cot_ten"]])
+            df = pd.DataFrame([(d.isoformat(), t) for d, t in sorted(lich.items())],
+                              columns=[cfg["cot_ngay"], cfg["cot_ten"]])
         except (ValueError, TypeError, NotImplementedError) as loi:
             raise LoiDuLieu(f"Không sinh được lịch ngày lễ: {loi}") from loi
         tep = self._tep_ngay_le()
@@ -62,14 +78,17 @@ class NguonNgayLe(NguonDuLieu):
         logger.info("Đã sinh %d ngày lễ vào %s", len(df), tep)
         return tep
 
-
 class _NguonTheoNam(NguonDuLieu):
-    """Dùng chung quy trình đọc CSV và tải mỗi năm bằng một yêu cầu API."""
-    KHOA = ""
-    MAU_GLOB = ""
-    TAN_SUAT = ""
+    """Dùng chung việc đọc CSV và tải dữ liệu theo năm.
+    Tham số: duong_dan: tệp/thư mục/CauHinh; cau_hinh: cấu hình tùy chọn.
+    Trả về: Đối tượng nguồn dữ liệu theo cấu hình.
+    Ngoại lệ: LoiDuLieu: khi cấu hình nguồn không hợp lệ.
+    """
+    KHOA, MAU_GLOB, TAN_SUAT = "", "", ""
 
-    def __init__(self, duong_dan: str | Path | CauHinh | None = None, cau_hinh: CauHinh | None = None) -> None:
+    def __init__(
+        self, duong_dan: str | Path | CauHinh | None = None, cau_hinh: CauHinh | None = None
+    ) -> None:
         """Nhận tệp/thư mục hoặc cấu hình, không tạo tác dụng phụ I/O."""
         dd, self._cau_hinh = _chuan_hoa_dau_vao(duong_dan, cau_hinh, "raw")
         super().__init__(dd)
@@ -78,14 +97,24 @@ class _NguonTheoNam(NguonDuLieu):
             self.COT_BAT_BUOC = (cfg["cot_thoi_gian"], cfg["cot_vung"], *cfg["bien"])
 
     def doc(self) -> pd.DataFrame:
-        """Đọc các CSV đã có, không gọi mạng hay ghi tệp. Trả về DataFrame gộp theo tên cột."""
-        tep = _tim_danh_sach_tep(self.duong_dan, self._cau_hinh, f"nguon.{self.KHOA}.tep_raw", self.MAU_GLOB)
+        """Đọc và gộp các CSV có sẵn, không gọi mạng hay ghi tệp.
+        Tham số: Không có.
+        Trả về: DataFrame chứa các dòng của nguồn dữ liệu.
+        Ngoại lệ: LoiDuLieu: thiếu tệp hoặc dữ liệu lỗi/rỗng; ThieuCotError: thiếu cột.
+        """
+        tep = _tim_danh_sach_tep(
+            self.duong_dan, self._cau_hinh, f"nguon.{self.KHOA}.tep_raw", self.MAU_GLOB
+        )
         df = _doc_bang_csv(tep, self.COT_BAT_BUOC)
         logger.info("Đã đọc %d dòng %s từ %d tệp", len(df), self.KHOA, len(tep))
         return df
 
     def tai_ve(self) -> list[Path]:
-        """Tải từng năm qua một Session, kiểm tra cache trước khi dùng lại. Trả về danh sách CSV theo năm."""
+        """Tải dữ liệu theo năm, dùng lại cache đã kiểm tra.
+        Tham số: Không có.
+        Trả về: Danh sách Path của các CSV theo năm, gồm cả tệp cache hợp lệ.
+        Ngoại lệ: LoiDuLieu: lỗi API, cache, mốc giờ hoặc ghi tệp; ThieuCotError: thiếu cột.
+        """
         ch = self._cau_hinh or CauHinh()
         cfg, api = ch.lay(f"nguon.{self.KHOA}"), ch.lay("goi_api")
         _, nghi, _ = _tham_so_api(api)
@@ -100,7 +129,10 @@ class _NguonTheoNam(NguonDuLieu):
                 kt = min(ch.ngay_ket_thuc, date(nam, 12, 31))
                 ket_qua.append(tep)
                 if tep.exists():
-                    _kiem_tra_cache(tep, self.COT_BAT_BUOC, cfg["cot_thoi_gian"], bd, kt, self.TAN_SUAT, cot_vung, vung)
+                    _kiem_tra_cache(
+                        tep, self.COT_BAT_BUOC, cfg["cot_thoi_gian"], bd, kt,
+                        self.TAN_SUAT, cot_vung, vung
+                    )
                     logger.info("Dùng cache đã kiểm tra: %s", tep)
                     continue
                 if da_goi and nghi:
@@ -119,9 +151,12 @@ class _NguonTheoNam(NguonDuLieu):
                 logger.info("Đã lưu %d dòng vào %s", len(df), tep)
         return ket_qua
 
-
 class NguonEnergyCharts(_NguonTheoNam):
-    """Nạp phụ tải điện quốc gia từ Energy-Charts hoặc CSV."""
+    """Nạp phụ tải điện quốc gia từ CSV hoặc Energy-Charts.
+    Tham số: duong_dan: tệp/thư mục/CauHinh; cau_hinh: cấu hình tùy chọn.
+    Trả về: Đối tượng nguồn phụ tải điện với nhịp dữ liệu 15 phút.
+    Ngoại lệ: LoiDuLieu: khi cấu hình nguồn không hợp lệ.
+    """
     KHOA, MAU_GLOB, TAN_SUAT = "phu_tai", "energy_charts_*.csv", "15min"
     COT_BAT_BUOC = ("timestamp_utc", "Load", "Residual load", "Solar",
                    "Wind onshore", "Wind offshore", "Renewable share of load")
@@ -133,10 +168,13 @@ class NguonEnergyCharts(_NguonTheoNam):
 
     @staticmethod
     def chuyen_json_sang_bang(du_lieu: dict) -> pd.DataFrame:
-        """Chuyển JSON Energy-Charts thành bảng, giữ toàn bộ cột nguồn.
-
-        Tham số: du_lieu là phản hồi JSON của API.
-        Trả về: DataFrame có timestamp_utc và các cột công suất.
+        """Chuyển JSON Energy-Charts thành bảng theo thời gian.
+        Tham số:
+            du_lieu: JSON của dữ liệu và có unix_seconds, production_types tương ứng.
+        Trả về:
+            DataFrame có timestamp_utc và các chỉ tiêu gốc, bỏ mục deprecated.
+        Ngoại lệ:
+            LoiDuLieu: JSON sai cấu trúc, thời gian sai, tên trùng hoặc lệch số dòng.
         """
         if not isinstance(du_lieu, dict):
             raise LoiDuLieu("Phản hồi Energy-Charts không phải từ điển JSON")
@@ -163,9 +201,12 @@ class NguonEnergyCharts(_NguonTheoNam):
             cot[ten] = gia_tri
         return pd.DataFrame(cot)
 
-
 class NguonOpenMeteo(_NguonTheoNam):
-    """Nạp thời tiết theo giờ cho các bang Đức từ Open-Meteo hoặc CSV."""
+    """Nạp thời tiết theo giờ của các bang từ CSV hoặc Open-Meteo.
+    Tham số: duong_dan: tệp/thư mục/CauHinh; cau_hinh: cấu hình tùy chọn.
+    Trả về: Đối tượng nguồn thời tiết theo danh sách vùng cấu hình.
+    Ngoại lệ: LoiDuLieu: khi cấu hình nguồn thời tiết không hợp lệ.
+    """
     KHOA, MAU_GLOB, TAN_SUAT = "thoi_tiet", "open_meteo_*.csv", "h"
     COT_BAT_BUOC = ("time", "bang", "temperature_2m", "apparent_temperature",
                    "relative_humidity_2m", "precipitation", "cloud_cover",
@@ -174,7 +215,11 @@ class NguonOpenMeteo(_NguonTheoNam):
 
     @property
     def ma_vung(self) -> tuple[str, ...]:
-        """Trả về mã bang theo đúng thứ tự tọa độ cấu hình."""
+        """Lấy mã bang theo đúng thứ tự tọa độ cấu hình.
+        Tham số: Không có.
+        Trả về: Tuple các mã bang dạng chuỗi.
+        Ngoại lệ: LoiDuLieu: khi thiếu hoặc sai cấu hình danh sách vùng.
+        """
         return tuple(str(v["ma"]) for v in (self._cau_hinh or CauHinh()).vung)
 
     @staticmethod
@@ -189,7 +234,17 @@ class NguonOpenMeteo(_NguonTheoNam):
         phan_hoi_json: list[dict] | dict, danh_sach_ma_vung: Sequence[str],
         cot_vung: str = "bang", cot_bat_buoc: Sequence[str] | None = None,
     ) -> pd.DataFrame:
-        """Ghép dọc dữ liệu hourly sau khi kiểm tra riêng từng vùng. Trả về: DataFrame dạng dài, giữ nguyên giá trị thiếu thực tế."""
+        """Chuyển JSON Open-Meteo thành bảng dài theo giờ và vùng.
+        Tham số:
+            phan_hoi_json: JSON của một hoặc nhiều địa điểm.
+            danh_sach_ma_vung: mã vùng theo đúng thứ tự phản hồi.
+            cot_vung: tên cột mã vùng cần thêm vào bảng.
+            cot_bat_buoc: các cột hourly cần có; None dùng danh sách mặc định.
+        Trả về:
+            DataFrame ghép dọc các vùng, giữ nguyên giá trị thiếu của nguồn.
+        Ngoại lệ:
+            LoiDuLieu: mã vùng sai, thiếu hourly/cột hoặc các mảng lệch số dòng.
+        """
         ma = danh_sach_ma_vung
         if not ma or len(set(ma)) != len(ma):
             raise LoiDuLieu("Danh sách mã vùng không được rỗng hoặc trùng")
@@ -218,15 +273,18 @@ class NguonOpenMeteo(_NguonTheoNam):
             bang.append(df)
         return pd.concat(bang, ignore_index=True)
 
-
 class NguonCSV(NguonDuLieu):
-    """Nhận diện nguồn bằng cột, đọc mỗi CSV một lần và không phụ thuộc tên tệp."""
+    """Nhận diện và đọc một loại nguồn dữ liệu từ CSV.
+    Tham số: duong_dan: tệp CSV hoặc thư mục chứa các CSV cùng nguồn.
+    Trả về: Đối tượng nguồn CSV, chưa đọc tệp khi khởi tạo.
+    Ngoại lệ: Không chủ động phát sinh khi khởi tạo với đường dẫn hợp lệ.
+    """
 
     def doc(self) -> pd.DataFrame:
         """Đọc một CSV hoặc thư mục chỉ chứa một loại nguồn.
-
-        Return: DataFrame đã kiểm tra cột bắt buộc, không ghi tệp.
-        Except: LoiDuLieu nếu rỗng/hỏng/trộn nguồn, ThieuCotError nếu thiếu cột.
+        Tham số: Không có.
+        Trả về: DataFrame đã kiểm tra cột, giữ nguyên dữ liệu nguồn và không ghi tệp.
+        Ngoại lệ: LoiDuLieu: tệp lỗi/rỗng/trộn nguồn; ThieuCotError: thiếu cột bắt buộc.
         """
         dd = self.duong_dan
         tep = sorted(dd.glob("*.csv")) if dd.is_dir() else [dd]
@@ -247,11 +305,16 @@ class NguonCSV(NguonDuLieu):
             return ung_vien[0]
         raise LoiDuLieu(f"Không nhận diện được duy nhất một nguồn từ cột CSV {tep}")
 
-
 def nap_du_lieu(duong_dan: str | Path) -> pd.DataFrame:
-    """Đọc và kiểm tra dữ liệu nguồn, không ghi tệp"""
+    """Đọc và kiểm tra dữ liệu nguồn từ CSV, không ghi tệp.
+    Tham số:
+        duong_dan: tệp CSV hoặc thư mục chỉ chứa một loại nguồn.
+    Trả về:
+        DataFrame giữ nguyên các giá trị đọc từ CSV.
+    Ngoại lệ:
+        LoiDuLieu: tệp lỗi/rỗng/không rõ nguồn; ThieuCotError: thiếu cột.
+    """
     return NguonCSV(duong_dan).nap()
-
 
 def _chuan_hoa_dau_vao(duong_dan, cau_hinh, khoa_thu_muc, khoa_tep=None):
     """Trả về đường dẫn và cấu hình một cách hợp lệ"""
@@ -261,11 +324,9 @@ def _chuan_hoa_dau_vao(duong_dan, cau_hinh, khoa_thu_muc, khoa_tep=None):
     dd = ch.duong_dan(khoa_thu_muc)
     return (dd / str(ch.lay(khoa_tep)) if khoa_tep else dd), ch
 
-
 def _thu_muc_tai(dd: Path) -> Path:
-    """Trả về thư mục cha của dd"""
+    """Lấy thư mục lưu dữ liệu từ đường dẫn tệp hoặc thư mục."""
     return dd.parent if dd.is_file() or (not dd.is_dir() and dd.suffix.lower() == ".csv") else dd
-
 
 def _tim_danh_sach_tep(dd, ch, khoa, mau):
     """Xác định danh sách tệp cần đọc dựa trên đường dẫn và cấu hình( nếu có)"""
@@ -283,12 +344,13 @@ def _doc_csv(tep: Path, **tuy_chon) -> pd.DataFrame:
     """Dùng thư viện pandas để đọc file CSV( có thêm tham số cho hàm đọc)"""
     try:
         return pd.read_csv(tep, **tuy_chon)
-    except (pd.errors.EmptyDataError, pd.errors.ParserError, UnicodeError, OSError, ValueError) as loi:
+    except (
+        pd.errors.EmptyDataError, pd.errors.ParserError, UnicodeError, OSError, ValueError
+    ) as loi:
         raise LoiDuLieu(f"Không đọc được CSV {tep}: {loi}") from loi
 
-
 def _doc_bang_csv(ds_tep, cot_bat_buoc=None) -> pd.DataFrame:
-    """Nhận danh sách các file CSV và đọc các file đó. Nếu không có cot_bat_buoc hàm tự động điền vào"""
+    """Đọc và ghép các CSV, tự nhận diện nguồn khi chưa biết tệp thuộc lớp nào."""
     if not ds_tep:
         raise LoiDuLieu("Danh sách tệp CSV không được rỗng")
     bang, nguon = [], None
@@ -306,7 +368,6 @@ def _doc_bang_csv(ds_tep, cot_bat_buoc=None) -> pd.DataFrame:
             raise LoiDuLieu(f"Bảng dữ liệu rỗng: {tep}")
         bang.append(df)
     return bang[0] if len(bang) == 1 else pd.concat(bang, ignore_index=True)
-
 
 def _kiem_tra_moc_gio(df, cot, ngay_bd, ngay_kt, tan_suat, cot_vung=None, ma_vung=()):
     """Kiểm tra các vùng có đủ mốc thời gian mà mình yêu cầu hay không"""
@@ -340,7 +401,6 @@ def _kiem_tra_moc_gio(df, cot, ngay_bd, ngay_kt, tan_suat, cot_vung=None, ma_vun
             f"trùng {int(thuc_te.duplicated().sum())} mốc ({tan_suat})"
         )
 
-
 def _kiem_tra_cache(tep, cac_cot, cot, ngay_bd, ngay_kt, tan_suat, cot_vung=None, ma_vung=()):
     """Đọc tiêu đề để kiểm tra dữ liệu, chỉ nạp khóa thời gian/vùng để kiểm tra độ phủ."""
     try:
@@ -352,7 +412,6 @@ def _kiem_tra_cache(tep, cac_cot, cot, ngay_bd, ngay_kt, tan_suat, cot_vung=None
     except (LoiDuLieu, OSError, UnicodeError, csv.Error) as loi:
         raise LoiDuLieu(f"Cache không hợp lệ {tep}: {loi}. Giữ nguyên tệp; "
                         "hãy kiểm tra hoặc chuyển tệp ra ngoài trước khi tải lại.") from loi
-
 
 def _luu_csv_an_toan(df: pd.DataFrame, tep_dich: Path) -> None:
     """Lưu file CSV an toàn bằng cách ghi vào file tạm xong mới thay thế vào file chính"""
@@ -372,21 +431,20 @@ def _luu_csv_an_toan(df: pd.DataFrame, tep_dich: Path) -> None:
             except OSError as loi:
                 logger.warning("Không dọn được tệp tạm %s: %s", tep_tam, loi)
 
-
 def _tham_so_api(cfg: Mapping[str, object]) -> tuple[int, float, float]:
     """Từ cấu hình lấy ra các biến như so_lan, nghi, cho và chuyển thành kiểu số"""
     try:
         so_lan = int(str(cfg["so_lan_thu_lai"]))
-        nghi, cho = float(str(cfg["nghi_giua_cac_lan_goi_giay"])), float(str(cfg["thoi_gian_cho_giay"]))
+        nghi, cho = (float(str(cfg["nghi_giua_cac_lan_goi_giay"])),
+                     float(str(cfg["thoi_gian_cho_giay"])))
     except (KeyError, ValueError, TypeError, OverflowError) as loi:
         raise LoiDuLieu(f"Cấu hình API không hợp lệ: {loi}") from loi
     if so_lan < 1 or not math.isfinite(nghi) or nghi < 0 or not math.isfinite(cho) or cho <= 0:
         raise LoiDuLieu("Cấu hình API cần số lần >= 1, thời gian chờ > 0 và nghỉ >= 0")
     return so_lan, nghi, cho
 
-
 def _cho_429(phan_hoi: requests.Response, lan: int, co_so: float) -> float:
-    """Ưu tiên Retry-After cộng 1 giây đệm; chỉ dùng backoff dài khi thiếu header."""
+    """Ưu tiên Retry-After cộng 1 giây đệm, chỉ dùng backoff dài khi thiếu header."""
     cho = co_so * min(2 ** min(lan - 1, 3), 5)
     retry_after = phan_hoi.headers.get("Retry-After", "")
     try:
@@ -399,12 +457,13 @@ def _cho_429(phan_hoi: requests.Response, lan: int, co_so: float) -> float:
             giay = (moc - datetime.now(timezone.utc)).total_seconds()
         except (ValueError, TypeError, OverflowError):
             return cho
-    return max(giay + 1, min(co_so, 2 ** min(lan - 1, 6))) if (math.isfinite(giay) and giay >= 0) else cho
+    return (max(giay + 1, min(co_so, 2 ** min(lan - 1, 6)))
+            if math.isfinite(giay) and giay >= 0 else cho)
 
 
 def _goi_api_co_thu_lai(url: str, params: Mapping[str, str], cfg_api: Mapping[str, object],
                        phien: requests.Session | None = None) -> dict | list:
-    """Thử lại lỗi tạm thời, 429 chờ tăng dần và tôn trọng Retry-After."""
+    """Thử lại lỗi tạm thời, 429 chờ tăng dần và ưu tiên Retry-After."""
     so_lan, nghi, cho = _tham_so_api(cfg_api)
     try:
         cho_429 = float(str(cfg_api.get("cho_429_ban_dau_giay", 60)))
