@@ -8,7 +8,6 @@ import pandas as pd
 from .cau_hinh import CauHinh
 from .lop_co_so import LoiDuLieu, NguonDuLieu
 
-LOG = logging.getLogger(__name__)
 UTC = "thoi_diem_utc"
 MIEN_THOI_TIET = {
     "nhiet_do_c": (-40, 50),
@@ -24,14 +23,46 @@ MIEN_THOI_TIET = {
 
 
 class BoLamSach:
-    """Chuẩn hóa một bảng thô. Thống kê đi cùng bảng trả về qua attrs."""
+    """Chuan hoa mot bang tho.
 
-    def __init__(self, cau_hinh: CauHinh | None = None):
-        """Khởi tạo bộ làm sạch với cấu hình được cung cấp hoặc cấu hình mặc định."""
+    Tham so:
+        cau_hinh: cau hinh tuy chon, neu bo qua se doc cau_hinh.yaml.
+
+    Tra ve:
+        Doi tuong BoLamSach.
+
+    Ngoai le:
+        LoiDuLieu: khi cau hinh bi thieu hoac khong hop le.
+    """
+
+    def __init__(self, cau_hinh: CauHinh | None = None) -> None:
+        """Khoi tao bo lam sach voi cau hinh duoc cung cap hoac cau hinh mac dinh.
+
+        Tham so:
+            cau_hinh: cau hinh tuy chon, neu bo qua se doc cau_hinh.yaml.
+
+        Tra ve:
+            None.
+
+        Ngoai le:
+            LoiDuLieu: khi cau hinh bi thieu hoac khong hop le.
+        """
         self.cau_hinh = cau_hinh or CauHinh()
 
     def lam_sach(self, df: pd.DataFrame, nguon: str | None = None) -> pd.DataFrame:
-        """Làm sạch bảng theo nguồn và lưu thống kê xử lý trong thuộc tính attrs của kết quả."""
+        """Lam sach bang theo nguon va luu thong ke xu ly trong thuoc tinh attrs cua ket qua.
+
+        Tham so:
+            df: bang tho cua mot nguon phu tai, thoi tiet hoac ngay le.
+            nguon: phu_tai, thoi_tiet hoac ngay_le, mac dinh tu nhan dien theo ten cot.
+
+        Tra ve:
+            Bang da chuan hoa kem thong ke trong attrs["thong_ke_lam_sach"].
+
+        Ngoai le:
+            ThieuCotError: khi thieu cot bat buoc.
+            LoiDuLieu: khi cau hinh, moc thoi gian hoac ma bang khong hop le.
+        """
         if nguon is None:
             if "time" in df or "bang" in df or "temperature_2m" in df:
                 nguon = "thoi_tiet"
@@ -114,8 +145,23 @@ class BoLamSach:
         bang.attrs["thong_ke_lam_sach"] = thong_ke
         return bang
 
-    def _xu_ly_chuoi(self, bang, cot_so, buoc, thong_ke):
-        """Xử lý chuỗi phụ tải cả nước hoặc chuỗi thời tiết của một bang."""
+    def _xu_ly_chuoi(
+        self, bang: pd.DataFrame, cot_so: list[str], buoc: pd.Timedelta, thong_ke: dict[str, int]
+    ) -> pd.DataFrame:
+        """Xu ly chuoi phu tai ca nuoc hoac chuoi thoi tiet cua mot bang.
+
+        Tham so:
+            bang: bang du lieu can xu ly.
+            cot_so: cac cot so can lam sach.
+            buoc: khoang thoi gian giua hai moc lien tiep.
+            thong_ke: tu dien duoc cap nhat so dong thieu.
+
+        Tra ve:
+            Bang da xu ly gia tri bat thuong va noi suy cac khoang thieu ngan.
+
+        Ngoai le:
+            Khong co.
+        """
         # Nếu mất hẳn dòng 08:15, asfreq tạo lại mốc đó với các ô trống.
         du_lieu = bang.set_index(UTC)[cot_so].asfreq(buoc)
         du_lieu = du_lieu.replace([np.inf, -np.inf], np.nan)
@@ -131,7 +177,9 @@ class BoLamSach:
             muc_cho_phep = trung_vi * quy_tac["nguong_phan_tram"] / 100
             bat_thuong = do_lech > muc_cho_phep
             du_lieu[cot] = tai.mask(bat_thuong)
-            LOG.info("Phụ tải lệch trung vị trượt: %d mốc", bat_thuong.sum())
+            logging.getLogger(__name__).info(
+                "Phụ tải lệch trung vị trượt: %d mốc", bat_thuong.sum()
+            )
         else:
             for cot, (can_duoi, can_tren) in MIEN_THOI_TIET.items():
                 du_lieu.loc[du_lieu[cot] < can_duoi, cot] = np.nan
@@ -160,21 +208,57 @@ class BoLamSach:
             du_lieu.loc[can_dien, cot] = noi_suy.loc[can_dien]
 
         sach = du_lieu.dropna()
-        LOG.info("Loại %d dòng còn thiếu sau nội suy", len(du_lieu) - len(sach))
+        logging.getLogger(__name__).info(
+            "Loại %d dòng còn thiếu sau nội suy", len(du_lieu) - len(sach)
+        )
         return sach.reset_index()
 
 
 class BoGhepBang:
-    """Nhận ba bảng thô và trả một dòng cho mỗi giờ UTC có đủ dữ liệu."""
+    """Nhan ba bang tho va tra mot dong cho moi gio UTC co du du lieu.
 
-    def __init__(self, cau_hinh: CauHinh | None = None):
-        """Dùng chung cấu hình cho bước làm sạch và bước ghép bảng."""
+    Tham so:
+        cau_hinh: cau hinh tuy chon, neu bo qua se doc cau_hinh.yaml.
+
+    Tra ve:
+        Doi tuong BoGhepBang.
+
+    Ngoai le:
+        LoiDuLieu: khi cau hinh bi thieu hoac khong hop le.
+    """
+
+    def __init__(self, cau_hinh: CauHinh | None = None) -> None:
+        """Dung chung cau hinh cho buoc lam sach va buoc ghep bang.
+
+        Tham so:
+            cau_hinh: cau hinh tuy chon, neu bo qua se doc cau_hinh.yaml.
+
+        Tra ve:
+            None.
+
+        Ngoai le:
+            LoiDuLieu: khi cau hinh bi thieu hoac khong hop le.
+        """
         self.bo_lam_sach = BoLamSach(cau_hinh)
         self.cau_hinh = self.bo_lam_sach.cau_hinh
 
-    def ghep(self, phu_tai: pd.DataFrame, thoi_tiet: pd.DataFrame,
-             ngay_le: pd.DataFrame) -> pd.DataFrame:
-        """Làm sạch ba nguồn và ghép phụ tải, thời tiết và lịch theo từng giờ UTC."""
+    def ghep(
+        self, phu_tai: pd.DataFrame, thoi_tiet: pd.DataFrame, ngay_le: pd.DataFrame
+    ) -> pd.DataFrame:
+        """Lam sach ba nguon va ghep phu tai, thoi tiet va lich theo tung gio UTC.
+
+        Tham so:
+            phu_tai: bang phu tai tho theo tung khoang 15 phut.
+            thoi_tiet: bang thoi tiet tho theo gio cua tung bang.
+            ngay_le: bang ngay le toan quoc.
+
+        Tra ve:
+            Bang theo gio UTC kem thong tin lich, nhom nhiet do va thong ke lam sach.
+
+        Ngoai le:
+            ThieuCotError: khi thieu cot bat buoc.
+            LoiDuLieu: khi cau hinh, moc thoi gian hoac ma bang khong hop le.
+        """
         tai = self.bo_lam_sach.lam_sach(phu_tai, "phu_tai")
         tiet = self.bo_lam_sach.lam_sach(thoi_tiet, "thoi_tiet")
         lich = self.bo_lam_sach.lam_sach(ngay_le, "ngay_le")
@@ -188,9 +272,12 @@ class BoGhepBang:
         cach_ghep = self.cau_hinh.lay("lam_sach.cach_ghep")
         bang = tai_gio.join(tiet_gio, how=cach_ghep, validate="1:1")
         gio_khong_co_cap = tai_gio.index.symmetric_difference(tiet_gio.index)
-        LOG.info(
+        logging.getLogger(__name__).info(
             "Phụ tải %d giờ, thời tiết %d giờ, không có cặp %d giờ, sau ghép %d giờ",
-            len(tai_gio), len(tiet_gio), len(gio_khong_co_cap), len(bang),
+            len(tai_gio),
+            len(tiet_gio),
+            len(gio_khong_co_cap),
+            len(bang),
         )
         bang = bang.reset_index()
         self._them_thong_tin_lich(bang, lich)
@@ -209,8 +296,18 @@ class BoGhepBang:
         bang.attrs["thong_ke_lam_sach"] = tong_thong_ke
         return bang
 
-    def _thoi_tiet_theo_gio(self, tiet):
-        """Tính trung bình thời tiết cả nước, có tính đến dân số từng bang."""
+    def _thoi_tiet_theo_gio(self, tiet: pd.DataFrame) -> pd.DataFrame:
+        """Tinh trung binh thoi tiet ca nuoc, co tinh den dan so tung bang.
+
+        Tham so:
+            tiet: bang thoi tiet da lam sach theo tung bang.
+
+        Tra ve:
+            Bang thoi tiet trung binh co trong so theo tung gio UTC.
+
+        Ngoai le:
+            KeyError: khi thieu cot hoac khoa du lieu can dung.
+        """
         dan_so = {vung["ma"]: vung["dan_so_trieu"] for vung in self.cau_hinh.vung}
         trong_so = tiet["bang"].map(dan_so)
         gio = tiet[UTC]
@@ -222,8 +319,19 @@ class BoGhepBang:
         dan_so_theo_gio = trong_so.groupby(gio).sum()
         return tong_theo_gio.div(dan_so_theo_gio, axis=0)
 
-    def _them_thong_tin_lich(self, bang, lich):
-        """Bổ sung năm, giờ, mùa và loại ngày trực tiếp vào bảng đã ghép."""
+    def _them_thong_tin_lich(self, bang: pd.DataFrame, lich: pd.DataFrame) -> None:
+        """Bo sung nam, gio, mua va loai ngay truc tiep vao bang da ghep.
+
+        Tham so:
+            bang: bang du lieu can xu ly.
+            lich: bang ngay le da lam sach.
+
+        Tra ve:
+            None.
+
+        Ngoai le:
+            KeyError: khi thieu cot hoac khoa du lieu can dung.
+        """
         # Ghép theo UTC, nhưng tra ngày lễ theo lịch Đức vì hai nơi có thể khác ngày.
         mui_gio = self.cau_hinh.lay("thoi_gian.mui_gio_hien_thi")
         dia_phuong = bang[UTC].dt.tz_convert(mui_gio)
@@ -247,12 +355,35 @@ class BoGhepBang:
 
 
 def lam_sach(df: pd.DataFrame) -> pd.DataFrame:
-    """Làm sạch một bảng thô trong bộ nhớ, tự nhận diện nguồn theo tên cột."""
+    """Lam sach mot bang tho trong bo nho, tu nhan dien nguon theo ten cot.
+
+    Tham so:
+        df: bang tho cua mot nguon phu tai, thoi tiet hoac ngay le.
+
+    Tra ve:
+        Bang da chuan hoa kem thong ke trong attrs["thong_ke_lam_sach"].
+
+    Ngoai le:
+        ThieuCotError: khi thieu cot bat buoc.
+        LoiDuLieu: khi cau hinh, moc thoi gian hoac ma bang khong hop le.
+    """
     return BoLamSach().lam_sach(df)
 
 
 def thong_ke_lam_sach(truoc: pd.DataFrame, sau: pd.DataFrame) -> dict[str, int]:
-    """Đếm dòng thiếu, dòng trùng, dòng cần ép kiểu và số tên/mã chuẩn hóa."""
+    """Dem dong thieu, dong trung, dong can ep kieu va so ten/ma chuan hoa.
+
+    Tham so:
+        truoc: bang tho dung de tinh lai neu ket qua chua luu thong ke.
+        sau: bang sau khi lam sach, co the chua thong ke trong attrs.
+
+    Tra ve:
+        Tu dien dem gia tri thieu, ban ghi trung, loi kieu va danh muc da chuan hoa.
+
+    Ngoai le:
+        ThieuCotError: khi thieu cot bat buoc.
+        LoiDuLieu: khi cau hinh, moc thoi gian hoac ma bang khong hop le.
+    """
     if "thong_ke_lam_sach" in sau.attrs:
         return dict(sau.attrs["thong_ke_lam_sach"])
     return dict(lam_sach(truoc).attrs["thong_ke_lam_sach"])

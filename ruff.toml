@@ -1,0 +1,13 @@
+target-version = "py312"
+line-length = 100
+indent-width = 4
+
+[lint]
+select = ["E", "F", "W", "I", "N", "ANN", "ARG", "B", "RUF059", "T20"]
+
+[lint.pep8-naming]
+extend-ignore-names = ["LoiDuLieu"]
+
+[lint.per-file-ignores]
+# Hai lenh print trinh bay ket qua khao sat trong notebook.
+"notebooks/*.ipynb" = ["T201"]
