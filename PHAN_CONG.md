@@ -2,11 +2,11 @@
 
 | MSSV | Ho ten | Mo-dun / lop phu trach | So commit |
 |---|---|---|---|
-| 24280104 | Thành | lop_co_so.py (bảo trì); nap.py: NguonEnergyCharts, NguonOpenMeteo, NguonNgayLe; test_nap.py | 13 |
-| 24280062 | Hải | lam_sach.py: BoLamSach, BoGhepBang; test_lam_sach.py; tests/du_lieu_mau/; notebooks/1.0-khao-sat-ban-dau.ipynb | 3 |
+| 24280104 | Thành | lop_co_so.py (bảo trì); nap.py: NguonEnergyCharts, NguonOpenMeteo, NguonNgayLe; test_nap.py | 16 |
+| 24280062 | Hải | lam_sach.py: BoLamSach, BoGhepBang; test_lam_sach.py; tests/du_lieu_mau/; notebooks/1.0-khao-sat-ban-dau.ipynb | 6 |
 | 24280065 | Hoàng | cau_hinh.py: CauHinh; phan_tich.py: BoPhanTich; bieu_do.py: BoVeBieuDo; chay.py; \_\_init\_\_.py; test_phan_tich.py, test_bieu_do.py | 11 |
 
-Cột **So commit** chỉ tính các commit thay đổi tệp Python (`*.py`), notebook (`*.ipynb`) hoặc tệp trong `tests/` trên `main`, `hoanghai` và nhánh cũ `a-nap` của [PR #1](https://github.com/minhhoang44/mth10605_nhom29_tai_dien/pull/1/commits). Mỗi tác giả và đồng tác giả được tính một lần cho mỗi commit. Các bản trùng do viết lại lịch sử chỉ tính một lần.
+Cột **So commit** chỉ tính các commit thay đổi tệp Python (`*.py`), notebook (`*.ipynb`) hoặc tệp trong `tests/` trên `main`, `hoanghai` và nhánh cũ `a-nap` của [PR #1](https://github.com/minhhoang44/mth10605_nhom29_tai_dien/pull/1/commits), [PR #2](https://github.com/minhhoang44/mth10605_nhom29_tai_dien/pull/2/commits) và [PR #3](https://github.com/minhhoang44/mth10605_nhom29_tai_dien/pull/3/commits). Với commit gộp, nhóm so sánh với commit cha thứ nhất. Mỗi tác giả và đồng tác giả được tính một lần cho mỗi commit. Các bản trùng do viết lại lịch sử chỉ tính một lần.
 
 ---
 

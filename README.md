@@ -76,10 +76,11 @@ python chay.py --giai-doan nap --cau-hinh cau_hinh.yaml
 python chay.py --giai-doan tat-ca --cau-hinh cau_hinh.yaml
 ```
 
-Bước `nap` kiểm tra các tệp đã có trước khi dùng lại. Với bộ CSV của báo cáo,
-bước này báo thiếu 4 mốc 15 phút ở cuối khoảng UTC của năm 2020 vì tệp điện
-chia năm theo giờ Berlin. Hãy giữ nguyên bộ CSV và dùng hướng dẫn chạy ngoại tuyến
-ở trên để tái hiện báo cáo. Dữ liệu tải mới có thể cho số giờ sau ghép khác.
+Bước `nap` kiểm tra các cột bắt buộc và mốc thời gian trước khi dùng lại tệp.
+Với dữ liệu điện, chương trình chấp nhận cả tệp chia năm theo UTC và tệp chia
+năm theo giờ Berlin. Khi đã có đủ bộ CSV hợp lệ như trong bản nộp, chạy lại
+`nap` sẽ giữ nguyên các tệp thô và không gọi API. Nếu phát hiện tệp không hợp lệ,
+chương trình dừng và báo tên tệp để người dùng kiểm tra.
 
 ### Kiểm thử
 
@@ -89,6 +90,10 @@ khi không có mạng hoặc thư mục `data/`.
 ```bash
 python -m pytest -q
 ```
+
+Nhóm đã chạy thành công **36/36 ca kiểm thử**, trong đó có **17 ca nạp dữ liệu**.
+Tám ca kiểm tra việc dùng lại tệp điện đã lưu, kể cả ngày đổi giờ ở Berlin
+và các trường hợp thiếu mốc, trùng mốc hoặc sai khoảng cách 15 phút.
 
 ### Dashboard Streamlit
 
