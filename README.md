@@ -173,11 +173,14 @@ Bang nay phai khop voi ma that khi nop bai.
 So dong that truoc/sau tung buoc ghi o `ket_qua/tom_tat.json` va `ket_qua/nhat_ky.log`.
 Trong phần làm sạch của Hải, mỗi giờ chỉ được tính trung bình khi có đủ bốn mốc phụ tải 15 phút sau nội suy. Bảng phụ tải theo giờ sau đó được ghép với bảng thời tiết theo giờ UTC.
 
-Chạy `tat-ca` từ dữ liệu thô cho 60.623 giờ sau ghép.
+Với bộ CSV dùng cho báo cáo, `tat-ca` cho 60.623 giờ sau ghép, từ 01:00 ngày
+01/01/2020 đến 23:00 ngày 30/11/2026 theo giờ Berlin. Giờ đầu tiên của ngày
+01/01/2020 không có dữ liệu thời tiết tương ứng.
 
 ## Ket qua chinh
 Kết quả COVID-19 được tính lại từ bảng sạch bằng `python chay.py --giai-doan phan-tich`.
-Các mốc và mức thay đổi nằm trong `thong_ke_dai_dich` của `ket_qua/tom_tat.json`.
+Trong `ket_qua/tom_tat.json`, khóa `ket_qua` chứa mức thay đổi từng năm
+(`thay_doi_<năm>_pct`) và chênh lệch đã điều chỉnh theo độ lạnh (`did_hdd_mw`).
 Gia tri MW duoc lam tron den so nguyen, muc thay doi phan tram den hai chu so thap phan.
 
 | Chi so | Gia tri |
