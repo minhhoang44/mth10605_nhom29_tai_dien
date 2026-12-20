@@ -76,10 +76,11 @@ python chay.py --giai-doan nap --cau-hinh cau_hinh.yaml
 python chay.py --giai-doan tat-ca --cau-hinh cau_hinh.yaml
 ```
 
-Bước `nap` kiểm tra các tệp đã có trước khi dùng lại. Với bộ CSV của báo cáo,
-bước này báo thiếu 4 mốc 15 phút ở cuối khoảng UTC của năm 2020 vì tệp điện
-chia năm theo giờ Berlin. Hãy giữ nguyên bộ CSV và dùng hướng dẫn chạy ngoại tuyến
-ở trên để tái hiện báo cáo. Dữ liệu tải mới có thể cho số giờ sau ghép khác.
+Bước `nap` kiểm tra các cột bắt buộc và mốc thời gian trước khi dùng lại tệp.
+Với dữ liệu điện, chương trình chấp nhận cả tệp chia năm theo UTC và tệp chia
+năm theo giờ Berlin. Khi đã có đủ bộ CSV hợp lệ như trong bản nộp, chạy lại
+`nap` sẽ giữ nguyên các tệp thô và không gọi API. Nếu phát hiện tệp không hợp lệ,
+chương trình dừng và báo tên tệp để người dùng kiểm tra.
 
 ### Kiểm thử
 
@@ -90,18 +91,9 @@ khi không có mạng hoặc thư mục `data/`.
 python -m pytest -q
 ```
 
-### Dashboard Streamlit
-
-Sau khi chạy `tat-ca`, mở dashboard từ thư mục gốc.
-
-```bash
-python -m streamlit run app.py --server.address 127.0.0.1 --server.port 8502
-```
-
-Mở [dashboard](http://127.0.0.1:8502) và giữ cửa sổ dòng lệnh mở. Nhấn Ctrl+C
-để dừng. Dashboard đọc `data/processed/phu_tai_theo_gio.csv`. Có thể lọc theo
-năm, mùa, loại ngày và nhiệt độ, rồi xuất CSV ở trang Dữ liệu. Để trống bộ lọc
-để xem tất cả. Trang COVID-19 cần đủ kỳ trước, kỳ trong và các năm đối chứng.
+Bộ kiểm thử có **17 ca nạp dữ liệu**.
+Tám ca kiểm tra việc dùng lại tệp điện đã lưu, kể cả ngày đổi giờ ở Berlin
+và các trường hợp thiếu mốc, trùng mốc hoặc sai khoảng cách 15 phút.
 
 ### Dùng trong Python
 
@@ -116,20 +108,16 @@ Gói cung cấp sáu hàm công khai gồm `nap_du_lieu`, `lam_sach`, `thong_ke_
 .
 |-- README.md              # Tổng quan và hướng dẫn chạy
 |-- PHAN_CONG.md           # Phân công từng thành viên
-|-- tu_dien_du_lieu.md     # Mô tả các cột và đơn vị đo
 |-- requirements.txt       # Thư viện và phiên bản
 |-- cau_hinh.yaml          # Đường dẫn, ngưỡng, trọng số 16 bang và seed
 |-- chay.py                # Chạy các giai đoạn xử lý từ dòng lệnh
-|-- app.py                 # Dashboard Streamlit
-|-- .streamlit/
-|   `-- config.toml        # Cấu hình Streamlit
 |-- pytest.ini             # Cấu hình kiểm thử
 |-- .gitignore
 |-- data/                  # Dữ liệu cục bộ, không lưu trên GitHub
 |   |-- raw/               # Phụ tải và thời tiết theo năm
 |   |-- external/          # Lịch ngày lễ
 |   |-- interim/           # Dành cho dữ liệu trung gian, hiện chưa sử dụng
-|   `-- processed/         # Dữ liệu sạch cho phân tích và dashboard
+|   `-- processed/         # Dữ liệu sạch cho phân tích và vẽ biểu đồ
 |-- src/phu_tai_dien/
 |   |-- __init__.py        # Sáu hàm công khai
 |   |-- cau_hinh.py        # Đọc và kiểm tra cấu hình
@@ -144,8 +132,7 @@ Gói cung cấp sáu hàm công khai gồm `nap_du_lieu`, `lam_sach`, `thong_ke_
 |   |-- test_nap.py
 |   |-- test_lam_sach.py
 |   |-- test_phan_tich.py
-|   |-- test_bieu_do.py
-|   `-- test_dashboard.py
+|   `-- test_bieu_do.py
 |-- notebooks/
 |   `-- 1.0-khao-sat-ban-dau.ipynb
 |-- ket_qua/               # Kết quả tạo khi chạy, không lưu trên GitHub
@@ -155,12 +142,13 @@ Gói cung cấp sáu hàm công khai gồm `nap_du_lieu`, `lam_sach`, `thong_ke_
 |   `-- nhat_ky.log
 `-- tai_lieu/
     |-- BAO_CAO.pdf
-    `-- SLIDE.pdf
+    |-- SLIDE.pdf
+    `-- tu_dien_du_lieu.md # Mô tả các cột và đơn vị đo
 ```
 
 Chạy lại `tat-ca` để tạo lại `data/processed/` và `ket_qua/` từ dữ liệu gốc.
 Bảng `phu_tai_theo_gio.csv` có 24 cột, được mô tả trong
-[từ điển dữ liệu](tu_dien_du_lieu.md). Tệp `phu_tai_theo_gio.json` cùng thư mục
+[từ điển dữ liệu](tai_lieu/tu_dien_du_lieu.md). Tệp `phu_tai_theo_gio.json` cùng thư mục
 ghi số dòng của từng nguồn và thống kê làm sạch.
 
 ## Danh sach lop

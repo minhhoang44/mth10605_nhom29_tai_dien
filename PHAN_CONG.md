@@ -2,11 +2,11 @@
 
 | MSSV | Ho ten | Mo-dun / lop phu trach | So commit |
 |---|---|---|---|
-| 24280104 | Thành | lop_co_so.py (bảo trì); nap.py: NguonEnergyCharts, NguonOpenMeteo, NguonNgayLe; test_nap.py | 13 |
-| 24280062 | Hải | lam_sach.py: BoLamSach, BoGhepBang; test_lam_sach.py; tests/du_lieu_mau/; notebooks/1.0-khao-sat-ban-dau.ipynb | 3 |
+| 24280104 | Thành | lop_co_so.py (bảo trì); nap.py: NguonEnergyCharts, NguonOpenMeteo, NguonNgayLe; test_nap.py | 16 |
+| 24280062 | Hải | lam_sach.py: BoLamSach, BoGhepBang; test_lam_sach.py; tests/du_lieu_mau/; notebooks/1.0-khao-sat-ban-dau.ipynb | 6 |
 | 24280065 | Hoàng | cau_hinh.py: CauHinh; phan_tich.py: BoPhanTich; bieu_do.py: BoVeBieuDo; chay.py; \_\_init\_\_.py; test_phan_tich.py, test_bieu_do.py | 11 |
 
-Cột **So commit** chỉ tính các commit thay đổi tệp Python (`*.py`), notebook (`*.ipynb`) hoặc tệp trong `tests/` trên `main`, `hoanghai` và nhánh cũ `a-nap` của [PR #1](https://github.com/minhhoang44/mth10605_nhom29_tai_dien/pull/1/commits). Mỗi tác giả và đồng tác giả được tính một lần cho mỗi commit. Các bản trùng do viết lại lịch sử chỉ tính một lần.
+Cột **So commit** chỉ tính các commit thay đổi tệp Python (`*.py`), notebook (`*.ipynb`) hoặc tệp trong `tests/` trên `main`, `hoanghai` và nhánh cũ `a-nap` của [PR #1](https://github.com/minhhoang44/mth10605_nhom29_tai_dien/pull/1/commits), [PR #2](https://github.com/minhhoang44/mth10605_nhom29_tai_dien/pull/2/commits) và [PR #3](https://github.com/minhhoang44/mth10605_nhom29_tai_dien/pull/3/commits). Với commit gộp, nhóm so sánh với commit cha thứ nhất. Mỗi tác giả và đồng tác giả được tính một lần cho mỗi commit. Các bản trùng do viết lại lịch sử chỉ tính một lần.
 
 ---
 
@@ -57,7 +57,7 @@ Gói `phu_tai_dien` xuất đúng sáu hàm sau qua `src/phu_tai_dien/__init__.p
 - **Bàn giao nội bộ.** Thành bàn giao ba bảng thô `phu_tai`, `thoi_tiet` và `ngay_le` cho Hải qua phương thức nội bộ. Hải làm sạch và ghép theo giờ UTC, rồi bàn giao một `DataFrame` theo lược đồ ở mục 6 của từ điển dữ liệu. Hoàng dùng bảng này để phân tích, vẽ biểu đồ và tích hợp vào `chay.py`. Các phương thức nội bộ có thể nhận `CauHinh` và nhiều bảng.
 
 **Quy ước về dữ liệu:**
-- Tên cột sau làm sạch lấy đúng theo `tu_dien_du_lieu.md` mục 6 và `anh_xa_cot` trong `cau_hinh.yaml`. Hải phụ trách từ điển. Người đề xuất đổi cột phối hợp với Hải để cập nhật từ điển trong cùng Pull Request.
+- Tên cột sau làm sạch lấy đúng theo `tai_lieu/tu_dien_du_lieu.md` mục 6 và `anh_xa_cot` trong `cau_hinh.yaml`. Hải phụ trách từ điển. Người đề xuất đổi cột phối hợp với Hải để cập nhật từ điển trong cùng Pull Request.
 - Khoá thời gian là `thoi_diem_utc` (UTC, có múi giờ); `thoi_diem_dia_phuong` là `Europe/Berlin`.
 - Mọi lỗi dữ liệu dùng `LoiDuLieu`; thiếu cột dùng `ThieuCotError` (tệp `lop_co_so.py` đã có).
 
@@ -112,7 +112,7 @@ Thành lấy tham số nguồn từ `cau_hinh.yaml` do cả nhóm quản lý. Vi
 
 ### Tham khảo (chỉ để xem cấu trúc dữ liệu, không chép code)
 
-`thu/thu_tai_mau.py` (xem cấu trúc JSON thô), `tu_dien_du_lieu.md` mục 2–4.
+`thu/thu_tai_mau.py` (xem cấu trúc JSON thô), `tai_lieu/tu_dien_du_lieu.md` mục 2–4.
 
 ### Xong khi
 
@@ -134,7 +134,7 @@ Thành lấy tham số nguồn từ `cau_hinh.yaml` do cả nhóm quản lý. Vi
 | `tests/test_lam_sach.py` | Kiểm thử làm sạch và ghép |
 | `tests/conftest.py` | Hải chuẩn bị hai bộ dữ liệu dùng chung cho kiểm thử: `tho` đọc ba CSV nguồn và `sach` ghép chúng bằng `BoGhepBang`. |
 | `tests/du_lieu_mau/` | Các tệp CSV nhỏ chứa lỗi cố ý (xem dưới) |
-| `tu_dien_du_lieu.md` | Hải duy trì tên cột, kiểu, đơn vị và ví dụ bảng sau ghép. Thành đối chiếu cột thô, Hoàng đối chiếu cột phân tích. |
+| `tai_lieu/tu_dien_du_lieu.md` | Hải duy trì tên cột, kiểu, đơn vị và ví dụ bảng sau ghép. Thành đối chiếu cột thô, Hoàng đối chiếu cột phân tích. |
 | `notebooks/1.0-khao-sat-ban-dau.ipynb` | Khảo sát ban đầu: đếm thiếu, kiểu, trùng, bất thường |
 
 ### Việc cần làm
@@ -146,7 +146,7 @@ Thành lấy tham số nguồn từ `cau_hinh.yaml` do cả nhóm quản lý. Vi
    - `phu_tai_mw` nhỏ hơn hoặc bằng 1 → coi là `NaN`.
    - Bất thường cục bộ của `Load` (ở mốc 15 phút, trước khi gộp giờ): so với trung vị trượt 9 điểm, lệch quá 8% → `NaN`. Ba cụm đã biết: 2020-03-29 00:45, 2026-03-28 00:00, 2026-10-29 18:15–19:00 UTC. Kiểm tra bằng test rằng cả ba bị bắt.
    - Nội suy tuyến tính tối đa 3 giờ liên tiếp; thiếu dài hơn thì loại dòng và ghi nhật ký.
-   - Miền hợp lệ cột thời tiết (`tu_dien_du_lieu.md` mục 3): ngoài miền thì coi là `NaN`.
+   - Miền hợp lệ cột thời tiết (`tai_lieu/tu_dien_du_lieu.md` mục 3): ngoài miền thì coi là `NaN`.
    - Giữ nguyên các giá trị trông lạ nhưng hợp lệ (mục 9 của từ điển): tỷ lệ tái tạo trên 100%, phụ tải dư âm.
    - Đếm số dòng bị xử lý theo từng loại để `thong_ke_lam_sach` trả về.
 2. **`BoGhepBang`**:
@@ -154,7 +154,7 @@ Thành lấy tham số nguồn từ `cau_hinh.yaml` do cả nhóm quản lý. Vi
    - Tính thời tiết cả nước từ 16 bang bằng **trung bình trọng số dân số** (trọng số từ `vung` trong yaml). Nếu một bang thiếu ở một giờ thì chia lại trọng số cho các bang còn lại, không coi là 0.
    - Ghép `inner` theo `thoi_diem_utc`; đếm số giờ không có cặp và ghi nhật ký (không để mất dữ liệu âm thầm).
    - Đổi sang `Europe/Berlin` **sau khi ghép** → cột `thoi_diem_dia_phuong`; hai ngày đổi giờ có 23 hoặc 25 giờ là bình thường.
-   - Thêm `nam`, `gio` (giờ địa phương), `mua_trong_nam`, `la_ngay_le` (tra theo **ngày địa phương**), `loai_ngay` (`le` ưu tiên cao nhất, rồi `cuoi_tuan`, rồi `lam_viec`), `nhom_nhiet_do` (ngưỡng trong yaml). Quy tắc chi tiết: `tu_dien_du_lieu.md` mục 7.
+   - Thêm `nam`, `gio` (giờ địa phương), `mua_trong_nam`, `la_ngay_le` (tra theo **ngày địa phương**), `loai_ngay` (`le` ưu tiên cao nhất, rồi `cuoi_tuan`, rồi `lam_viec`), `nhom_nhiet_do` (ngưỡng trong yaml). Quy tắc chi tiết: `tai_lieu/tu_dien_du_lieu.md` mục 7.
    - Kiểm tra số dòng trước và sau khi ghép.
 3. **Tệp mẫu `tests/du_lieu_mau/`** (đây là cách chứng minh xử lý lỗi, **không** sửa dữ liệu thô thật):
    - tệp nhỏ có thiếu, trùng, thời gian dạng chuỗi hai định dạng, tên cột sai, một điểm tụt bất thường;
@@ -173,7 +173,7 @@ Thành lấy tham số nguồn từ `cau_hinh.yaml` do cả nhóm quản lý. Vi
 
 ### Tham khảo
 
-`tu_dien_du_lieu.md` (toàn bộ, nhất là mục 6–9), `cau_hinh.yaml` (`lam_sach`, `vung`, `anh_xa_cot`, `phan_tich.nhom_nhiet_do`).
+`tai_lieu/tu_dien_du_lieu.md` (toàn bộ, nhất là mục 6–9), `cau_hinh.yaml` (`lam_sach`, `vung`, `anh_xa_cot`, `phan_tich.nhom_nhiet_do`).
 
 ### Xong khi
 
