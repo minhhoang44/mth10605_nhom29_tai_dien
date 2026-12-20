@@ -121,7 +121,6 @@ Gói cung cấp sáu hàm công khai gồm `nap_du_lieu`, `lam_sach`, `thong_ke_
 .
 |-- README.md              # Tổng quan và hướng dẫn chạy
 |-- PHAN_CONG.md           # Phân công từng thành viên
-|-- tu_dien_du_lieu.md     # Mô tả các cột và đơn vị đo
 |-- requirements.txt       # Thư viện và phiên bản
 |-- cau_hinh.yaml          # Đường dẫn, ngưỡng, trọng số 16 bang và seed
 |-- chay.py                # Chạy các giai đoạn xử lý từ dòng lệnh
@@ -160,12 +159,13 @@ Gói cung cấp sáu hàm công khai gồm `nap_du_lieu`, `lam_sach`, `thong_ke_
 |   `-- nhat_ky.log
 `-- tai_lieu/
     |-- BAO_CAO.pdf
-    `-- SLIDE.pdf
+    |-- SLIDE.pdf
+    `-- tu_dien_du_lieu.md # Mô tả các cột và đơn vị đo
 ```
 
 Chạy lại `tat-ca` để tạo lại `data/processed/` và `ket_qua/` từ dữ liệu gốc.
 Bảng `phu_tai_theo_gio.csv` có 24 cột, được mô tả trong
-[từ điển dữ liệu](tu_dien_du_lieu.md). Tệp `phu_tai_theo_gio.json` cùng thư mục
+[từ điển dữ liệu](tai_lieu/tu_dien_du_lieu.md). Tệp `phu_tai_theo_gio.json` cùng thư mục
 ghi số dòng của từng nguồn và thống kê làm sạch.
 
 ## Danh sach lop
