@@ -7,6 +7,7 @@ import pandas as pd
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from phu_tai_dien.cau_hinh import CauHinh
 from phu_tai_dien.lop_co_so import LoiDuLieu, ThieuCotError
 from phu_tai_dien.nap import NguonEnergyCharts, NguonOpenMeteo, nap_du_lieu
 
@@ -96,3 +97,47 @@ def test_chuyen_json_open_meteo_ghep_hai_bang():
     )
     assert df["bang"].tolist() == ["NW", "BY"]
     assert df["temperature_2m"].tolist() == [5.0, -1.0]
+
+
+@pytest.mark.parametrize(
+    ("mui_gio", "ngay", "loi"),
+    [
+        ("UTC", "2020-01-01", ""),
+        ("Europe/Berlin", "2020-01-01", ""),
+        ("Europe/Berlin", "2024-03-31", ""),
+        ("Europe/Berlin", "2024-10-27", ""),
+        ("UTC", "2020-01-01", "thieu"),
+        ("Europe/Berlin", "2020-01-01", "thieu"),
+        ("Europe/Berlin", "2020-01-01", "trung"),
+        ("Europe/Berlin", "2020-01-01", "sai_nhip"),
+    ],
+)
+def test_tai_ve_kiem_tra_cache(tmp_path, monkeypatch, mui_gio, ngay, loi):
+    """Cache UTC/Berlin hợp lệ được giữ nguyên; thiếu, trùng, sai nhịp phải báo lỗi."""
+    ch = CauHinh()
+    ch.ngay_bat_dau = ch.ngay_ket_thuc = pd.Timestamp(ngay).date()
+    dau = pd.Timestamp(ngay, tz=mui_gio)
+    cuoi = (pd.Timestamp(ngay) + pd.Timedelta(days=1)).tz_localize(mui_gio)
+    moc = pd.date_range(dau, cuoi, freq="15min", inclusive="left").tz_convert("UTC")
+    df = pd.DataFrame({"timestamp_utc": moc})
+    for cot in NguonEnergyCharts.COT_BAT_BUOC[1:]:
+        df[cot] = 50000.0
+    if loi == "thieu":
+        df = df.iloc[:-4]
+    elif loi == "trung":
+        df = pd.concat([df, df.iloc[[1]]], ignore_index=True)
+    elif loi == "sai_nhip":
+        df.loc[1, "timestamp_utc"] += pd.Timedelta(minutes=1)
+    tep = tmp_path / f"energy_charts_de_{ch.ngay_bat_dau.year}.csv"
+    df.to_csv(tep, index=False)
+    truoc = tep.read_bytes()
+    monkeypatch.setattr(
+        "requests.sessions.Session.request", lambda *a, **k: pytest.fail("Không được gọi API")
+    )
+    nguon = NguonEnergyCharts(tmp_path, ch)
+    if loi:
+        with pytest.raises(LoiDuLieu, match="Cache không hợp lệ"):
+            nguon.tai_ve()
+    else:
+        assert nguon.tai_ve() == [tep]
+    assert tep.read_bytes() == truoc

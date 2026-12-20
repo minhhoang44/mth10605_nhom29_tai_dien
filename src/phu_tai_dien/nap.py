@@ -1,7 +1,6 @@
 """Nạp CSV và tải dữ liệu điện, thời tiết, ngày lễ; không sửa dữ liệu khi đọc."""
 from __future__ import annotations
 
-import csv
 import logging
 import math
 import tempfile
@@ -370,7 +369,7 @@ def _doc_bang_csv(ds_tep, cot_bat_buoc=None) -> pd.DataFrame:
     return bang[0] if len(bang) == 1 else pd.concat(bang, ignore_index=True)
 
 def _kiem_tra_moc_gio(df, cot, ngay_bd, ngay_kt, tan_suat, cot_vung=None, ma_vung=()):
-    """Kiểm tra các vùng có đủ mốc thời gian mà mình yêu cầu hay không"""
+    """Kiểm tra đủ mốc UTC, chấp nhận thêm cache điện chia theo ngày Berlin."""
     NguonDuLieu.kiem_tra_cot(df, [cot] + ([cot_vung] if cot_vung else []))
     try:
         moc = pd.to_datetime(df[cot], utc=True, format="mixed", errors="raise")
@@ -380,6 +379,12 @@ def _kiem_tra_moc_gio(df, cot, ngay_bd, ngay_kt, tan_suat, cot_vung=None, ma_vun
         raise LoiDuLieu(f"Cột {cot} có mốc thời gian rỗng")
     bd, kt = pd.Timestamp(ngay_bd, tz="UTC"), pd.Timestamp(ngay_kt, tz="UTC")
     kt += pd.Timedelta(days=1)
+    if not cot_vung and tan_suat == "15min":
+        bd_cu = pd.Timestamp(ngay_bd, tz="Europe/Berlin").tz_convert("UTC")
+        kt_cu = kt.tz_localize(None).tz_localize("Europe/Berlin").tz_convert("UTC")
+        moc_cu = pd.date_range(bd_cu, kt_cu, freq=tan_suat, inclusive="left")
+        if pd.DatetimeIndex(moc).sort_values().equals(moc_cu):
+            return
     mong_doi = pd.date_range(bd, kt, freq=tan_suat, inclusive="left")
     giu = (moc >= bd) & (moc < kt)
     nhom = {"toàn quốc": moc[giu]}
@@ -404,12 +409,10 @@ def _kiem_tra_moc_gio(df, cot, ngay_bd, ngay_kt, tan_suat, cot_vung=None, ma_vun
 def _kiem_tra_cache(tep, cac_cot, cot, ngay_bd, ngay_kt, tan_suat, cot_vung=None, ma_vung=()):
     """Đọc tiêu đề để kiểm tra dữ liệu, chỉ nạp khóa thời gian/vùng để kiểm tra độ phủ."""
     try:
-        with tep.open(encoding="utf-8-sig", newline="") as f:
-            tieu_de = next(csv.reader(f), [])
-        NguonDuLieu.kiem_tra_cot(pd.DataFrame(columns=tieu_de), cac_cot, tep)
+        NguonDuLieu.kiem_tra_cot(_doc_csv(tep, nrows=0), cac_cot, tep)
         df = _doc_csv(tep, usecols=[cot] + ([cot_vung] if cot_vung else []))
         _kiem_tra_moc_gio(df, cot, ngay_bd, ngay_kt, tan_suat, cot_vung, ma_vung)
-    except (LoiDuLieu, OSError, UnicodeError, csv.Error) as loi:
+    except (LoiDuLieu, OSError, UnicodeError) as loi:
         raise LoiDuLieu(f"Cache không hợp lệ {tep}: {loi}. Giữ nguyên tệp; "
                         "hãy kiểm tra hoặc chuyển tệp ra ngoài trước khi tải lại.") from loi
 
