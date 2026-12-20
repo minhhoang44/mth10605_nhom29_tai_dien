@@ -1,84 +1,117 @@
-# Nhip tieu thu dien va su dich chuyen dinh phu tai theo gio tai Duc, 2020-2026
+# Nhịp tiêu thụ điện và sự dịch chuyển giờ đỉnh phụ tải tại Đức, 2020–2026
 
-Do an cuoi ky MTH10605 - Python cho Khoa hoc Du lieu. Chuong trinh Python huong doi
-tuong, nap du lieu tho tu hai nguon doc lap (phu tai dien va thoi tiet), ghep theo
-khoa gio, lam sach, tong hop va ve bieu do de tra loi mot cau hoi phan tich.
+Đồ án cuối kỳ MTH10605 – Python cho Khoa học Dữ liệu, nhóm 29.
+
+Nhóm ghép phụ tải điện toàn quốc với thời tiết của 16 bang và lịch nghỉ lễ.
+Trong 60.623 giờ quan sát, phụ tải trung bình mùa đông cao hơn mùa hè **8,73 GW**.
 
 ## Cau hoi phan tich
-Nhiet do ngoai troi bien dong manh (mua dong ret dam so voi mua he) lam thay doi
-muc phu tai dien trung binh theo gio va muc chenh lech giua ngay lam viec va
-ngay nghi/le tai Duc giai doan 2020-2026 nhu the nao? Gio dinh phu tai dich
-chuyen ra sao giua cac nam va cac mua?
 
-Cac phan cua cau tra loi:
-1. Phu tai trung binh theo gio trong ngay, theo nhom nhiet do (ret dam, mat, on hoa, nong).
-2. Chenh lech phu tai giua ngay lam viec va ngay nghi/le, theo gio va theo mua.
-3. Gio dinh phu tai (gio co phu tai cao nhat trong ngay) theo nam va theo mua.
-4. Gio dinh cua phu tai du (phu tai tru dien gio va dien mat troi): dich chuyen ve toi khi dien mat troi tang?
-5. Phụ tải ngày làm việc thay đổi bao nhiêu trong đợt phong tỏa từ 16/12/2020 so với cùng kỳ các năm đối chứng?
+Ở Đức, phụ tải trung bình theo giờ và chênh lệch giữa ngày làm việc với ngày nghỉ
+thay đổi ra sao theo nhiệt độ? Giờ đỉnh của tổng phụ tải và phụ tải dư thay đổi
+thế nào theo mùa và theo năm?
+
+Nhóm cũng so sánh phụ tải trong đợt phong tỏa cuối năm 2020 với cùng kỳ của
+ba năm đối chứng. Phụ tải dư là phần phụ tải còn lại sau khi trừ điện gió và điện mặt trời.
 
 ## Nguon du lieu
-| Nguon | Loai | Duong dan | Noi luu | Vai tro |
-|---|---|---|---|---|
-| Phu tai dien Duc (Energy-Charts) | REST API | https://api.energy-charts.info/public_power | data/raw/ | Bang phu tai toan quoc, moc 15 phut: Load, Residual load, Solar, Wind, ty le tai tao |
-| Thoi tiet theo gio (Open-Meteo Archive) | REST API | https://archive-api.open-meteo.com/v1/archive | data/raw/ | Bang thoi tiet cho 16 vung (bang dai): nhiet do, nhiet do cam nhan, may, buc xa, nang, gio... |
-| Ngay le toan quoc cua Duc | CSV (ngay_le_de.csv) sinh bang thu vien python-holidays (giay phep MIT) | https://pypi.org/project/holidays/ | data/external/ | Bang tra cuu: ngay, ten ngay le |
 
-- Hai bang phu tai va thoi tiet co luoc do cot khac nhau va duoc ghep bang `join`
-  theo khoa **gio (UTC)**; thieu mot trong hai thi khong tra loi duoc cau hoi.
-- Thoi tiet lay tai 16 diem (mot thanh pho lon cho moi bang, khai bao trong `cau_hinh.yaml`).
-  Nhiet do ca nuoc la **trung binh co trong so dan so cua 16 bang**.
-- Phu tai la phu tai toan quoc, khong tach theo vung.
-- Bang ngay le chi chua le toan quoc, khong co le rieng tung bang.
-- Khoang thoi gian: 2020-01-01 den 2026-11-30 (nam 2026 chua tron nam).
+| Nguồn | Dữ liệu | Tệp dùng cho báo cáo |
+|---|---|---|
+| [Energy-Charts](https://api.energy-charts.info/public_power) | Phụ tải, phụ tải dư, điện gió, điện mặt trời và tỷ lệ tái tạo toàn quốc, mỗi 15 phút | `data/raw/energy_charts_de_<năm>.csv` · 242.496 dòng |
+| [Open-Meteo Archive](https://archive-api.open-meteo.com/v1/archive) | Thời tiết theo giờ tại một thành phố đại diện cho mỗi bang | `data/raw/open_meteo_de_<năm>.csv` · 969.984 dòng |
+| [python-holidays](https://pypi.org/project/holidays/) | Lịch nghỉ lễ toàn quốc của Đức do thư viện `holidays` tạo | `data/external/ngay_le_de.csv` · 63 dòng |
+
+Mỗi nguồn API có 7 tệp, từ năm 2020 đến năm 2026. Kỳ khảo sát kết thúc ngày
+30/11/2026. Chương trình ghép hai nguồn theo giờ UTC, sau đó dùng giờ Berlin
+để xác định ngày làm việc, cuối tuần và ngày lễ.
 
 ## Cach chay
-Cần Python 3.12 trở lên và Git.
+
+### Cài đặt
+
+Nếu đã có mã nguồn, mở thư mục chứa `chay.py` và bỏ qua bước sao chép kho.
 
 ```bash
-# 1. Lay ma nguon
 git clone https://github.com/minhhoang44/mth10605_nhom29_tai_dien.git
 cd mth10605_nhom29_tai_dien
-
-# 2. Tao moi truong ao va cai thu vien
-python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-
-# 3. Lay du lieu tho (can mang, chi lam mot lan)
-python chay.py --giai-doan nap --cau-hinh cau_hinh.yaml
-# Du lieu tai ve luu vao data/raw/ (moi nam mot tep, da co thi bo qua).
-# ngay_le_de.csv duoc sinh vao data/external/ bang thu vien holidays.
-
-# 4. Chay toan bo (khong can mang, duoi 5 phut)
-python chay.py --giai-doan tat-ca --cau-hinh cau_hinh.yaml
-
-# 5. Kiem thu (khong can mang va khong can data/)
-pytest -q
 ```
 
-Cac giai doan chay rieng: `nap`, `lam-sach`, `phan-tich`, `bieu-do`, `tat-ca`.
+Trên Windows, chạy trong PowerShell.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+Trên Linux hoặc macOS, chạy trong Bash.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+### Chạy với dữ liệu trong bản nộp
+
+Để tái hiện số liệu báo cáo, đặt 14 tệp CSV theo năm trong `data/raw/` và
+`ngay_le_de.csv` trong `data/external/`. Hai thư mục này không có trên GitHub.
+Từ thư mục gốc, chạy lệnh sau khi đã kích hoạt môi trường ảo.
+
+```bash
+python chay.py --giai-doan tat-ca --cau-hinh cau_hinh.yaml
+```
+
+Lệnh `tat-ca` chạy ngoại tuyến, thực hiện lần lượt các bước `lam-sach`,
+`phan-tich` và `bieu-do`. Khi thành công, chương trình in `[xong] tat-ca`.
+Xem số liệu trong `ket_qua/tom_tat.json` và nhật ký trong `ket_qua/nhat_ky.log`.
+
+### Tải dữ liệu mới từ API
+
+Nếu chưa có dữ liệu, chạy hai lệnh dưới đây trong một bản sao mới có kết nối mạng.
+
+```bash
+python chay.py --giai-doan nap --cau-hinh cau_hinh.yaml
+python chay.py --giai-doan tat-ca --cau-hinh cau_hinh.yaml
+```
+
+Bước `nap` kiểm tra các tệp đã có trước khi dùng lại. Với bộ CSV của báo cáo,
+bước này báo thiếu 4 mốc 15 phút ở cuối khoảng UTC của năm 2020 vì tệp điện
+chia năm theo giờ Berlin. Hãy giữ nguyên bộ CSV và dùng hướng dẫn chạy ngoại tuyến
+ở trên để tái hiện báo cáo. Dữ liệu tải mới có thể cho số giờ sau ghép khác.
+
+### Kiểm thử
+
+Các bài kiểm thử dùng dữ liệu mẫu trong `tests/du_lieu_mau/` và chạy được
+khi không có mạng hoặc thư mục `data/`.
+
+```bash
+python -m pytest -q
+```
 
 ### Dashboard Streamlit
 
-Sau khi cài thư viện từ `requirements.txt` và có bảng sạch
-`data/processed/phu_tai_theo_gio.csv`, chạy từ thư mục gốc trong PowerShell.
+Sau khi chạy `tat-ca`, mở dashboard từ thư mục gốc.
 
-```powershell
-.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1 --server.port 8502
+```bash
+python -m streamlit run app.py --server.address 127.0.0.1 --server.port 8502
 ```
 
-Mở http://127.0.0.1:8502 và giữ terminal chạy. Dùng Ctrl+C để dừng.
-Chọn năm, mùa, loại ngày và nhiệt độ ở thanh bên. Danh sách trống lấy tất cả.
-Trang Dữ liệu xuất CSV theo bộ lọc. Trang COVID-19 cần đủ các kỳ và năm
-đối chứng để ước lượng chênh lệch kép. Dashboard chỉ đọc bảng sạch.
-Thanh cong thoat ma 0; loi thi in thong bao ro tep/cot roi thoat ma khac 0.
-Nhat ky chi tiet nam o `ket_qua/nhat_ky.log`.
+Mở [dashboard](http://127.0.0.1:8502) và giữ cửa sổ dòng lệnh mở. Nhấn Ctrl+C
+để dừng. Dashboard đọc `data/processed/phu_tai_theo_gio.csv`. Có thể lọc theo
+năm, mùa, loại ngày và nhiệt độ, rồi xuất CSV ở trang Dữ liệu. Để trống bộ lọc
+để xem tất cả. Trang COVID-19 cần đủ kỳ trước, kỳ trong và các năm đối chứng.
 
-Neu khong co mang, chep san du lieu tho vao `data/raw/` va `data/external/`
-roi chay buoc 4. Thu muc `data/` khong duoc dua len GitHub (da loai trong `.gitignore`).
+### Dùng trong Python
 
-## Cấu trúc thư mục
+Từ thư mục gốc, chạy `$env:PYTHONPATH = "src"` trong PowerShell hoặc
+`export PYTHONPATH=src` trong Bash trước khi dùng `import phu_tai_dien`.
+Gói cung cấp sáu hàm công khai gồm `nap_du_lieu`, `lam_sach`, `thong_ke_lam_sach`,
+`tong_hop`, `tra_loi_cau_hoi` và `ve_bieu_do`.
+
+## Cau truc thu muc
+
 ```
 .
 |-- README.md              # Tổng quan và hướng dẫn chạy
@@ -95,7 +128,7 @@ roi chay buoc 4. Thu muc `data/` khong duoc dua len GitHub (da loai trong `.giti
 |-- data/                  # Dữ liệu cục bộ, không lưu trên GitHub
 |   |-- raw/               # Phụ tải và thời tiết theo năm
 |   |-- external/          # Lịch ngày lễ
-|   |-- interim/           # Dữ liệu trung gian
+|   |-- interim/           # Dành cho dữ liệu trung gian, hiện chưa sử dụng
 |   `-- processed/         # Dữ liệu sạch cho phân tích và dashboard
 |-- src/phu_tai_dien/
 |   |-- __init__.py        # Sáu hàm công khai
@@ -125,70 +158,69 @@ roi chay buoc 4. Thu muc `data/` khong duoc dua len GitHub (da loai trong `.giti
     `-- SLIDE.pdf
 ```
 
-Luong du lieu mot chieu: `raw/external` -> `processed` -> `ket_qua`.
-Chay lai `tat-ca` tu du lieu tho de tao lai `data/processed/` va `ket_qua/`.
+Chạy lại `tat-ca` để tạo lại `data/processed/` và `ket_qua/` từ dữ liệu gốc.
+Bảng `phu_tai_theo_gio.csv` có 24 cột, được mô tả trong
+[từ điển dữ liệu](tu_dien_du_lieu.md). Tệp `phu_tai_theo_gio.json` cùng thư mục
+ghi số dòng của từng nguồn và thống kê làm sạch.
 
 ## Danh sach lop
-| Lop | Tep | Trach nhiem |
+
+Các đường dẫn trong bảng tính từ `src/phu_tai_dien/`.
+
+| Tên lớp | Tệp | Trách nhiệm |
 |---|---|---|
-| CauHinh | src/phu_tai_dien/cau_hinh.py | Doc cau_hinh.yaml, kiem tra gia tri va cung cap duong dan, nguong, seed, danh sach vung cho cac lop khac. |
-| LoiDuLieu | src/phu_tai_dien/lop_co_so.py | Ngoai le goc cua chuong trinh, ke thua Exception. |
-| ThieuCotError | src/phu_tai_dien/lop_co_so.py | Ngoai le bao mot cot bat buoc khong co trong bang (ke thua LoiDuLieu). |
-| NguonDuLieu | src/phu_tai_dien/lop_co_so.py | Lop truu tuong (abc): `doc()` tra DataFrame, `nap()` kiem tra cot bat buoc, `__len__`, `__repr__`. |
-| _NguonTheoNam | src/phu_tai_dien/nap.py | Cung cấp quy trình chung để đọc CSV, kiểm tra dữ liệu đã lưu và tải dữ liệu theo từng năm cho hai nguồn phụ tải và thời tiết. |
-| NguonCSV | src/phu_tai_dien/nap.py | Nhận diện nguồn theo tên cột, kiểm tra các cột bắt buộc và đọc một tệp CSV hoặc thư mục chứa các tệp cùng nguồn. |
-| NguonEnergyCharts | src/phu_tai_dien/nap.py | Goi API phu tai theo nam, dem cache CSV vao data/raw/ va doc lai theo ten cot. |
-| NguonOpenMeteo | src/phu_tai_dien/nap.py | Goi API thoi tiet cho 16 vung trong mot yeu cau, luu bang dai (cot `bang`) va doc lai. |
-| NguonNgayLe | src/phu_tai_dien/nap.py | Sinh ngay_le_de.csv bang python-holidays (co dinh ngon ngu) va doc lai. |
-| BoLamSach | src/phu_tai_dien/lam_sach.py | Lam sach tung bang: ep kieu, doi ten cot, xu ly thieu, trung, bat thuong; dem so dong bi xu ly. |
-| BoGhepBang | src/phu_tai_dien/lam_sach.py | Tinh nhiet do trung binh co trong so cua 16 vung, gop phu tai ve gio, ghep voi ngay le; kiem tra so dong truoc va sau khi ghep. |
-| BoPhanTich | src/phu_tai_dien/phan_tich.py | Tong hop phu tai theo gio, nhom nhiet do, loai ngay, giai doan dai dich va tra loi cau hoi. |
-| BoVeBieuDo | src/phu_tai_dien/bieu_do.py | Ve cac bieu do va luu thanh tep png vao thu muc dau ra. |
+| `CauHinh` | `cau_hinh.py` | Đọc và kiểm tra cấu hình, cung cấp đường dẫn, ngưỡng và thông tin các bang. |
+| `LoiDuLieu` | `lop_co_so.py` | Biểu diễn lỗi dữ liệu chung của chương trình. |
+| `ThieuCotError` | `lop_co_so.py` | Báo tên cột bắt buộc bị thiếu và đường dẫn tệp nếu có. |
+| `NguonDuLieu` | `lop_co_so.py` | Định nghĩa giao diện đọc dữ liệu và kiểm tra cột bắt buộc. |
+| `_NguonTheoNam` | `nap.py` | Tổ chức việc tải, kiểm tra và đọc lại các tệp CSV theo năm. |
+| `NguonCSV` | `nap.py` | Nhận diện nguồn theo tên cột và đọc tệp hoặc thư mục CSV. |
+| `NguonEnergyCharts` | `nap.py` | Chuyển phản hồi của Energy-Charts thành bảng điện theo mốc 15 phút. |
+| `NguonOpenMeteo` | `nap.py` | Chuyển dữ liệu thời tiết thành bảng theo giờ và mã bang. |
+| `NguonNgayLe` | `nap.py` | Tạo và đọc lịch nghỉ lễ toàn quốc. |
+| `BoLamSach` | `lam_sach.py` | Chuẩn hóa từng bảng, xử lý giá trị thiếu, trùng và bất thường. |
+| `BoGhepBang` | `lam_sach.py` | Tổng hợp điện và thời tiết theo giờ rồi ghép với lịch nghỉ lễ. |
+| `BoPhanTich` | `phan_tich.py` | Tính phụ tải, chênh lệch giữa các nhóm ngày, giờ đỉnh và mức thay đổi trong kỳ phong tỏa. |
+| `BoVeBieuDo` | `bieu_do.py` | Vẽ biểu đồ từ bảng dữ liệu và lưu ảnh PNG. |
 
-- `_NguonTheoNam`, `NguonCSV` và `NguonNgayLe` kế thừa trực tiếp từ `NguonDuLieu`. Hai lớp `NguonEnergyCharts` và `NguonOpenMeteo` kế thừa từ `_NguonTheoNam`.
-- Quan he chua: `BoGhepBang` chua cac bang tu `NguonDuLieu`; `BoPhanTich` va `BoVeBieuDo` nhan `CauHinh`.
-- Phuong thuc dac biet cai de: `__repr__`, `__len__`. `@property` nam trong `NguonDuLieu` va
-  `NguonOpenMeteo`; `@staticmethod` nam trong `NguonDuLieu` va `NguonOpenMeteo`.
-- Sau ham cong khai cua goi `phu_tai_dien`: `nap_du_lieu`, `lam_sach`, `thong_ke_lam_sach`,
-  `tong_hop`, `tra_loi_cau_hoi`, `ve_bieu_do`.
-
-Bang nay phai khop voi ma that khi nop bai.
+`NguonCSV`, `NguonNgayLe` và `_NguonTheoNam` kế thừa `NguonDuLieu`.
+`NguonEnergyCharts` và `NguonOpenMeteo` dùng chung quy trình tải của `_NguonTheoNam`.
+`BoGhepBang` tạo và giữ một `BoLamSach` để xử lý từng nguồn trước khi ghép.
 
 ## Quyet dinh lam sach du lieu
-| Khuyet tat | Cach xu ly | Ly do chon |
+
+| Khuyết tật hoặc đặc điểm | Cách xử lý | Lý do |
 |---|---|---|
-| Kieu du lieu sai: cot thoi gian la chuoi, hai nguon hai dinh dang (co va khong co mui gio) | Ep ve datetime UTC; gia tri khong ep duoc thi dung va bao loi ro | Phep ghep theo khoa gio va gop theo gio can dung kieu thoi gian |
-| Gia tri thieu: cot Nuclear thieu 24.964 o nam 2023; cot lech luoc do giua cac nam (Nuclear, Fossil coal-derived gas) | Chon cot theo ten, loai cot khong dung; thieu o cot dung thi noi suy tuyen tinh toi da 3 gio, dai hon thi loai dong | Cot nay khong phuc vu cau hoi; khoang thieu ngan khong lam lech dang duong tai |
-| Danh muc/ten cot chua chuan (khoang trang, dau `/`, chu hoa; hai nguon dat ten khac nhau) | Doi ten theo `anh_xa_cot` trong cau_hinh.yaml sang snake_case khong dau, co don vi | Ten thong nhat de ghep bang va doc ma de dang |
-| Ban ghi trung | Khu trung theo (thoi_diem_utc, bang), giu ban ghi dau tien, dem so dong bi loai | Mot thoi diem va mot vung chi co mot gia tri. Trong du lieu that bang 0, duoc chung minh bang tep mau co chu y |
-| Phụ tải `Load` có 12 mốc bất thường thuộc 8 cụm. Ví dụ, cụm ngày 29/10/2026 kéo dài từ 18:15 đến 19:00 UTC. | So sanh voi trung vi truot 9 diem, lech tren 8% thi coi la thieu roi noi suy | Z-score toan cuc khong bat duoc; day la loi do nghi van, ghi ro la gia dinh |
-| Load am hoac bang khong | Coi la loi do (chi ap dung cho Load) | Phu tai luoi khong the am hoac khong |
-| Residual load am, ty le tai tao tren 100% | Giu nguyen | Hop le: dien gio va mat troi co the vuot phu tai |
-| Doi gio mua he (ngay 23 hoac 25 gio) | Ghep theo gio UTC, chi doi sang Europe/Berlin sau khi ghep | Tranh gio bi trung hoac mat khi doi gio |
-| Phu tai moc 15 phut, thoi tiet moc 1 gio | Gop phu tai ve gio bang trung binh | Cung muc gio de ghep |
-| 16 vung, nhiet do moi vung | Trung binh co trong so dan so; thieu mot vung o mot gio thi chia lai trong so | Phu tai la toan quoc, noi dan cu nhieu anh huong nhieu hon |
-| Khoa khong khop khi ghep | Ghep `inner` theo thoi_diem_utc, dem so gio khong co cap, ghi nhat ky | Khong de phep ghep am tham mat du lieu |
-| 12 ngay le roi vao cuoi tuan | Phan loai uu tien "le" | Co quy tac ro rang, co kiem thu |
+| Dấu thời gian có nhiều định dạng | Chuyển về UTC và báo lỗi nếu không đọc được mốc giờ. | Ghép đúng giờ khi Berlin đổi giờ mùa hè. |
+| Cột Nuclear thiếu 24.964 ô năm 2023, số cột thay đổi theo năm | Chọn các cột cần dùng theo tên trong `anh_xa_cot`. | Phân tích không dùng sản lượng điện hạt nhân. |
+| Tên cột và mã bang chưa thống nhất | Đổi tên cột theo cấu hình, bỏ khoảng trắng và viết hoa mã bang. | Tránh tách một bang thành nhiều nhóm. |
+| Khóa trùng | Giữ bản ghi đầu tiên cho mỗi khóa, thêm mã bang vào khóa thời tiết. | Nhiều bang có thể có số đo cùng giờ. Bộ CSV báo cáo có 0 khóa trùng. |
+| Phụ tải thấp bất thường hoặc lệch trên 8% so với trung vị trượt 9 mốc | Đánh dấu thiếu theo ngưỡng trong `cau_hinh.yaml`. Có 12 mốc lệch trung vị. | Hạn chế ảnh hưởng của số đo nghi lỗi đến trung bình giờ. |
+| Khoảng thiếu trong chuỗi số đo | Nội suy tuyến tính tối đa 3 giờ nếu có đủ hai đầu, loại dòng còn thiếu. | Tránh ước lượng trên khoảng dài. |
+| Phụ tải dư âm hoặc tỷ lệ tái tạo vượt 100% | Giữ nguyên. | Sản lượng điện tái tạo có thể vượt phụ tải. |
+| Điện đo mỗi 15 phút, thời tiết đo mỗi giờ | Lấy trung bình bốn mốc điện sau nội suy cho mỗi giờ. | Đưa hai nguồn về cùng tần suất. |
+| 16 bang có quy mô dân số khác nhau | Tính trung bình theo dân số và điều chỉnh trọng số khi thiếu bang. | Ước lượng thời tiết đại diện cho cả nước. |
+| Hai nguồn lệch mốc đầu và cuối | Chỉ giữ giờ UTC có ở cả hai nguồn. | Mỗi nguồn có 60.624 giờ, trong đó 60.623 giờ khớp nhau. |
+| Ngày lễ trùng cuối tuần | Ưu tiên phân loại ngày lễ. | Mỗi ngày chỉ thuộc một nhóm. |
 
-So dong that truoc/sau tung buoc ghi o `ket_qua/tom_tat.json` va `ket_qua/nhat_ky.log`.
-Trong phần làm sạch của Hải, mỗi giờ chỉ được tính trung bình khi có đủ bốn mốc phụ tải 15 phút sau nội suy. Bảng phụ tải theo giờ sau đó được ghép với bảng thời tiết theo giờ UTC.
-
-Chạy `tat-ca` từ dữ liệu thô cho 60.623 giờ sau ghép.
+Với bộ CSV báo cáo, bảng sau ghép bắt đầu lúc 01:00 ngày 01/01/2020 và kết thúc
+lúc 23:00 ngày 30/11/2026 theo giờ Berlin. Giờ đầu ngày 01/01/2020 thiếu dữ liệu
+thời tiết tương ứng.
 
 ## Ket qua chinh
-Kết quả COVID-19 được tính lại từ bảng sạch bằng `python chay.py --giai-doan phan-tich`.
-Các mốc và mức thay đổi nằm trong `thong_ke_dai_dich` của `ket_qua/tom_tat.json`.
-Gia tri MW duoc lam tron den so nguyen, muc thay doi phan tram den hai chu so thap phan.
 
-| Chi so | Gia tri |
+Các chỉ số chính nằm trong `ket_qua/tom_tat.json`. Các bảng chi tiết nằm trong
+`ket_qua/bang/`. Giá trị MW dưới đây được làm tròn đến số nguyên.
+
+| Chỉ số | Kết quả |
 |---|---|
-| So dong tho / so dong sach | 242.496 dong phu tai, 969.984 dong thoi tiet, 63 dong ngay le / 60.623 gio sau ghep |
-| Phu tai trung binh mua dong / mua he (MW) | 59.182 / 50.454 |
-| Chenh lech ngay lam viec - ngay nghi/le (MW) | 9.970; nhom ret dam: 8.814; nhom nong: 10.899 |
-| Gio dinh Load theo nam / theo mua | 11 gio o tung nam; 18 gio mua dong, 11 gio o ba mua con lai |
-| Gio dinh Residual load theo nam | 19 gio nam 2020; 19 va 20 gio dong hang nam 2023 (69 ngay moi gio); 20 gio o cac nam con lai |
-| Mức thay đổi phụ tải trung bình ngày làm việc | 2020–2021 giảm 11,36%, 2023–2024 giảm 7,71%, 2024–2025 giảm 8,87%, 2025–2026 giảm 6,42% |
-| Chênh lệch kép điều chỉnh theo độ lạnh (HDD) | −1.986 MW |
+| Phụ tải trung bình theo mùa | Đông 59.182 MW, xuân 53.080 MW, hè 50.454 MW, thu 54.699 MW |
+| Phụ tải ngày làm việc cao hơn ngày nghỉ/lễ | Rét đậm 8.814 MW, mát 10.127 MW, ôn hòa 9.769 MW, nóng 10.899 MW |
+| Đỉnh của đường phụ tải trung bình ngày làm việc rét đậm | 72,31 GW lúc 11 giờ |
+| Giờ đỉnh phụ tải phổ biến nhất | 11 giờ ở từng năm. Khi tách theo mùa, mùa đông là 18 giờ và ba mùa còn lại là 11 giờ. |
+| Giờ đỉnh phụ tải dư phổ biến nhất | 19 giờ năm 2020. Năm 2023, 19 giờ và 20 giờ cùng có 69 ngày. Các năm khác là 20 giờ. |
+| Phụ tải trung bình ngày làm việc trong kỳ phong tỏa so với kỳ trước | Giảm 11,36% năm 2020–2021. Các kỳ đối chứng giảm 7,71% năm 2023–2024, 8,87% năm 2024–2025 và 6,42% năm 2025–2026. |
+| Chênh lệch kép sau khi điều chỉnh theo độ lạnh | −1.986 MW |
 
 Theo [quyết định ngày 13/12/2020 của Đức, mục 5](https://www.bundesregierung.de/resource/blob/997532/1827366/69441fb68435a7199b3d3a89bff2c0e6/2020-12-13-beschluss-mpk-data.pdf#page=3),
 nhóm lấy thời hạn ban đầu từ 16/12/2020 đến hết 10/01/2021 và 26 ngày liền trước
@@ -196,11 +228,11 @@ nhóm lấy thời hạn ban đầu từ 16/12/2020 đến hết 10/01/2021 và 
 (64.844 MW), kỳ trong có 16 ngày (57.479 MW). Cột `nam` trong `dai_dich.csv` chỉ
 năm bắt đầu kỳ. Trên trang COVID-19, chọn 2020 sẽ bao gồm cả đầu tháng 1/2021.
 
-Bieu do nam trong `ket_qua/hinh/`, bang nam trong `ket_qua/bang/`.
+### Biểu đồ trong `ket_qua/hinh/`
 
 Chạy `python chay.py --giai-doan bieu-do` từ bảng sạch để xuất 11 hình.
 Ngoài bốn hình về nhịp ngày, giờ đỉnh, chênh lệch theo nhiệt độ và đại dịch,
-chương trình tạo thêm bảy hình sau. Các hình mới dùng GW (1 GW = 1.000 MW).
+chương trình tạo thêm bảy hình sau. Các biểu đồ công suất dùng GW (1 GW = 1.000 MW).
 
 | Tên ảnh | Nội dung |
 |---|---|
@@ -212,27 +244,20 @@ chương trình tạo thêm bảy hình sau. Các hình mới dùng GW (1 GW = 1
 | `phan_bo_phu_tai.png` | Biểu đồ hộp theo nhóm nhiệt độ và số giờ quan sát |
 | `tuong_quan_thoi_tiet.png` | Hệ số Pearson giữa phụ tải và các biến thời tiết, ô trống khi không xác định |
 
-Gioi han:
-- Nam 2026 chua tron nam (den 2026-11-30).
-- Ngay le chi la le toan quoc, khong co le rieng tung bang.
-- Thoi tiet chi lay tai 1 thanh pho moi bang; trong so la dan so, khong phai trong so theo tai.
-  Trọng số `vung[].dan_so_trieu` trong [cau_hinh.yaml](cau_hinh.yaml) dùng [dân số từng bang ngày 31/12/2024 theo Destatis](https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Bevoelkerungsstand/tabelle-geschlechtseintrag-2024.html), tính bằng triệu người và giữ cố định cho giai đoạn 2020–2026.
-- Phu tai la toan quoc, khong tach theo vung.
-- Dùng cùng ngày tháng trong các kỳ bắt đầu năm 2023, 2024, 2025 làm đối chứng.
-  Đã loại cuối tuần và ngày lễ toàn quốc. Lịch nghỉ riêng của doanh nghiệp quanh Giáng sinh
-  và năm mới có thể khác nhau giữa các năm. DiD cần giả định xu hướng song song.
+### Giới hạn của kết quả
+
+- Năm 2026 chỉ có dữ liệu đến hết tháng 11. Lịch nghỉ chỉ gồm ngày lễ toàn quốc.
+- Phụ tải được đo cho cả nước. Mỗi bang có một điểm đo thời tiết đại diện.
+  Trọng số `vung[].dan_so_trieu` trong [cấu hình](cau_hinh.yaml) dùng
+  [dân số từng bang ngày 31/12/2024 theo Destatis](https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Bevoelkerungsstand/tabelle-geschlechtseintrag-2024.html),
+  tính bằng triệu người và giữ cố định trong suốt kỳ khảo sát.
+- Phân tích phong tỏa so sánh cùng ngày tháng trong các kỳ bắt đầu năm 2023,
+  2024 và 2025, sau khi loại cuối tuần và ngày lễ toàn quốc. Lịch nghỉ doanh nghiệp
+  có thể khác nhau giữa các năm. Ước lượng chênh lệch kép dựa trên giả định
+  xu hướng song song nên chưa đủ để khẳng định quan hệ nhân quả.
 
 ## Moi truong
-- Các thư viện trong `requirements.txt` yêu cầu Python 3.12 trở lên.
-- Nhóm đã chạy phân tích và vẽ biểu đồ bằng Python 3.14.5 trên Windows.
-- Thu vien: xem `requirements.txt` (ghim `==`), gom ca `holidays`
-- Seed ngau nhien: khai bao trong `cau_hinh.yaml`
 
-## Dung trong Python
-
-Tu thu muc goc, chay `$env:PYTHONPATH = "src"` (PowerShell) hoac `export PYTHONPATH=src` (Bash) truoc khi dung `import phu_tai_dien`.
-Notebook khảo sát trong `notebooks/` tự thiết lập đường dẫn. Mở bằng Jupyter hoặc VS Code và chọn kernel của môi trường dự án.
-
-- `data/processed/phu_tai_theo_gio.csv` có 24 cột. Tệp `phu_tai_theo_gio.json` cùng thư mục ghi số dòng thô và thống kê làm sạch.
-- Giai đoạn phân tích tạo 6 bảng CSV trong `ket_qua/bang/`.
-- Báo cáo và slide nằm trong `tai_lieu/`. Từ điển dữ liệu nằm ở `tu_dien_du_lieu.md` tại thư mục gốc.
+- Nhóm đã chạy trên Windows với Python 3.14.5. Dự án yêu cầu Python 3.12 trở lên.
+- Phiên bản các thư viện được ghim trong [requirements.txt](requirements.txt).
+- Giá trị `ngau_nhien.seed` trong `cau_hinh.yaml` là `20262`.

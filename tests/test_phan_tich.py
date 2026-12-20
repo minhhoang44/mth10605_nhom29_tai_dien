@@ -175,8 +175,22 @@ def test_cac_giai_doan_offline(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) 
     chay.chay(ch, "tat-ca", nhat_ky)
 
     def ket_qua() -> dict[Path, bytes]:
-        """Đọc nội dung từng tệp theo đường dẫn để so sánh giữa các lần chạy."""
-        return {p: p.read_bytes() for p in ch.duong_dan("ket_qua").rglob("*") if p.is_file()}
+        """So sánh mọi kết quả, trừ thời lượng thực tế của từng lần chạy."""
+        tep = ch.duong_dan("tom_tat")
+        du_lieu = json.loads(tep.read_text(encoding="utf-8"))
+        assert set(du_lieu) == {
+            "nhom", "thanh_vien", "cau_hoi", "nguon_du_lieu", "so_dong_tho",
+            "so_dong_sach", "thong_ke_lam_sach", "ket_qua", "hinh", "bang",
+            "seed", "phien_ban_python", "thoi_gian_chay_giay",
+        }
+        assert du_lieu.pop("thoi_gian_chay_giay") >= 0
+        assert du_lieu["so_dong_tho"] == len(du_lieu["nguon_du_lieu"]) == 15
+        assert du_lieu["ket_qua"]["chenh_lech_ret_dam_mw"] == 25
+        assert len(du_lieu["hinh"]) == 11 and len(du_lieu["bang"]) == 6
+        assert all((tmp_path / p).is_file() for p in du_lieu["hinh"] + du_lieu["bang"])
+        tep_kq = {p: p.read_bytes() for p in ch.duong_dan("ket_qua").rglob("*") if p.is_file()}
+        tep_kq[tep] = json.dumps(du_lieu).encode()
+        return tep_kq
 
     lan_dau = ket_qua()
     assert len(list(ch.duong_dan("hinh").glob("*.png"))) == 11
@@ -208,6 +222,7 @@ def test_cli_tu_bang_sach(tmp_path: Path) -> None:
             "--cau-hinh",
             str(tep),
         ]
-        subprocess.run(lenh, cwd=tmp_path, capture_output=True, check=True)
+        lan_chay = subprocess.run(lenh, cwd=tmp_path, capture_output=True, check=True)
+        assert lan_chay.stdout.decode().splitlines() == [f"[xong] {giai_doan}"]
     assert ch.duong_dan("tom_tat").is_file()
     assert "Hoàn thành bieu-do" in ch.duong_dan("nhat_ky").read_text(encoding="utf-8")
