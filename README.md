@@ -91,22 +91,9 @@ khi không có mạng hoặc thư mục `data/`.
 python -m pytest -q
 ```
 
-Nhóm đã chạy thành công **36/36 ca kiểm thử**, trong đó có **17 ca nạp dữ liệu**.
+Bộ kiểm thử có **17 ca nạp dữ liệu**.
 Tám ca kiểm tra việc dùng lại tệp điện đã lưu, kể cả ngày đổi giờ ở Berlin
 và các trường hợp thiếu mốc, trùng mốc hoặc sai khoảng cách 15 phút.
-
-### Dashboard Streamlit
-
-Sau khi chạy `tat-ca`, mở dashboard từ thư mục gốc.
-
-```bash
-python -m streamlit run app.py --server.address 127.0.0.1 --server.port 8502
-```
-
-Mở [dashboard](http://127.0.0.1:8502) và giữ cửa sổ dòng lệnh mở. Nhấn Ctrl+C
-để dừng. Dashboard đọc `data/processed/phu_tai_theo_gio.csv`. Có thể lọc theo
-năm, mùa, loại ngày và nhiệt độ, rồi xuất CSV ở trang Dữ liệu. Để trống bộ lọc
-để xem tất cả. Trang COVID-19 cần đủ kỳ trước, kỳ trong và các năm đối chứng.
 
 ### Dùng trong Python
 
@@ -124,16 +111,13 @@ Gói cung cấp sáu hàm công khai gồm `nap_du_lieu`, `lam_sach`, `thong_ke_
 |-- requirements.txt       # Thư viện và phiên bản
 |-- cau_hinh.yaml          # Đường dẫn, ngưỡng, trọng số 16 bang và seed
 |-- chay.py                # Chạy các giai đoạn xử lý từ dòng lệnh
-|-- app.py                 # Dashboard Streamlit
-|-- .streamlit/
-|   `-- config.toml        # Cấu hình Streamlit
 |-- pytest.ini             # Cấu hình kiểm thử
 |-- .gitignore
 |-- data/                  # Dữ liệu cục bộ, không lưu trên GitHub
 |   |-- raw/               # Phụ tải và thời tiết theo năm
 |   |-- external/          # Lịch ngày lễ
 |   |-- interim/           # Dành cho dữ liệu trung gian, hiện chưa sử dụng
-|   `-- processed/         # Dữ liệu sạch cho phân tích và dashboard
+|   `-- processed/         # Dữ liệu sạch cho phân tích và vẽ biểu đồ
 |-- src/phu_tai_dien/
 |   |-- __init__.py        # Sáu hàm công khai
 |   |-- cau_hinh.py        # Đọc và kiểm tra cấu hình
@@ -148,8 +132,7 @@ Gói cung cấp sáu hàm công khai gồm `nap_du_lieu`, `lam_sach`, `thong_ke_
 |   |-- test_nap.py
 |   |-- test_lam_sach.py
 |   |-- test_phan_tich.py
-|   |-- test_bieu_do.py
-|   `-- test_dashboard.py
+|   `-- test_bieu_do.py
 |-- notebooks/
 |   `-- 1.0-khao-sat-ban-dau.ipynb
 |-- ket_qua/               # Kết quả tạo khi chạy, không lưu trên GitHub
