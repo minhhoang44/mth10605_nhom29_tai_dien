@@ -1,4 +1,10 @@
-data/
+data/*
+!data/raw/
+!data/external/
+data/raw/*
+!data/raw/*.csv
+data/external/*
+!data/external/*.csv
 .venv/
 __pycache__/
 ket_qua/
